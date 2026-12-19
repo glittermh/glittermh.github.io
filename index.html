@@ -3473,6 +3473,26 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // Randomize Home visual card covers on each page load from each category pool
+  function pickRandomSrc(selector) {
+    const imgs = Array.from(document.querySelectorAll(selector))
+      .map(el => el.getAttribute("src"))
+      .filter(Boolean);
+    if (!imgs.length) return null;
+    return imgs[Math.floor(Math.random() * imgs.length)];
+  }
+  const coverPools = [
+    ["[data-home-vfilter='popular'] img", "#vid-grid .vid-card[data-pop] .vid-thumb img"],
+    ["[data-home-filter='sg'] img", "#sg-grid img"],
+    ["[data-home-filter='goods'] img", "#goods-grid img"],
+    ["[data-home-filter='cafe'] img", "#cafe-grid img"],
+  ];
+  coverPools.forEach(([targetSel, poolSel]) => {
+    const target = document.querySelector(targetSel);
+    const chosen = pickRandomSrc(poolSel);
+    if (target && chosen) target.src = chosen;
+  });
+
   const homeMoreVideos = document.getElementById("home-more-videos");
   if (homeMoreVideos) homeMoreVideos.addEventListener("click", () => homeGo("videos"));
   const homeNowMore = document.getElementById("home-now-more");
