@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Glitter · 민희 아카이브</title>
+<style>
+/*
+  Three things this page could be off the phone:
+  1. A glitter acrylic photocard binder & camera contact sheet (pearl-blush / velvet-night ground, viewfinder corner brackets, film-date codes, rose-pink & periwinkle focus accents).
+  2. A retro 2000s fanclub bulletin board.
+  3. A matte-black darkroom contact sheet.
+
+  Chosen: #1 — Glitter's CRAVITY Minhee Photocard Binder & Camera Contact Sheet.
+  Ground: #F8F3F8 (light pearl blush) / #110E18 (velvet night) with crisp card surfaces,
+  rose-glitter (#D93879) and periwinkle (#6A5AE0) accents, Pretendard for reading and JetBrains Mono for date codes.
+*/
+
+:root {
+  --bg: #F8F3F8;
+  --bg-elev: #FFFFFF;
+  --bg-soft: #F1E9F3;
+  --text: #1B1523;
+  --text-sub: #655A72;
+  --text-mute: #8D819B;
+  --border: rgba(27, 21, 35, 0.09);
+  --accent: #D93879;
+  --accent-soft: rgba(217, 56, 121, 0.11);
+  --accent-2: #6A5AE0;
+  --accent-2-soft: rgba(106, 90, 224, 0.11);
+  --shadow: 0 6px 24px rgba(34, 20, 48, 0.06);
+  --radius: 18px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #110E18;
+    --bg-elev: #1B1626;
+    --bg-soft: #251E33;
+    --text: #F6F1FA;
+    --text-sub: #B8ACC7;
+    --text-mute: #857996;
+    --border: rgba(255, 255, 255, 0.09);
+    --accent: #F0629D;
+    --accent-soft: rgba(240, 98, 157, 0.16);
+    --accent-2: #9B8CFF;
+    --accent-2-soft: rgba(155, 140, 255, 0.16);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+.hero {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 22px 20px 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: 12px;
+  left: 12px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 6px;
+}
+
+.hero::after {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 6px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--accent-soft);
+  flex-shrink: 0;
+  background: var(--bg-soft);
+}
+
+.hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  transition: transform 0.12s ease;
+}
+
+.pill-link:active {
+  transform: scale(0.97);
+}
+
+.pill-link.primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 16px 0;
+  background: var(--bg-elev);
+  padding: 5px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.tab-btn:active {
+  transform: scale(0.98);
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.sec-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sec-note {
+  font-size: 12.5px;
+  color: var(--text-sub);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 58px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  transition: transform 0.12s ease;
+}
+
+.acc-row:active {
+  transform: scale(0.98);
+}
+
+.acc-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.acc-plat {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.acc-plat.sub {
+  color: var(--accent-2);
+}
+
+.acc-handle {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acc-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+}
+
+.acc-arrow {
+  font-size: 16px;
+  color: var(--text-mute);
+  flex-shrink: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: transparent;
+}
+
+.btn-add {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-add:active {
+  transform: scale(0.97);
+}
+
+/* Video grid with thumbnails */
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .vid-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.vid-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease;
+}
+
+.vid-card:active {
+  transform: scale(0.985);
+}
+
+.vid-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.vid-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vid-body {
+  padding: 9px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.vid-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.vid-ch {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vid-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--text-mute);
+}
+
+.vid-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.home-blank {
+  min-height: 260px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.pager-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: "JetBrains Mono", Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.pager-btn:active {
+  transform: scale(0.96);
+}
+
+.pager-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.pager-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+.goods-section {
+  margin-top: 8px;
+}
+
+.goods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .goods-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.goods-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.goods-card:active {
+  transform: scale(0.98);
+}
+
+.goods-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.goods-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.goods-body {
+  padding: 9px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.goods-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.goods-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.goods-type {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.goods-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.goods-concert {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Photo Archive */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.photo-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 8px 8px 12px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.photo-card:active {
+  transform: scale(0.98);
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-cap {
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.photo-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.photo-text {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-box {
+  background: var(--bg-elev);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--text-sub);
+}
+
+.empty-box p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Projects */
+.notice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notice-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.notice-card.highlight {
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+}
+
+.notice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.notice-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.notice-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.notice-body {
+  font-size: 13.5px;
+  color: var(--text-sub);
+  margin: 0 0 12px;
+}
+
+.notice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Modals */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 16, 0.58);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.sheet-backdrop.open {
+  display: flex;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.sheet h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 5px;
+}
+
+.field input, .field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-ghost {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-solid {
+  flex: 2;
+  min-height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-danger {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(220, 48, 72, 0.14);
+  color: #E03850;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  margin-bottom: 12px;
+}
+
+.prompt-bar {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.prompt-link, .edit-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-mute);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-toggle-btn.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+body:not(.edit-mode) .edit-only {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-avatar">
+        <img src="profile.jpg" alt="Glitter 프로필">
+      </div>
+      <div class="hero-info">
+        <div class="hero-code">CRAVITY MINHEE · ARCHIVE</div>
+        <h1 class="hero-title">Glitter</h1>
+        <p class="hero-sub">민희 ૮˃̵֊ ˂̵ ა💖 · 4K Fancam &amp; Photo</p>
+      </div>
+    </div>
+    <div class="hero-pills">
+      <a class="pill-link primary" href="https://x.com/glittermh" target="_blank" rel="noopener"><span class="pill-dot"></span>Twitter</a>
+      <a class="pill-link" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener"><span class="pill-dot"></span>YouTube</a>
+      <a class="pill-link" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Instagram</a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="메뉴">
+    <button class="tab-btn active" data-tab="home" type="button">홈</button>
+    <button class="tab-btn" data-tab="videos" type="button">영상</button>
+    <button class="tab-btn" data-tab="photos" type="button">사진</button>
+    <button class="tab-btn" data-tab="notices" type="button">프로젝트</button>
+    <button class="tab-btn" data-tab="accounts" type="button">계정</button>
+  </nav>
+
+  <!-- TAB 0: 홈 -->
+  <section id="tab-home" class="panel active">
+    <div class="home-blank" aria-label="홈 화면"></div>
+  </section>
+
+  <!-- TAB 1: 계정 -->
+  <section id="tab-accounts" class="panel">
+    <div class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">공식 계정</h2>
+        <span class="sec-note">Glitter (@glittermh)</span>
+      </div>
+      <div class="grid-2">
+        <a class="acc-row" href="https://x.com/glittermh" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat">Twitter · MAIN</div>
+            <div class="acc-handle">@glitterMH</div>
+            <div class="acc-desc">Photo · Preview · Notice</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+        <a class="acc-row" href="https://x.com/puppykmh" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat sub">Twitter · SUB</div>
+            <div class="acc-handle">@puppykmh</div>
+            <div class="acc-desc">Talk · Daily</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+        <a class="acc-row" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat">YouTube</div>
+            <div class="acc-handle">@glittermh</div>
+            <div class="acc-desc">Minhee 4K Fancam (110+)</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+        <a class="acc-row" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat">Instagram</div>
+            <div class="acc-handle">@puppykmh</div>
+            <div class="acc-desc">Photo · Reels</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+        <a class="acc-row" href="https://xhslink.cn/m/93q11MLLMWU" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat sub">Xiaohongshu (샤오홍슈)</div>
+            <div class="acc-handle">Glitter</div>
+            <div class="acc-desc">Photo · Clips</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+        <a class="acc-row" href="https://v.douyin.com/hmW5M7T8sns/" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat sub">Douyin (도우인)</div>
+            <div class="acc-handle">Glitter</div>
+            <div class="acc-desc">Short Clips</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+        <a class="acc-row" href="https://www.tiktok.com/@glittermh" target="_blank" rel="noopener">
+          <div class="acc-left">
+            <div class="acc-plat">TikTok</div>
+            <div class="acc-handle">@glittermh</div>
+            <div class="acc-desc">Short Clips</div>
+          </div>
+          <span class="acc-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 영상 -->
+  <section id="tab-videos" class="panel">
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-vfilter="all" type="button">전체 (110)</button>
+        <button class="chip" data-vfilter="2026" type="button">2026</button>
+        <button class="chip" data-vfilter="2025" type="button">2025</button>
+        <button class="chip" data-vfilter="2024" type="button">2024</button>
+        <button class="chip" data-vfilter="2023" type="button">2023</button>
+      </div>
+    </div>
+    <div id="vid-grid" class="vid-grid">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=8DtyToGBfas" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/8DtyToGBfas/hqdefault.jpg" loading="lazy" alt="261115-21 크래비티 콘서트 Odd One Out 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261115-21</span>
+          </div>
+          <p class="vid-title">콘서트 Odd One Out</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=1PnfSSq2nXE" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/1PnfSSq2nXE/hqdefault.jpg" loading="lazy" alt="261121 크래비티 콘서트 LOVE ME 민희 세로 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261121</span>
+          </div>
+          <p class="vid-title">콘서트 LOVE ME (세로)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=WrrzJlylpj0" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/WrrzJlylpj0/hqdefault.jpg" loading="lazy" alt="261115 크래비티 콘서트 호흡 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261115</span>
+          </div>
+          <p class="vid-title">콘서트 호흡</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=sIs8zZB1dfw" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/sIs8zZB1dfw/hqdefault.jpg" loading="lazy" alt="261114-15 크래비티 콘서트 Adore 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261114-15</span>
+          </div>
+          <p class="vid-title">콘서트 Adore</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=UsSuIg4smWo" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/UsSuIg4smWo/hqdefault.jpg" loading="lazy" alt="261115 크래비티 콘서트 봄날의 우리 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261115</span>
+          </div>
+          <p class="vid-title">콘서트 봄날의 우리</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=wyapxrVfwkg" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/wyapxrVfwkg/hqdefault.jpg" loading="lazy" alt="261115 크래비티 콘서트 FEVER 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261115</span>
+          </div>
+          <p class="vid-title">콘서트 FEVER</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=13dtEbnAPVQ" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/13dtEbnAPVQ/hqdefault.jpg" loading="lazy" alt="261114 크래비티 콘서트 Wish Upon A Star 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261114</span>
+          </div>
+          <p class="vid-title">콘서트 Wish Upon A Star</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=WRcyEb1CYKM" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/WRcyEb1CYKM/hqdefault.jpg" loading="lazy" alt="261114-15 크래비티 콘서트 JELLO 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261114-15</span>
+          </div>
+          <p class="vid-title">콘서트 JELLO</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=vYSdDNF3B-k" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/vYSdDNF3B-k/hqdefault.jpg" loading="lazy" alt="261107 크래비티 KGMA Intro + AWAKE + LOUDER 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261107</span>
+          </div>
+          <p class="vid-title">KGMA Intro + AWAKE + LOUDER</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=rVDNK-Z1-2M" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/rVDNK-Z1-2M/hqdefault.jpg" loading="lazy" alt="261010 크래비티 미니팬미팅 LOUDER 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">261010</span>
+          </div>
+          <p class="vid-title">미니팬미팅 LOUDER</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=wc6m4FLJ2lI" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/wc6m4FLJ2lI/hqdefault.jpg" loading="lazy" alt="260725 크래비티 보령 머드페스티벌 Lemonade Fever 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">260725</span>
+          </div>
+          <p class="vid-title">보령 머드페스티벌 Lemonade Fever</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=FNjk0MmHAVA" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/FNjk0MmHAVA/hqdefault.jpg" loading="lazy" alt="260509 크래비티 미니팬미팅 커버 민희 직캠 CRAVITY MINHEE Mini Fanmeeting Cover. 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">260509</span>
+          </div>
+          <p class="vid-title">미니팬미팅 커버</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=xKDORcefB2g" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/xKDORcefB2g/hqdefault.jpg" loading="lazy" alt="260207-08 크래비티 팬콘 좋아하나봐 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">260207-08</span>
+          </div>
+          <p class="vid-title">팬콘 좋아하나봐</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=a4bGmvC8IPU" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/a4bGmvC8IPU/hqdefault.jpg" loading="lazy" alt="260207-08 크래비티 팬콘 VIVID 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">260207-08</span>
+          </div>
+          <p class="vid-title">팬콘 VIVID</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=awuX0KO8o9A" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/awuX0KO8o9A/hqdefault.jpg" loading="lazy" alt="260207-08 크래비티 팬콘 Click, Flash, Pow 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">260207-08</span>
+          </div>
+          <p class="vid-title">팬콘 Click, Flash, Pow</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=6mhP9sBQJKg" target="_blank" rel="noopener" data-year="2026">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/6mhP9sBQJKg/hqdefault.jpg" loading="lazy" alt="260207 크래비티 팬콘 고백(Confession) 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">260207</span>
+          </div>
+          <p class="vid-title">팬콘 고백(Confession)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=HsDyTYiGpm0" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/HsDyTYiGpm0/hqdefault.jpg" loading="lazy" alt="251114 크래비티 KGMA Intro + SWISH + Lemonade Fever 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">251114</span>
+          </div>
+          <p class="vid-title">KGMA Intro + SWISH + Lemonade Fever</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=UKlweHjIxvY" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/UKlweHjIxvY/hqdefault.jpg" loading="lazy" alt="250830 크래비티 클릭더스타 페스티벌 SET NET G0?! 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250830</span>
+          </div>
+          <p class="vid-title">클릭더스타 페스티벌 SET NET G0?!</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=kaeWY-xlIec" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/kaeWY-xlIec/hqdefault.jpg" loading="lazy" alt="250713 크래비티 콘서트 Dilly Dally 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250713</span>
+          </div>
+          <p class="vid-title">콘서트 Dilly Dally</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Cm_PufSne4M" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Cm_PufSne4M/hqdefault.jpg" loading="lazy" alt="250801 크래비티 케이콘 HISTORIA 민희 직캠 CRAIVTY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250801</span>
+          </div>
+          <p class="vid-title">케이콘 HISTORIA</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=uvlvmGGN5kE" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/uvlvmGGN5kE/hqdefault.jpg" loading="lazy" alt="250713 크래비티 콘서트 Moonlight 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250713</span>
+          </div>
+          <p class="vid-title">콘서트 Moonlight</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=VhzaObUiJSE" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/VhzaObUiJSE/hqdefault.jpg" loading="lazy" alt="250712 크래비티 콘서트 Wish Upon A Star 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250712</span>
+          </div>
+          <p class="vid-title">콘서트 Wish Upon A Star</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=RWE-5HapHPg" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/RWE-5HapHPg/hqdefault.jpg" loading="lazy" alt="250712-13 크래비티 콘서트 Marionette 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250712-13</span>
+          </div>
+          <p class="vid-title">콘서트 Marionette</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=eemFevP3LaY" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/eemFevP3LaY/hqdefault.jpg" loading="lazy" alt="250713 크래비티 콘서트 기억을 걷는 시간 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250713</span>
+          </div>
+          <p class="vid-title">콘서트 기억을 걷는 시간</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Px0M8X6wafI" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Px0M8X6wafI/hqdefault.jpg" loading="lazy" alt="250705 크래비티 팬싸 SET NET G0?! 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250705</span>
+          </div>
+          <p class="vid-title">팬싸 SET NET G0?!</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=V06Z3Rc4XIs" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/V06Z3Rc4XIs/hqdefault.jpg" loading="lazy" alt="250628 크래비티 팬싸 SET NET G0?! 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250628</span>
+          </div>
+          <p class="vid-title">팬싸 SET NET G0?!</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=ZSagsXBNPGQ" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/ZSagsXBNPGQ/hqdefault.jpg" loading="lazy" alt="250627 크래비티 팬싸 SET NET G0?! 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250627</span>
+          </div>
+          <p class="vid-title">팬싸 SET NET G0?!</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=AMVvTaxnrfY" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/AMVvTaxnrfY/hqdefault.jpg" loading="lazy" alt="250621 크래비티 서울가요대상 Love or Die &amp; Now or Never 민희 직캠 CRAVITY MINHEE 4K FA"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250621</span>
+          </div>
+          <p class="vid-title">서울가요대상 Love or Die &amp; Now or Never</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=uM0cPPY38ig" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/uM0cPPY38ig/hqdefault.jpg" loading="lazy" alt="250531 크래비티 KPOP MASTERZ in KL VENI VIDI VICI 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250531</span>
+          </div>
+          <p class="vid-title">KPOP MASTERZ in KL VENI VIDI VICI</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=-pQAzIYlWTI" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/-pQAzIYlWTI/hqdefault.jpg" loading="lazy" alt="250509 크래비티 케이콘 Jelly Bean 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250509</span>
+          </div>
+          <p class="vid-title">케이콘 Jelly Bean</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Jln3Mb5Ta4U" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Jln3Mb5Ta4U/hqdefault.jpg" loading="lazy" alt="250511 크래비티 케이콘 Fact Check (NCT127) 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250511</span>
+          </div>
+          <p class="vid-title">케이콘 Fact Check (NCT127)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=cBqGnKVPbg4" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/cBqGnKVPbg4/hqdefault.jpg" loading="lazy" alt="250427 기아 타이거즈 시구 야구장 크래비티 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250427</span>
+          </div>
+          <p class="vid-title">기아 타이거즈 시구 야구장</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=db1q7D0B-Es" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/db1q7D0B-Es/hqdefault.jpg" loading="lazy" alt="250303 크래비티 팬싸 Now or Never 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250303</span>
+          </div>
+          <p class="vid-title">팬싸 Now or Never</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=19f4SSI3jfQ" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/19f4SSI3jfQ/hqdefault.jpg" loading="lazy" alt="240928 크래비티 팬콘 Ready or Not &amp; Groovy &amp; PARTY ROCK 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928</span>
+          </div>
+          <p class="vid-title">팬콘 Ready or Not &amp; Groovy &amp; PARTY ROCK</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=bMiPP-uJg5g" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/bMiPP-uJg5g/hqdefault.jpg" loading="lazy" alt="240928-29 크래비티 팬콘 My Turn 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928-29</span>
+          </div>
+          <p class="vid-title">팬콘 My Turn</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=nTqa3ybh6-s" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/nTqa3ybh6-s/hqdefault.jpg" loading="lazy" alt="250201 크래비티 한복 팬싸 Now or Never 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250201</span>
+          </div>
+          <p class="vid-title">한복 팬싸 Now or Never</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=YpM3Akqa-7A" target="_blank" rel="noopener" data-year="2025">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/YpM3Akqa-7A/hqdefault.jpg" loading="lazy" alt="250202 크래비티 팬싸 Now or Never 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">250202</span>
+          </div>
+          <p class="vid-title">팬싸 Now or Never</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Ly98IfNHsjw" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Ly98IfNHsjw/hqdefault.jpg" loading="lazy" alt="241225 크래비티 가요대전 Now or Never 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">241225</span>
+          </div>
+          <p class="vid-title">가요대전 Now or Never</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=IhfpCL4wUVs" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/IhfpCL4wUVs/hqdefault.jpg" loading="lazy" alt="241220 크래비티 가요대축제 Now or Never 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">241220</span>
+          </div>
+          <p class="vid-title">가요대축제 Now or Never</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=YLEmhpivpEI" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/YLEmhpivpEI/hqdefault.jpg" loading="lazy" alt="241220 크래비티 가요대축제 MAD 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">241220</span>
+          </div>
+          <p class="vid-title">가요대축제 MAD</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=DnAczW6yFUA" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/DnAczW6yFUA/hqdefault.jpg" loading="lazy" alt="240928-29 크래비티 팬콘 Gas Pedal 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928-29</span>
+          </div>
+          <p class="vid-title">팬콘 Gas Pedal</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=dY9CHO47R9s" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/dY9CHO47R9s/hqdefault.jpg" loading="lazy" alt="240928 크래비티 팬콘 Adrenaline 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928</span>
+          </div>
+          <p class="vid-title">팬콘 Adrenaline</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=4rq2HtJIBXM" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/4rq2HtJIBXM/hqdefault.jpg" loading="lazy" alt="241012 크래비티 골든웨이브 Intro + Love or Die 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">241012</span>
+          </div>
+          <p class="vid-title">골든웨이브 Intro + Love or Die</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=bdwspDoykuM" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/bdwspDoykuM/hqdefault.jpg" loading="lazy" alt="241012 크래비티 골든웨이브 소나기 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">241012</span>
+          </div>
+          <p class="vid-title">골든웨이브 소나기</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=V1V7fliof4s" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/V1V7fliof4s/hqdefault.jpg" loading="lazy" alt="240928-29 크래비티 팬콘 Break all the Rules 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928-29</span>
+          </div>
+          <p class="vid-title">팬콘 Break all the Rules</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Il_Tkvv8UNk" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Il_Tkvv8UNk/hqdefault.jpg" loading="lazy" alt="240928 크래비티 팬콘 Flame 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928</span>
+          </div>
+          <p class="vid-title">팬콘 Flame</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=I-eLJMTOtsg" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/I-eLJMTOtsg/hqdefault.jpg" loading="lazy" alt="240928-09 크래비티 팬콘 VENI VIDI VICI (로드투킹덤 ver.) 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928-09</span>
+          </div>
+          <p class="vid-title">팬콘 VENI VIDI VICI (로드투킹덤 ver.)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=OxsiRCJgnCk" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/OxsiRCJgnCk/hqdefault.jpg" loading="lazy" alt="240928-29 크래비티 팬콘 Jopping (SuperM) 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928-29</span>
+          </div>
+          <p class="vid-title">팬콘 Jopping (SuperM)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=C219sTD76A8" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/C219sTD76A8/hqdefault.jpg" loading="lazy" alt="240928-29 크래비티 팬콘 독 : Fear (SEVENTEEN) 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240928-29</span>
+          </div>
+          <p class="vid-title">팬콘 독 : Fear (SEVENTEEN)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Bq6L0w0Ov6U" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Bq6L0w0Ov6U/hqdefault.jpg" loading="lazy" alt="240917 민희야 생일축하해💖"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240917</span>
+          </div>
+          <p class="vid-title">민희야 생일축하해💖</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=9kdNKU_KEWo" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/9kdNKU_KEWo/hqdefault.jpg" loading="lazy" alt="240721 크래비티 가요대전 Love or Die 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240721</span>
+          </div>
+          <p class="vid-title">가요대전 Love or Die</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=iVD91agekdU" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/iVD91agekdU/hqdefault.jpg" loading="lazy" alt="240420 크래비티 팬싸 C&#x27;est La Vie 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240420</span>
+          </div>
+          <p class="vid-title">팬싸 C&#x27;est La Vie</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=2KC9dYEaWgw" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/2KC9dYEaWgw/hqdefault.jpg" loading="lazy" alt="240421 크래비티 팬싸 C&#x27;est La Vie 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240421</span>
+          </div>
+          <p class="vid-title">팬싸 C&#x27;est La Vie</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=IBrWjINJ8Qw" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/IBrWjINJ8Qw/hqdefault.jpg" loading="lazy" alt="240511 크래비티 팬싸 C&#x27;est La Vie 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240511</span>
+          </div>
+          <p class="vid-title">팬싸 C&#x27;est La Vie</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=b1U9xfcErBE" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/b1U9xfcErBE/hqdefault.jpg" loading="lazy" alt="240406 크래비티 팬콘 MEGAPHONE 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406</span>
+          </div>
+          <p class="vid-title">팬콘 MEGAPHONE</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=MXpK8ojXLzw" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/MXpK8ojXLzw/hqdefault.jpg" loading="lazy" alt="240518 크래비티 경희대 스프링브리즈 PARTY ROCK 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240518</span>
+          </div>
+          <p class="vid-title">경희대 스프링브리즈 PARTY ROCK</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KUuVF2cMR-E" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KUuVF2cMR-E/hqdefault.jpg" loading="lazy" alt="240519 크래비티 메가콘서트 Love or Die 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240519</span>
+          </div>
+          <p class="vid-title">메가콘서트 Love or Die</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=FlzFXbzhAiM" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/FlzFXbzhAiM/hqdefault.jpg" loading="lazy" alt="240519 크래비티 메가콘서트 C&#x27;est La Vie 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240519</span>
+          </div>
+          <p class="vid-title">메가콘서트 C&#x27;est La Vie</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=_WpOqxK_WCY" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/_WpOqxK_WCY/hqdefault.jpg" loading="lazy" alt="240518 크래비티 경희대 스프링브리즈 Love or Die 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240518</span>
+          </div>
+          <p class="vid-title">경희대 스프링브리즈 Love or Die</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=VNCkaZK-M7Y" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/VNCkaZK-M7Y/hqdefault.jpg" loading="lazy" alt="240518 크래비티 경희대 스프링브리즈 FLY 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240518</span>
+          </div>
+          <p class="vid-title">경희대 스프링브리즈 FLY</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=q8R4tGsE9v4" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/q8R4tGsE9v4/hqdefault.jpg" loading="lazy" alt="240406-07 크래비티 팬콘 Baddie 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406-07</span>
+          </div>
+          <p class="vid-title">팬콘 Baddie</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=WwoHVDEcHNA" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/WwoHVDEcHNA/hqdefault.jpg" loading="lazy" alt="240406 크래비티 팬콘 Ready or Not 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406</span>
+          </div>
+          <p class="vid-title">팬콘 Ready or Not</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=8WJwXBBo5-g" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/8WJwXBBo5-g/hqdefault.jpg" loading="lazy" alt="240406 크래비티 팬콘 Cheese 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406</span>
+          </div>
+          <p class="vid-title">팬콘 Cheese</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=8jqamPJImQ0" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/8jqamPJImQ0/hqdefault.jpg" loading="lazy" alt="240406-07 크래비티 팬콘 파이팅 해야지 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406-07</span>
+          </div>
+          <p class="vid-title">팬콘 파이팅 해야지</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=tODHuX5BWhc" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/tODHuX5BWhc/hqdefault.jpg" loading="lazy" alt="240406 크래비티 팬콘 Mammoth 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406</span>
+          </div>
+          <p class="vid-title">팬콘 Mammoth</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=bu5I6m6KKhg" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/bu5I6m6KKhg/hqdefault.jpg" loading="lazy" alt="240406-07 크래비티 팬콘 챔피언 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406-07</span>
+          </div>
+          <p class="vid-title">팬콘 챔피언</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=kGQFi3kSjW0" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/kGQFi3kSjW0/hqdefault.jpg" loading="lazy" alt="240406-07 크래비티 팬콘 C&#x27;est La Vie 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240406-07</span>
+          </div>
+          <p class="vid-title">팬콘 C&#x27;est La Vie</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=YMjgkHlg3Sc" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/YMjgkHlg3Sc/hqdefault.jpg" loading="lazy" alt="240121 크래비티 팬싸 호랑이 · 전야 · Jopping · MANIAC 민희 커버 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240121</span>
+          </div>
+          <p class="vid-title">팬싸 호랑이 · 전야 · Jopping · MANIAC</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KfDXogKGefc" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KfDXogKGefc/hqdefault.jpg" loading="lazy" alt="240112 크래비티 셰어링 앤 투게더 콘서트 Ready or Not 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240112</span>
+          </div>
+          <p class="vid-title">셰어링 앤 투게더 콘서트 Ready or Not</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KG8OrtFo1so" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KG8OrtFo1so/hqdefault.jpg" loading="lazy" alt="240121 크래비티 팬사인회 Cheese 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240121</span>
+          </div>
+          <p class="vid-title">팬사인회 Cheese</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=QMfPqiOagWk" target="_blank" rel="noopener" data-year="2024">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/QMfPqiOagWk/hqdefault.jpg" loading="lazy" alt="240112 크래비티 셰어링 앤 투게더 콘서트 Cheese 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">240112</span>
+          </div>
+          <p class="vid-title">셰어링 앤 투게더 콘서트 Cheese</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KglP7NLaIhM" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KglP7NLaIhM/hqdefault.jpg" loading="lazy" alt="231129 크래비티 코리안 페스티벌 PARTY ROCK 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231129</span>
+          </div>
+          <p class="vid-title">코리안 페스티벌 PARTY ROCK</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=1arajzv4ufM" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/1arajzv4ufM/hqdefault.jpg" loading="lazy" alt="231231 크래비티 가요대제전 MEGAPHONE 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231231</span>
+          </div>
+          <p class="vid-title">가요대제전 MEGAPHONE</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=XgwK7z26Mbw" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/XgwK7z26Mbw/hqdefault.jpg" loading="lazy" alt="231225 크래비티 가요대전 Groovy 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231225</span>
+          </div>
+          <p class="vid-title">가요대전 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=tOrsB9vslwM" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/tOrsB9vslwM/hqdefault.jpg" loading="lazy" alt="231215 크래비티 뮤직뱅크 글로벌 페스티벌 MEGAPHONE 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231215</span>
+          </div>
+          <p class="vid-title">뮤직뱅크 글로벌 페스티벌 MEGAPHONE</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=zdTmUWij1Zk" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/zdTmUWij1Zk/hqdefault.jpg" loading="lazy" alt="231129 크래비티 코리안 페스티벌 Ready Or Not 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231129</span>
+          </div>
+          <p class="vid-title">코리안 페스티벌 Ready Or Not</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=rb94eT2KxD0" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/rb94eT2KxD0/hqdefault.jpg" loading="lazy" alt="231112 크래비티 팬사인회 MEGAPHONE 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231112</span>
+          </div>
+          <p class="vid-title">팬사인회 MEGAPHONE</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KWtEqNCiqv8" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KWtEqNCiqv8/hqdefault.jpg" loading="lazy" alt="231105 크래비티 팬사인회 MEGAPHONE 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">231105</span>
+          </div>
+          <p class="vid-title">팬사인회 MEGAPHONE</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=SvUuQPKW_QI" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/SvUuQPKW_QI/hqdefault.jpg" loading="lazy" alt="230923 크래비티 미니팬미팅 커버 민희 직캠 CRAVITY Mini Fan Meeting MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230923</span>
+          </div>
+          <p class="vid-title">미니팬미팅 커버</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Jk8IOaqBjwo" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Jk8IOaqBjwo/hqdefault.jpg" loading="lazy" alt="230916 크래비티 팬사인회 Ready or Not 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230916</span>
+          </div>
+          <p class="vid-title">팬사인회 Ready or Not</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=SpzDXQPw5eA" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/SpzDXQPw5eA/hqdefault.jpg" loading="lazy" alt="230917 민희야 생일 축하해 💖"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230917</span>
+          </div>
+          <p class="vid-title">민희야 생일 축하해 💖</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=9MOFQTP1o6Y" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/9MOFQTP1o6Y/hqdefault.jpg" loading="lazy" alt="230513-14 크래비티 콘서트 JUMPER 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513-14</span>
+          </div>
+          <p class="vid-title">콘서트 JUMPER</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=iM8Bktr5XyM" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/iM8Bktr5XyM/hqdefault.jpg" loading="lazy" alt="230513 크래비티 콘서트 GO GO 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513</span>
+          </div>
+          <p class="vid-title">콘서트 GO GO</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=e83w5bn0bdo" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/e83w5bn0bdo/hqdefault.jpg" loading="lazy" alt="230513 크래비티 콘서트 Groovy 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513</span>
+          </div>
+          <p class="vid-title">콘서트 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=qsLBSIsl_O4" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/qsLBSIsl_O4/hqdefault.jpg" loading="lazy" alt="230513-14 크래비티 콘서트 VENI VIDI VICI 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513-14</span>
+          </div>
+          <p class="vid-title">콘서트 VENI VIDI VICI</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=bDdr3djFQcY" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/bDdr3djFQcY/hqdefault.jpg" loading="lazy" alt="230513-14 크래비티 콘서트 POW! 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513-14</span>
+          </div>
+          <p class="vid-title">콘서트 POW!</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=hlcO7cEceSs" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/hlcO7cEceSs/hqdefault.jpg" loading="lazy" alt="230513-14 크래비티 콘서트 VIVID 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513-14</span>
+          </div>
+          <p class="vid-title">콘서트 VIVID</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=xPNjULLrO3U" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/xPNjULLrO3U/hqdefault.jpg" loading="lazy" alt="230513-14 크래비티 콘서트 Bad Habits 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513-14</span>
+          </div>
+          <p class="vid-title">콘서트 Bad Habits</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=8zDPdw17vJk" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/8zDPdw17vJk/hqdefault.jpg" loading="lazy" alt="230514 크래비티 콘서트 GAMBLER (MONSTA X) 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230514</span>
+          </div>
+          <p class="vid-title">콘서트 GAMBLER (MONSTA X)</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=lyzBW8qtHpE" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/lyzBW8qtHpE/hqdefault.jpg" loading="lazy" alt="230513-14 크래비티 콘서트 FLY 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230513-14</span>
+          </div>
+          <p class="vid-title">콘서트 FLY</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=ZAcNbu0xOSg" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/ZAcNbu0xOSg/hqdefault.jpg" loading="lazy" alt="230514 크래비티 콘서트 New Addiction 민희 직캠 CRAVITY MINHEE 4K FANCAM"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230514</span>
+          </div>
+          <p class="vid-title">콘서트 New Addiction</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=o7VhUjsqTSg" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/o7VhUjsqTSg/hqdefault.jpg" loading="lazy" alt="230218-19 크래비티 팬콘 PARTY ROCK 민희 직캠 CRAVITY MINHEE 4K Fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230218-19</span>
+          </div>
+          <p class="vid-title">팬콘 PARTY ROCK</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=q4EXQU3_kp0" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/q4EXQU3_kp0/hqdefault.jpg" loading="lazy" alt="230315 크래비티 아이돌라디오 Dance Medley 민희 직캠 CRAVITY MINHEE 4K Fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230315</span>
+          </div>
+          <p class="vid-title">아이돌라디오 Dance Medley</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=7YOrKzxjdXY" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/7YOrKzxjdXY/hqdefault.jpg" loading="lazy" alt="230311 크래비티 미니팬미팅 커버댄스 민희 직캠 CRAVITY Mini Fan Meeting MINHEE 4K Fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230311</span>
+          </div>
+          <p class="vid-title">미니팬미팅 커버댄스</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=oMTYrlcocOc" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/oMTYrlcocOc/hqdefault.jpg" loading="lazy" alt="230416 크래비티 광주 팬싸 Groovy 민희 직캠 Cravity MINHEE 4K Fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230416</span>
+          </div>
+          <p class="vid-title">광주 팬싸 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=j_wR8RzuXdE" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/j_wR8RzuXdE/hqdefault.jpg" loading="lazy" alt="230325 크래비티 팬사인회 Groovy 민희 직캠 Cravity MINHEE 4K Fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230325</span>
+          </div>
+          <p class="vid-title">팬사인회 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Eme7rTNtZ0I" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Eme7rTNtZ0I/hqdefault.jpg" loading="lazy" alt="230312 크래비티 팬사인회 Groovy 민희 직캠 Cravity MINHEE 4K Fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230312</span>
+          </div>
+          <p class="vid-title">팬사인회 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Z4AjEzhNMk8" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Z4AjEzhNMk8/hqdefault.jpg" loading="lazy" alt="230324 크래비티 팬사인회 Groovy 민희 직캠 Cravity MINHEE 4K fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230324</span>
+          </div>
+          <p class="vid-title">팬사인회 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=xFg_NZgZa9M" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/xFg_NZgZa9M/hqdefault.jpg" loading="lazy" alt="230331 크래비티 순천만 국제정원 박람회 Groovy 민희 직캠 Cravity MINHEE 4K fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230331</span>
+          </div>
+          <p class="vid-title">순천만 국제정원 박람회 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=cQVVz8laiBg" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/cQVVz8laiBg/hqdefault.jpg" loading="lazy" alt="230331 크래비티 순천만 국제정원 박람회 PARTY ROCK 민희 직캠 Cravity MINHEE 4K fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230331</span>
+          </div>
+          <p class="vid-title">순천만 국제정원 박람회 PARTY ROCK</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=Lz0wu8c-fGA" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/Lz0wu8c-fGA/hqdefault.jpg" loading="lazy" alt="230314 크래비티 팬사인회 Groovy 민희 직캠 Cravity MINHEE 4K fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230314</span>
+          </div>
+          <p class="vid-title">팬사인회 Groovy</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=xpUQZ4AjBpc" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/xpUQZ4AjBpc/hqdefault.jpg" loading="lazy" alt="230319 크래비티 팬사인회 Shock 민희 직캠 Cravity MINHEE 4K fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230319</span>
+          </div>
+          <p class="vid-title">팬사인회 Shock</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=MMFQQKQBXyE" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/MMFQQKQBXyE/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 VENI VIDI VICI 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 VENI VIDI VICI</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KzcNwjDAqKc" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KzcNwjDAqKc/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 좋아하나봐 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 좋아하나봐</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=RLxTStfsANI" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/RLxTStfsANI/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 My Turn 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 My Turn</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=HNCLPv7r_Ug" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/HNCLPv7r_Ug/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 FLIP THE FRAME 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 FLIP THE FRAME</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=K14yNBDrJm0" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/K14yNBDrJm0/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 Knock Knock 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 Knock Knock</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=JvNBNiPrxgY" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/JvNBNiPrxgY/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 Hug 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 Hug</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=tY4WXvYHDO0" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/tY4WXvYHDO0/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 랜덤플레이 댄스 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 랜덤플레이 댄스</p>
+        </div>
+      </a>
+      <a class="vid-card" href="https://www.youtube.com/watch?v=oWAQG4ndqxc" target="_blank" rel="noopener" data-year="2023">
+        <div class="vid-thumb"><img src="https://i.ytimg.com/vi/oWAQG4ndqxc/hqdefault.jpg" loading="lazy" alt="230219 크래비티 팬콘 Gas Pedal 가스페달 민희 직캠 Cravity Fan concert MINHEE fancam"></div>
+        <div class="vid-body">
+          <div class="vid-meta">
+            <span class="vid-ch">Glitter</span>
+            <span class="vid-date">230219</span>
+          </div>
+          <p class="vid-title">팬콘 Gas Pedal 가스페달</p>
+        </div>
+      </a>
+    </div>
+    <div id="vid-pager" class="pager" aria-label="영상 페이지 이동"></div>
+  </section>
+
+  <!-- TAB 3: 사진 -->
+  <section id="tab-photos" class="panel">
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-pfilter="all" type="button">전체 사진</button>
+        <button class="chip" data-pfilter="concert" type="button">콘서트·공연</button>
+        <button class="chip" data-pfilter="fansign" type="button">팬싸·이벤트</button>
+        <button class="chip" data-pfilter="airport" type="button">출입국·일상</button>
+      </div>
+      <button class="btn-add edit-only" id="btn-pick-photo" type="button">+ 사진 올리기</button>
+      <input id="photo-file-input" type="file" accept="image/*" multiple hidden>
+    </div>
+    <div id="photo-grid" class="photo-grid"></div>
+    <div id="photo-empty" class="empty-box" style="display:none;">
+      <p>아직 올린 민희 사진이 없어요.<br>맨 아래 <strong>편집</strong> 버튼을 누르면 사진을 올릴 수 있어요!</p>
+    </div>
+  </section>
+
+  <!-- TAB 4: 프로젝트 -->
+  <section id="tab-notices" class="panel">
+    <div class="toolbar">
+      <div class="chips">
+        <button class="chip active" data-nfilter="all" type="button">전체</button>
+        <button class="chip" data-nfilter="sg" type="button">시즌그리팅</button>
+        <button class="chip" data-nfilter="goods" type="button">우치와·슬로건</button>
+        <button class="chip" data-nfilter="cafe" type="button">생일카페</button>
+      </div>
+      <button class="btn-add edit-only" id="btn-open-notice-modal" type="button">+ 프로젝트 추가</button>
+    </div>
+    <div id="notice-stack" class="notice-stack">
+      <div class="goods-section notice-card" data-ncat="goods" style="padding: 16px;">
+        <div class="sec-head" style="margin-bottom: 12px;">
+          <h3 class="sec-title">우치와 &amp; 슬로건 아카이브 (13)</h3>
+          <span class="sec-note">2023 – 2026</span>
+        </div>
+        <div id="goods-grid" class="goods-grid">
+        <div class="goods-card" data-year="2026" data-concert="SONOROUS 콘서트" data-name="강초코 ver. (우치와 · 미니 우치와 · 슬로건)">
+          <div class="goods-frame"><img src="goods/2026-sonorous-gangchoco.jpg" loading="lazy" alt="2026 SONOROUS 콘서트 강초코 ver. (우치와 · 미니 우치와 · 슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2026</span>
+              <span class="goods-type">우치와·슬로건</span>
+            </div>
+            <p class="goods-name">강초코 ver.</p>
+            <div class="goods-concert">SONOROUS 콘서트</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2026" data-concert="SONOROUS 콘서트" data-name="강쿠마 ver. (우치와 · 미니 우치와 · 슬로건)">
+          <div class="goods-frame"><img src="goods/2026-sonorous-gangkuma.jpg" loading="lazy" alt="2026 SONOROUS 콘서트 강쿠마 ver. (우치와 · 미니 우치와 · 슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2026</span>
+              <span class="goods-type">우치와·슬로건</span>
+            </div>
+            <p class="goods-name">강쿠마 ver.</p>
+            <div class="goods-concert">SONOROUS 콘서트</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2026" data-concert="VITI FESTA 팬콘" data-name="수트 ver. (하트 우치와)">
+          <div class="goods-frame"><img src="goods/2026-viti-festa-suit.jpg" loading="lazy" alt="2026 VITI FESTA 팬콘 수트 ver. (하트 우치와)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2026</span>
+              <span class="goods-type">우치와</span>
+            </div>
+            <p class="goods-name">수트 ver.</p>
+            <div class="goods-concert">VITI FESTA 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2025" data-concert="Date to Crave 콘서트" data-name="STAR ver (하트 우치와 · 슬로건)">
+          <div class="goods-frame"><img src="goods/2025-date-to-crave-star.jpg" loading="lazy" alt="2025 Date to Crave 콘서트 STAR ver (하트 우치와 · 슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2025</span>
+              <span class="goods-type">우치와·슬로건</span>
+            </div>
+            <p class="goods-name">STAR ver</p>
+            <div class="goods-concert">Date to Crave 콘서트</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2025" data-concert="Date to Crave 콘서트" data-name="PEACH ver (하트 우치와 · 슬로건)">
+          <div class="goods-frame"><img src="goods/2025-date-to-crave-peach.jpg" loading="lazy" alt="2025 Date to Crave 콘서트 PEACH ver (하트 우치와 · 슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2025</span>
+              <span class="goods-type">우치와·슬로건</span>
+            </div>
+            <p class="goods-name">PEACH ver</p>
+            <div class="goods-concert">Date to Crave 콘서트</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2024" data-concert="BEYOND YOUR MEMORIES 팬콘" data-name="강콕 ver. (하트 우치와)">
+          <div class="goods-frame"><img src="goods/2024-beyond-your-memories-gangkok.jpg" loading="lazy" alt="2024 BEYOND YOUR MEMORIES 팬콘 강콕 ver. (하트 우치와)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2024</span>
+              <span class="goods-type">우치와</span>
+            </div>
+            <p class="goods-name">강콕 ver.</p>
+            <div class="goods-concert">BEYOND YOUR MEMORIES 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2024" data-concert="BEYOND YOUR MEMORIES 팬콘" data-name="강계란 ver. (하트 우치와)">
+          <div class="goods-frame"><img src="goods/2024-beyond-your-memories-gyran.jpg" loading="lazy" alt="2024 BEYOND YOUR MEMORIES 팬콘 강계란 ver. (하트 우치와)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2024</span>
+              <span class="goods-type">우치와</span>
+            </div>
+            <p class="goods-name">강계란 ver.</p>
+            <div class="goods-concert">BEYOND YOUR MEMORIES 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2024" data-concert="BEYOND YOUR MEMORIES 팬콘" data-name="토끼 ver. (슬로건)">
+          <div class="goods-frame"><img src="goods/2024-beyond-your-memories-tokki.jpg" loading="lazy" alt="2024 BEYOND YOUR MEMORIES 팬콘 토끼 ver. (슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2024</span>
+              <span class="goods-type">슬로건</span>
+            </div>
+            <p class="goods-name">토끼 ver.</p>
+            <div class="goods-concert">BEYOND YOUR MEMORIES 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2024" data-concert="LUVITY GAMES 팬콘" data-name="헹치와 ver. (원형 우치와)">
+          <div class="goods-frame"><img src="goods/2024-luvity-games-henggiwa.jpg" loading="lazy" alt="2024 LUVITY GAMES 팬콘 헹치와 ver. (원형 우치와)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2024</span>
+              <span class="goods-type">우치와</span>
+            </div>
+            <p class="goods-name">헹치와 ver.</p>
+            <div class="goods-concert">LUVITY GAMES 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2024" data-concert="LUVITY GAMES 팬콘" data-name="곰인형 ver. (슬로건)">
+          <div class="goods-frame"><img src="goods/2024-luvity-games-gomin.jpg" loading="lazy" alt="2024 LUVITY GAMES 팬콘 곰인형 ver. (슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2024</span>
+              <span class="goods-type">슬로건</span>
+            </div>
+            <p class="goods-name">곰인형 ver.</p>
+            <div class="goods-concert">LUVITY GAMES 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2024" data-concert="LUVITY GAMES 팬콘" data-name="볼콕 ver. (슬로건)">
+          <div class="goods-frame"><img src="goods/2024-luvity-games-bolkok.jpg" loading="lazy" alt="2024 LUVITY GAMES 팬콘 볼콕 ver. (슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2024</span>
+              <span class="goods-type">슬로건</span>
+            </div>
+            <p class="goods-name">볼콕 ver.</p>
+            <div class="goods-concert">LUVITY GAMES 팬콘</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2023" data-concert="MASTERPIECE 투어" data-name="미니강아띠 ver. (원형 우치와)">
+          <div class="goods-frame"><img src="goods/2023-masterpiece-mini-gangadi.jpg" loading="lazy" alt="2023 MASTERPIECE 투어 미니강아띠 ver. (원형 우치와)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2023</span>
+              <span class="goods-type">우치와</span>
+            </div>
+            <p class="goods-name">미니강아띠 ver.</p>
+            <div class="goods-concert">MASTERPIECE 투어</div>
+          </div>
+        </div>
+        <div class="goods-card" data-year="2023" data-concert="MASTERPIECE 투어" data-name="미니피치 ver. (슬로건)">
+          <div class="goods-frame"><img src="goods/2023-masterpiece-mini-peach.jpg" loading="lazy" alt="2023 MASTERPIECE 투어 미니피치 ver. (슬로건)"></div>
+          <div class="goods-body">
+            <div class="goods-meta">
+              <span class="goods-year">2023</span>
+              <span class="goods-type">슬로건</span>
+            </div>
+            <p class="goods-name">미니피치 ver.</p>
+            <div class="goods-concert">MASTERPIECE 투어</div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="prompt-bar">
+    <button class="edit-toggle-btn" id="btn-edit-mode" type="button">편집</button>
+    <a class="prompt-link edit-only" href="prompt:민희 아카이브 사이트 디자인이나 내용을 수정하고 싶어요">아카이브 수정 요청</a>
+  </div>
+</div>
+
+<!-- Photo Upload Metadata Modal -->
+<div id="photo-modal" class="sheet-backdrop" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3>사진 정보 입력 (<span id="photo-batch-count">1</span>장)</h3>
+    <div class="field">
+      <label for="photo-date-in">날짜 / 스케줄명</label>
+      <input id="photo-date-in" type="text" placeholder="예: 261218 출국 · 김포공항">
+    </div>
+    <div class="field">
+      <label for="photo-cat-in">카테고리</label>
+      <select id="photo-cat-in">
+        <option value="concert">콘서트·공연</option>
+        <option value="fansign">팬싸·이벤트</option>
+        <option value="airport">출입국·일상</option>
+      </select>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="btn-cancel-photo" type="button">취소</button>
+      <button class="btn-solid" id="btn-save-photo" type="button">아카이브에 올리기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Lightbox Modal -->
+<div id="lightbox-modal" class="sheet-backdrop" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <img id="lb-img" class="lightbox-img" alt="민희 사진">
+    <div class="photo-date" id="lb-date"></div>
+    <div class="photo-text" id="lb-cap" style="white-space:normal; margin-bottom:12px;"></div>
+    <div class="sheet-actions">
+      <button class="btn-danger edit-only" id="btn-del-photo" type="button">삭제</button>
+      <button class="btn-solid" id="btn-close-lb" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const editBtn = document.getElementById("btn-edit-mode");
+  function setEditMode(on) {
+    document.body.classList.toggle("edit-mode", on);
+    editBtn.classList.toggle("on", on);
+    editBtn.textContent = on ? "편집 완료" : "편집";
+    sessionStorage.setItem("glitter_edit", on ? "1" : "0");
+  }
+  editBtn.addEventListener("click", () => {
+    setEditMode(!document.body.classList.contains("edit-mode"));
+  });
+  setEditMode(sessionStorage.getItem("glitter_edit") === "1");
+
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".panel");
+  const savedTab = sessionStorage.getItem("glitter_tab") || "home";
+
+  function setTab(name) {
+    const valid = Array.from(panels).some(p => p.id === "tab-" + name);
+    const target = valid ? name : "home";
+    tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === target));
+    panels.forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+    sessionStorage.setItem("glitter_tab", target);
+  }
+  tabBtns.forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  setTab(savedTab);
+
+  // Static video year filter + pagination (20 per page = 10x2)
+  const VID_PAGE_SIZE = 20;
+  let vFilter = "all";
+  let vPage = 1;
+  const allVidCards = Array.from(document.querySelectorAll("#vid-grid .vid-card"));
+  const vidPager = document.getElementById("vid-pager");
+
+  function renderVideos(scrollToTop) {
+    const filtered = allVidCards.filter(card => vFilter === "all" || card.dataset.year === vFilter);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / VID_PAGE_SIZE));
+    if (vPage > totalPages) vPage = totalPages;
+    const start = (vPage - 1) * VID_PAGE_SIZE;
+    const end = start + VID_PAGE_SIZE;
+
+    allVidCards.forEach(card => { card.style.display = "none"; });
+    filtered.slice(start, end).forEach(card => { card.style.display = ""; });
+
+    vidPager.innerHTML = "";
+    if (totalPages > 1) {
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "pager-btn";
+      prevBtn.textContent = "이전";
+      prevBtn.disabled = vPage === 1;
+      prevBtn.addEventListener("click", () => {
+        if (vPage > 1) { vPage--; renderVideos(true); }
+      });
+      vidPager.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        pBtn.className = "pager-btn" + (i === vPage ? " active" : "");
+        pBtn.textContent = String(i);
+        pBtn.addEventListener("click", () => {
+          if (vPage !== i) { vPage = i; renderVideos(true); }
+        });
+        vidPager.appendChild(pBtn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "pager-btn";
+      nextBtn.textContent = "다음";
+      nextBtn.disabled = vPage === totalPages;
+      nextBtn.addEventListener("click", () => {
+        if (vPage < totalPages) { vPage++; renderVideos(true); }
+      });
+      vidPager.appendChild(nextBtn);
+    }
+
+    if (scrollToTop) {
+      const vidSection = document.getElementById("tab-videos");
+      if (vidSection) vidSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  document.querySelectorAll("[data-vfilter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      vFilter = btn.dataset.vfilter;
+      vPage = 1;
+      renderVideos(false);
+    });
+  });
+  renderVideos(false);
+
+  // Static project category filter
+  document.querySelectorAll("[data-nfilter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-nfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const nf = btn.dataset.nfilter;
+      document.querySelectorAll("#notice-stack .notice-card").forEach(card => {
+        card.style.display = (nf === "all" || card.dataset.ncat === nf) ? "" : "none";
+      });
+    });
+  });
+
+  // Goods archive lightbox
+  document.querySelectorAll("#goods-grid .goods-card").forEach(card => {
+    card.addEventListener("click", () => {
+      activePhotoKey = null;
+      const img = card.querySelector("img");
+      document.getElementById("lb-img").src = img ? img.src : "";
+      document.getElementById("lb-date").textContent = card.dataset.year + " · " + card.dataset.concert;
+      document.getElementById("lb-cap").textContent = card.dataset.name;
+      document.getElementById("btn-del-photo").style.display = "none";
+      lbModal.classList.add("open");
+    });
+  });
+
+  // Photos
+  let pFilter = "all";
+  let pendingFiles = [];
+  let activePhotoKey = null;
+  const photoGrid = document.getElementById("photo-grid");
+  const photoEmpty = document.getElementById("photo-empty");
+  const photoInput = document.getElementById("photo-file-input");
+  const photoModal = document.getElementById("photo-modal");
+  const lbModal = document.getElementById("lightbox-modal");
+
+  function loadPhotos() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("photo_")) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.src) out.push({ key: k, ...item });
+        } catch (e) {}
+      }
+    }
+    return out.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+  }
+
+  function renderPhotos() {
+    const items = loadPhotos().filter(p => pFilter === "all" || p.cat === pFilter);
+    photoGrid.innerHTML = "";
+    photoEmpty.style.display = items.length ? "none" : "block";
+    items.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "photo-card";
+      card.addEventListener("click", () => {
+        activePhotoKey = p.key;
+        document.getElementById("lb-img").src = p.src;
+        document.getElementById("lb-date").textContent = p.date || "MINHEE";
+        document.getElementById("lb-cap").textContent = p.caption || "";
+        document.getElementById("btn-del-photo").style.display = "";
+        lbModal.classList.add("open");
+      });
+
+      const frame = document.createElement("div");
+      frame.className = "photo-frame";
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.caption || "민희 사진";
+      frame.appendChild(img);
+
+      const cap = document.createElement("div");
+      cap.className = "photo-cap";
+      const dt = document.createElement("div");
+      dt.className = "photo-date";
+      dt.textContent = p.date || "MINHEE";
+      const tx = document.createElement("div");
+      tx.className = "photo-text";
+      tx.textContent = p.caption || "아카이브";
+
+      cap.appendChild(dt);
+      cap.appendChild(tx);
+      card.appendChild(frame);
+      card.appendChild(cap);
+      photoGrid.appendChild(card);
+    });
+  }
+
+  document.getElementById("btn-close-lb").addEventListener("click", () => lbModal.classList.remove("open"));
+  document.getElementById("btn-del-photo").addEventListener("click", () => {
+    if (activePhotoKey) {
+      localStorage.removeItem(activePhotoKey);
+      activePhotoKey = null;
+      lbModal.classList.remove("open");
+      renderPhotos();
+    }
+  });
+
+  document.querySelectorAll("[data-pfilter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-pfilter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      pFilter = btn.dataset.pfilter;
+      renderPhotos();
+    });
+  });
+
+  document.getElementById("btn-pick-photo").addEventListener("click", () => photoInput.click());
+  photoInput.addEventListener("change", () => {
+    if (!photoInput.files || !photoInput.files.length) return;
+    pendingFiles = Array.from(photoInput.files);
+    document.getElementById("photo-batch-count").textContent = String(pendingFiles.length);
+    photoModal.classList.add("open");
+  });
+  document.getElementById("btn-cancel-photo").addEventListener("click", () => {
+    pendingFiles = [];
+    photoInput.value = "";
+    photoModal.classList.remove("open");
+  });
+
+  function compressImage(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 960;
+          let w = img.width, h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
+            else { w = Math.round(w * maxSide / h); h = maxSide; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("btn-save-photo").addEventListener("click", async () => {
+    const raw = document.getElementById("photo-date-in").value.trim();
+    const cat = document.getElementById("photo-cat-in").value;
+    const parts = raw.split("·").map(s => s.trim());
+    const date = parts[0] || "261219";
+    const caption = parts[1] || raw || "민희 아카이브";
+
+    for (let i = 0; i < pendingFiles.length; i++) {
+      const src = await compressImage(pendingFiles[i]);
+      localStorage.setItem("photo_" + Date.now() + "_" + i, JSON.stringify({
+        src, date, caption, cat, addedAt: Date.now() + i
+      }));
+    }
+    pendingFiles = [];
+    photoInput.value = "";
+    document.getElementById("photo-date-in").value = "";
+    photoModal.classList.remove("open");
+    renderPhotos();
+  });
+  renderPhotos();
+})();
+</script>
+</body>
+</html>
