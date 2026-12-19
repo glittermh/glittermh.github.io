@@ -1663,21 +1663,29 @@ body:not(.edit-mode) .edit-only {
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0 0 4px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--bg-elev);
+  background: rgba(255, 255, 255, 0.86);
   color: var(--text);
-  font-size: 27px;
+  font-size: 26px;
   line-height: 1;
   box-shadow: 0 4px 16px rgba(34, 20, 48, 0.14);
   cursor: pointer;
-  opacity: 0.92;
+  opacity: 0.94;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .pb-nav {
+    background: rgba(27, 22, 38, 0.86);
+  }
 }
 
 .pb-nav:active {
@@ -1701,10 +1709,18 @@ body:not(.edit-mode) .edit-only {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
   padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
   background: var(--bg-elev);
   border-top: 1px solid var(--border);
+}
+
+.pb-status,
+.pb-slider,
+.pb-jump {
+  width: 100%;
+  max-width: 980px;
 }
 
 .pb-status {
@@ -1767,6 +1783,7 @@ body:not(.edit-mode) .edit-only {
 .pb-jump {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 
