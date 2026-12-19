@@ -5129,11 +5129,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
               }
             }
             const btns = Array.from(grid.querySelectorAll(".tl-photo"));
-            if (btns.length === 2 && btns.every(x => x.dataset.ar)) {
+            if ((btns.length === 2 || btns.length === 3) && btns.every(x => x.dataset.ar)) {
               const ars = btns.map(x => Number(x.dataset.ar));
-              const hasLand = ars.some(r => r > 1.05);
-              const hasPort = ars.some(r => r < 0.95);
-              if (hasLand && hasPort) {
+              const landCount = ars.filter(r => r > 1.05).length;
+              const portCount = ars.filter(r => r < 0.95).length;
+              if (landCount > 0 && portCount > 0 && (btns.length === 2 || landCount === 1)) {
                 grid.style.display = "flex";
                 grid.style.alignItems = "stretch";
                 btns.forEach((x, idx) => {
