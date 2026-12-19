@@ -1625,26 +1625,34 @@ body:not(.edit-mode) .edit-only {
   text-overflow: ellipsis;
 }
 
-.pb-toggle-btn {
+.pb-mode-seg {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
+  padding: 3px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--bg-elev);
+  background: var(--bg-soft);
+  gap: 2px;
+}
+
+.pb-mode-seg button {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: var(--text-sub);
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
-.pb-toggle-btn[aria-pressed="true"] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  border-color: transparent;
+.pb-mode-seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
 }
 
 .pb-stage {
@@ -3347,7 +3355,10 @@ body:not(.edit-mode) .edit-only {
           <span class="pb-v-year" id="pb-v-year">2026</span>
           <span class="pb-v-title" id="pb-v-title">9회말 17아웃</span>
         </div>
-        <button id="pb-spread-toggle" class="pb-toggle-btn" type="button" aria-pressed="true">양면 보기</button>
+        <div class="pb-mode-seg" role="group" aria-label="보기 방식">
+          <button id="pb-mode-spread" type="button" aria-pressed="true">양면</button>
+          <button id="pb-mode-single" type="button" aria-pressed="false">단면</button>
+        </div>
       </div>
       <div class="pb-stage" id="pb-stage">
         <button id="pb-prev" class="pb-nav pb-nav-prev" type="button" aria-label="이전 페이지">‹</button>
@@ -4001,7 +4012,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const pbJumpBtn = document.getElementById("pb-jump-btn");
   const pbPrev = document.getElementById("pb-prev");
   const pbNext = document.getElementById("pb-next");
-  const pbToggle = document.getElementById("pb-spread-toggle");
+  const pbModeSpread = document.getElementById("pb-mode-spread");
+  const pbModeSingle = document.getElementById("pb-mode-single");
   const pbCloseBtn = document.getElementById("pb-close");
   const pbWideQuery = window.matchMedia("(min-width: 760px)");
   const pbPreloaded = new Set();
@@ -4160,7 +4172,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function pbApplySpread(on) {
     pbSpread = !!on;
-    pbToggle.setAttribute("aria-pressed", pbSpread ? "true" : "false");
+    pbModeSpread.setAttribute("aria-pressed", pbSpread ? "true" : "false");
+    pbModeSingle.setAttribute("aria-pressed", pbSpread ? "false" : "true");
   }
 
   function pbOpen(year) {
@@ -4201,16 +4214,17 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   pbPrev.addEventListener("click", () => pbStep(-1));
   pbNext.addEventListener("click", () => pbStep(1));
 
-  pbToggle.addEventListener("click", () => {
-    if (!pbBook) return;
-    pbApplySpread(!pbSpread);
-    // keep the spread that contains the current page
+  function pbSetMode(spreadOn) {
+    if (!pbBook || pbSpread === spreadOn) return;
+    pbApplySpread(spreadOn);
     if (pbSpread) {
       const found = pbSpreads(pbBook)[pbCurrentSpreadIndex()].find(x => x !== null);
       if (found !== undefined) pbIndex = found;
     }
     pbRender();
-  });
+  }
+  pbModeSpread.addEventListener("click", () => pbSetMode(true));
+  pbModeSingle.addEventListener("click", () => pbSetMode(false));
   window.addEventListener("resize", pbSyncBlankSize);
 
   pbSlider.addEventListener("input", () => {
