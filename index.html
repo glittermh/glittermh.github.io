@@ -5118,6 +5118,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
               b.style.aspectRatio = "3 / 2";
               if (grid.classList.contains("n1")) {
                 grid.style.gridTemplateColumns = "minmax(0, 220px)";
+              } else if (grid.classList.contains("n4")) {
+                grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+              }
+              if (twEl.parentElement && twEl.parentElement.classList.contains("tl-tweets-pair")) {
+                twEl.style.gridColumn = "1 / -1";
               }
             }
           });
