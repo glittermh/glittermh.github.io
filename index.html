@@ -4826,19 +4826,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   });
 
   allVidCards.forEach(card => {
-    const range = vidDateRange(card);
-    const s = range[0], e = range[1];
-    if (!s) return;
-    const keys = new Set([String(s), String(e)]);
-    tlPhotoDates.forEach(d => {
-      const n = Number(d);
-      if (n >= s && n <= e) keys.add(d);
-    });
-    keys.forEach(k => {
-      if (!tlVideos.has(k)) tlVideos.set(k, []);
-      tlVideos.get(k).push(card);
-      tlAllKeys.add(k);
-    });
+    const kNum = vidDateKey(card);
+    if (!kNum) return;
+    const k = String(kNum);
+    if (!tlVideos.has(k)) tlVideos.set(k, []);
+    tlVideos.get(k).push(card);
+    tlAllKeys.add(k);
   });
 
   function tlBuildDay(key) {
