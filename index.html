@@ -5249,20 +5249,52 @@ const tabBtns = document.querySelectorAll(".tab-btn");
               }
             }
             const btns = Array.from(grid.querySelectorAll(".tl-photo"));
-            if ((btns.length === 2 || btns.length === 3) && btns.every(x => x.dataset.ar)) {
+            if (btns.length >= 2 && btns.length <= 4 && btns.every(x => x.dataset.ar) && !grid.dataset.packed) {
               const ars = btns.map(x => Number(x.dataset.ar));
-              const landCount = ars.filter(r => r > 1.05).length;
-              const portCount = ars.filter(r => r < 0.95).length;
-              if (landCount > 0 && portCount > 0 && (btns.length === 2 || landCount === 1)) {
-                grid.style.display = "flex";
-                grid.style.alignItems = "stretch";
-                btns.forEach((x, idx) => {
-                  const r = ars[idx];
-                  x.style.flex = r + " 1 0%";
-                  x.style.width = "auto";
-                  x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
-                });
-              } else if (btns.length === 3 && landCount >= 2) {
+              const lands = btns.filter((x, idx) => ars[idx] > 1.05);
+              const ports = btns.filter((x, idx) => ars[idx] <= 1.05);
+              if (lands.length > 0 && ports.length > 0) {
+                if (btns.length === 2 || (btns.length === 3 && lands.length === 1)) {
+                  grid.dataset.packed = "1";
+                  grid.style.display = "flex";
+                  grid.style.alignItems = "stretch";
+                  btns.forEach((x, idx) => {
+                    const r = ars[idx];
+                    x.style.flex = r + " 1 0%";
+                    x.style.width = "auto";
+                    x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
+                  });
+                } else if (btns.length === 4) {
+                  grid.dataset.packed = "1";
+                  grid.style.display = "flex";
+                  grid.style.flexDirection = "column";
+                  grid.style.gap = "6px";
+                  const makeRow = (rowBtns) => {
+                    const row = document.createElement("div");
+                    row.style.display = "flex";
+                    row.style.gap = "6px";
+                    row.style.alignItems = "stretch";
+                    rowBtns.forEach(x => {
+                      const r = Number(x.dataset.ar);
+                      x.style.flex = r + " 1 0%";
+                      x.style.width = "auto";
+                      x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
+                      row.appendChild(x);
+                    });
+                    grid.appendChild(row);
+                  };
+                  if (lands.length === 3 && ports.length === 1) {
+                    makeRow([lands[0], lands[1]]);
+                    makeRow([lands[2], ports[0]]);
+                  } else if (lands.length === 2 && ports.length === 2) {
+                    makeRow([lands[0], lands[1]]);
+                    makeRow([ports[0], ports[1]]);
+                  } else if (lands.length === 1 && ports.length === 3) {
+                    makeRow([lands[0], ports[0], ports[1]]);
+                    makeRow([ports[2]]);
+                  }
+                }
+              } else if (btns.length === 3 && lands.length >= 2) {
                 grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
               }
             }
