@@ -1579,7 +1579,7 @@ body:not(.edit-mode) .edit-only {
 }
 
 .pb-toggle-btn {
-  display: none;
+  display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 12px;
@@ -1598,12 +1598,6 @@ body:not(.edit-mode) .edit-only {
   background: var(--accent-soft);
   color: var(--accent);
   border-color: transparent;
-}
-
-@media (min-width: 760px) {
-  .pb-toggle-btn {
-    display: inline-flex;
-  }
 }
 
 .pb-stage {
@@ -1636,7 +1630,8 @@ body:not(.edit-mode) .edit-only {
   margin: 0 auto;
 }
 
-.pb-img {
+.pb-img,
+.pb-blank {
   display: block;
   width: auto;
   height: auto;
@@ -1650,7 +1645,13 @@ body:not(.edit-mode) .edit-only {
   -webkit-user-drag: none;
 }
 
-.pb-pages.is-spread .pb-img {
+.pb-blank {
+  flex-shrink: 0;
+  aspect-ratio: 210 / 297;
+}
+
+.pb-pages.is-spread .pb-img,
+.pb-pages.is-spread .pb-blank {
   max-width: calc(50% - 2px);
 }
 
@@ -1879,12 +1880,12 @@ body:not(.edit-mode) .edit-only {
         <span class="sec-note">탭하면 이동</span>
       </div>
       <div class="home-stats">
-        <button class="home-visual-card" type="button" data-home-go="videos" data-home-vfilter="popular">
-          <img src="https://i.ytimg.com/vi/C219sTD76A8/hqdefault.jpg" loading="lazy" alt="인기 직캠">
+        <button class="home-visual-card" type="button" data-home-go="photos">
+          <img src="photobook/2026/cover.jpg" loading="lazy" alt="사진 · 포토북">
           <div class="home-visual-meta">
             <div>
-              <div class="home-visual-title">인기 직캠</div>
-              <div class="home-visual-sub">Top 20</div>
+              <div class="home-visual-title">사진 · 포토북</div>
+              <div class="home-visual-sub">2024 – 2026</div>
             </div>
             <span class="home-visual-arrow" aria-hidden="true">→</span>
           </div>
@@ -3838,7 +3839,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function pbSpreads(book) {
     const out = [[0]];
-    for (let i = 1; i < book.pages; i += 2) out.push(i + 1 < book.pages ? [i, i + 1] : [i]);
+    if (book.pages > 1) out.push([null, 1]);
+    for (let i = 2; i < book.pages; i += 2) {
+      out.push(i + 1 < book.pages ? [i, i + 1] : [i, null]);
+    }
     return out;
   }
 
@@ -3856,10 +3860,19 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return pbSpreads(pbBook)[pbCurrentSpreadIndex()];
   }
 
+  function pbSyncBlankSize() {
+    const blank = pbPages.querySelector(".pb-blank");
+    const sib = pbPages.querySelector(".pb-img");
+    if (blank && sib && sib.clientWidth > 0 && sib.clientHeight > 0) {
+      blank.style.width = sib.clientWidth + "px";
+      blank.style.height = sib.clientHeight + "px";
+    }
+  }
+
   function pbPreload(indices) {
     if (!pbBook) return;
     indices.forEach(i => {
-      if (i < 0 || i >= pbBook.pages || pbPreloaded.has(i)) return;
+      if (i === null || i < 0 || i >= pbBook.pages || pbPreloaded.has(i)) return;
       pbPreloaded.add(i);
       const img = new Image();
       img.src = pbSrc(pbBook, i);
@@ -3869,28 +3882,37 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   function pbRender() {
     if (!pbBook) return;
     const list = pbVisibleIndices();
+    const real = list.filter(x => x !== null);
     pbPages.innerHTML = "";
     pbPages.classList.toggle("is-spread", list.length > 1);
     pbPages.classList.toggle("is-cover", list.length === 1 && list[0] === 0);
     list.forEach(idx => {
+      if (idx === null) {
+        const blank = document.createElement("div");
+        blank.className = "pb-blank";
+        blank.setAttribute("aria-hidden", "true");
+        pbPages.appendChild(blank);
+        return;
+      }
       const img = document.createElement("img");
       img.className = "pb-img";
       img.src = pbSrc(pbBook, idx);
       img.alt = pbBook.year + " " + pbBook.title + (idx === 0 ? " 표지" : " " + idx + "페이지");
       img.decoding = "async";
       img.draggable = false;
+      img.addEventListener("load", pbSyncBlankSize);
       pbPages.appendChild(img);
     });
-    const first = list[0] + 1;
-    const last = list[list.length - 1] + 1;
-    pbIndicator.textContent = (list.length > 1 ? first + "–" + last : String(first)) + " / " + pbBook.pages;
+    const first = real[0] + 1;
+    const last = real[real.length - 1] + 1;
+    pbIndicator.textContent = (real.length > 1 ? first + "–" + last : String(first)) + " / " + pbBook.pages;
     pbSlider.min = "1";
     pbSlider.max = String(pbBook.pages);
     pbSlider.value = String(first);
     pbSlider.setAttribute("aria-valuetext", first + " / " + pbBook.pages);
     pbJump.max = String(pbBook.pages);
-    pbPrev.disabled = list[0] <= 0;
-    pbNext.disabled = list[list.length - 1] >= pbBook.pages - 1;
+    pbPrev.disabled = real[0] <= 0;
+    pbNext.disabled = real[real.length - 1] >= pbBook.pages - 1;
 
     // Preload the adjacent pages so the next turn feels instant
     const pre = [];
@@ -3911,7 +3933,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const spreads = pbSpreads(pbBook);
       const next = pbCurrentSpreadIndex() + dir;
       if (next < 0 || next >= spreads.length) return;
-      pbIndex = spreads[next][0];
+      const found = spreads[next].find(x => x !== null);
+      if (found !== undefined) pbIndex = found;
     } else {
       const next = pbIndex + dir;
       if (next < 0 || next >= pbBook.pages) return;
@@ -3926,7 +3949,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (pbSpread) {
       const spreads = pbSpreads(pbBook);
       for (let i = 0; i < spreads.length; i++) {
-        if (spreads[i].indexOf(idx) !== -1) { idx = spreads[i][0]; break; }
+        if (spreads[i].indexOf(idx) !== -1) {
+          const found = spreads[i].find(x => x !== null);
+          if (found !== undefined) idx = found;
+          break;
+        }
       }
     }
     pbIndex = idx;
@@ -3947,7 +3974,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     pbPreloaded.clear();
     document.getElementById("pb-v-year").textContent = book.year;
     document.getElementById("pb-v-title").textContent = book.title;
-    pbApplySpread(pbWideQuery.matches);
+    pbApplySpread(true);
     pbJump.value = "";
     pbViewer.hidden = false;
     pbViewer.setAttribute("aria-hidden", "false");
@@ -3980,9 +4007,13 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (!pbBook) return;
     pbApplySpread(!pbSpread);
     // keep the spread that contains the current page
-    if (pbSpread) pbIndex = pbSpreads(pbBook)[pbCurrentSpreadIndex()][0];
+    if (pbSpread) {
+      const found = pbSpreads(pbBook)[pbCurrentSpreadIndex()].find(x => x !== null);
+      if (found !== undefined) pbIndex = found;
+    }
     pbRender();
   });
+  window.addEventListener("resize", pbSyncBlankSize);
 
   pbSlider.addEventListener("input", () => {
     const n = parseInt(pbSlider.value, 10);
@@ -4099,7 +4130,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return imgs[Math.floor(Math.random() * imgs.length)];
   }
   const coverPools = [
-    ["[data-home-vfilter='popular'] img", "#vid-grid .vid-card[data-pop] .vid-thumb img"],
+    ["[data-home-go='photos'] img", "#tab-photos .pb-thumb img"],
     ["[data-home-filter='sg'] img", "#sg-grid img[alt*='메인 포스터']"],
     ["[data-home-filter='goods'] img", "#goods-grid img"],
     ["[data-home-filter='cafe'] img", "#cafe-grid img[alt*='메인 포스터']"],
