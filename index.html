@@ -3336,16 +3336,21 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   });
 
-  document.getElementById("btn-pick-photo").addEventListener("click", () => photoInput.click());
-  photoInput.addEventListener("change", () => {
-    if (!photoInput.files || !photoInput.files.length) return;
-    pendingFiles = Array.from(photoInput.files);
-    document.getElementById("photo-batch-count").textContent = String(pendingFiles.length);
-    photoModal.classList.add("open");
-  });
+  const photoPickBtn = document.getElementById("btn-pick-photo");
+  if (photoPickBtn && photoInput) {
+    photoPickBtn.addEventListener("click", () => photoInput.click());
+  }
+  if (photoInput) {
+    photoInput.addEventListener("change", () => {
+      if (!photoInput.files || !photoInput.files.length) return;
+      pendingFiles = Array.from(photoInput.files);
+      document.getElementById("photo-batch-count").textContent = String(pendingFiles.length);
+      photoModal.classList.add("open");
+    });
+  }
   document.getElementById("btn-cancel-photo").addEventListener("click", () => {
     pendingFiles = [];
-    photoInput.value = "";
+    if (photoInput) photoInput.value = "";
     photoModal.classList.remove("open");
   });
 
@@ -3387,7 +3392,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }));
     }
     pendingFiles = [];
-    photoInput.value = "";
+    if (photoInput) photoInput.value = "";
     document.getElementById("photo-date-in").value = "";
     photoModal.classList.remove("open");
     renderPhotos();
