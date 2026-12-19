@@ -5536,6 +5536,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           renderTimelineCalendar();
           renderCalSelectedDay();
           trackEvent("click/timeline/day/" + key);
+          if (calDayBox) {
+            requestAnimationFrame(() => {
+              calDayBox.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
         });
       } else {
         cell.setAttribute("aria-hidden", "true");
