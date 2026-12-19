@@ -2297,10 +2297,77 @@ body:not(.edit-mode) .edit-only {
 }
 
 .tl-cal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
   font-family: "JetBrains Mono", monospace;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.tl-cal-title:hover { background: var(--bg-soft); }
+.tl-cal-title .caret { font-size: 11px; color: var(--accent); }
+.tl-cal-picker {
+  margin-top: 8px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+.tl-cal-pick-years {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.tl-cal-pick-yr {
+  flex: 1;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tl-cal-pick-yr.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tl-cal-pick-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.tl-cal-pick-mo {
+  padding: 7px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-mute);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tl-cal-pick-mo.has-data {
+  color: var(--text);
+  font-weight: 700;
+}
+.tl-cal-pick-mo.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 800;
 }
 
 .tl-cal-nav {
@@ -2888,9 +2955,10 @@ body:not(.edit-mode) .edit-only {
     <div class="tl-cal-card">
       <div class="tl-cal-top">
         <button id="tl-cal-prev" class="tl-cal-nav" type="button" aria-label="이전 달">‹</button>
-        <div class="tl-cal-title" id="tl-cal-title">2026. 12</div>
+        <button class="tl-cal-title" id="tl-cal-title" type="button" aria-expanded="false">2026. 12 <span class="caret">▾</span></button>
         <button id="tl-cal-next" class="tl-cal-nav" type="button" aria-label="다음 달">›</button>
       </div>
+      <div id="tl-cal-picker" class="tl-cal-picker" hidden></div>
       <div class="tl-cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div id="tl-cal-grid" class="tl-cal-grid" role="grid" aria-label="날짜별 달력"></div>
       <div class="tl-cal-legend"><span class="lg">트위터 사진</span><span class="lg video">유튜브 직캠</span></div>
@@ -5509,7 +5577,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function renderTimelineCalendar() {
     if (!tlCalGrid) return;
-    tlCalTitle.textContent = tlCalState.y + ". " + pad2(tlCalState.m);
+    tlCalTitle.innerHTML = tlCalState.y + ". " + pad2(tlCalState.m) + ' <span class="caret">▾</span>';
     const cur = tlCalState.y * 100 + tlCalState.m;
     tlCalPrev.disabled = cur <= TL_MIN;
     tlCalNext.disabled = cur >= TL_MAX;
@@ -5628,6 +5696,59 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     });
   });
+  const tlCalPicker = document.getElementById("tl-cal-picker");
+  let tlPickYear = tlCalState.y;
+  function renderCalPicker() {
+    if (!tlCalPicker) return;
+    tlCalPicker.innerHTML = "";
+    const yrRow = document.createElement("div");
+    yrRow.className = "tl-cal-pick-years";
+    [2026, 2025, 2024, 2023].forEach(yr => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tl-cal-pick-yr" + (yr === tlPickYear ? " active" : "");
+      b.textContent = String(yr);
+      b.addEventListener("click", () => {
+        tlPickYear = yr;
+        renderCalPicker();
+      });
+      yrRow.appendChild(b);
+    });
+    tlCalPicker.appendChild(yrRow);
+    const moGrid = document.createElement("div");
+    moGrid.className = "tl-cal-pick-months";
+    for (let m = 1; m <= 12; m++) {
+      const ym = tlPickYear + pad2(m);
+      const hasData = Array.from(tlAllKeys).some(k => k.slice(0, 6) === ym);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tl-cal-pick-mo" + (hasData ? " has-data" : "") + (tlPickYear === tlCalState.y && m === tlCalState.m ? " active" : "");
+      b.textContent = m + "월";
+      b.addEventListener("click", () => {
+        tlCalState.y = tlPickYear;
+        tlCalState.m = m;
+        tlSelectedKey = "";
+        tlCalPicker.hidden = true;
+        if (tlCalTitle) tlCalTitle.setAttribute("aria-expanded", "false");
+        renderCalSelectedDay();
+        renderTimelineCalendar();
+        trackEvent("click/timeline/cal/" + ym);
+      });
+      moGrid.appendChild(b);
+    }
+    tlCalPicker.appendChild(moGrid);
+  }
+  if (tlCalTitle && tlCalPicker) {
+    tlCalTitle.addEventListener("click", () => {
+      const open = tlCalPicker.hidden;
+      tlCalPicker.hidden = !open;
+      tlCalTitle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        tlPickYear = tlCalState.y;
+        renderCalPicker();
+      }
+    });
+  }
   if (tlCalPrev) tlCalPrev.addEventListener("click", () => tlStepMonth(-1));
   if (tlCalNext) tlCalNext.addEventListener("click", () => tlStepMonth(1));
 
