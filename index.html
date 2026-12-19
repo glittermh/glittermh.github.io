@@ -5249,11 +5249,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
               }
             }
             const btns = Array.from(grid.querySelectorAll(".tl-photo"));
-            if (btns.length >= 2 && btns.length <= 4 && btns.every(x => x.dataset.ar) && !grid.dataset.packed) {
+            if (btns.length >= 2 && btns.every(x => x.dataset.ar) && !grid.dataset.packed) {
               const ars = btns.map(x => Number(x.dataset.ar));
               const lands = btns.filter((x, idx) => ars[idx] > 1.05);
               const ports = btns.filter((x, idx) => ars[idx] <= 1.05);
-              if (lands.length > 0 && ports.length > 0) {
+              if (lands.length > 0 && ports.length > 0 && btns.length <= 4) {
                 if (btns.length === 2 || (btns.length === 3 && lands.length === 1)) {
                   grid.dataset.packed = "1";
                   grid.style.display = "flex";
@@ -5294,7 +5294,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
                     makeRow([ports[2]]);
                   }
                 }
-              } else if (btns.length === 3 && lands.length >= 2) {
+              } else if (lands.length >= 2) {
                 grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
               }
             }
