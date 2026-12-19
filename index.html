@@ -1716,14 +1716,34 @@ body:not(.edit-mode) .edit-only {
   animation: pbLeafPrev 0.38s cubic-bezier(0.22, 0.7, 0.25, 1);
 }
 
-.pb-pages:not(.is-spread).is-flip-next > :first-child {
-  transform-origin: left center;
-  animation: pbLeafPrev 0.34s cubic-bezier(0.22, 0.7, 0.25, 1);
+.pb-pages:not(.is-spread):not(.is-cover).is-flip-next > :first-child {
+  transform-origin: right center;
+  animation: pbLeafNext 0.32s cubic-bezier(0.22, 0.7, 0.25, 1);
 }
 
-.pb-pages:not(.is-spread).is-flip-prev > :first-child {
-  transform-origin: right center;
-  animation: pbLeafNext 0.34s cubic-bezier(0.22, 0.7, 0.25, 1);
+.pb-pages:not(.is-spread):not(.is-cover).is-flip-prev > :first-child {
+  transform-origin: left center;
+  animation: pbLeafPrev 0.32s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+@keyframes pbCoverCloseNext {
+  from { transform: perspective(1400px) translateX(28px) rotateY(-24deg); opacity: 0.45; }
+  to   { transform: perspective(1400px) translateX(0) rotateY(0deg); opacity: 1; }
+}
+
+@keyframes pbCoverOpenPrev {
+  from { transform: perspective(1400px) translateX(-28px) rotateY(24deg); opacity: 0.45; }
+  to   { transform: perspective(1400px) translateX(0) rotateY(0deg); opacity: 1; }
+}
+
+.pb-pages.is-cover.is-flip-next > :first-child {
+  transform-origin: center center;
+  animation: pbCoverCloseNext 0.34s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+.pb-pages.is-cover.is-flip-prev > :first-child {
+  transform-origin: center center;
+  animation: pbCoverOpenPrev 0.34s cubic-bezier(0.22, 0.7, 0.25, 1);
 }
 
 .pb-zoom {
