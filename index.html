@@ -5420,18 +5420,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     allBtn.textContent = tlFilter + " 전체";
     allBtn.addEventListener("click", () => {
       tlMonth = "all";
-      document.querySelectorAll("[data-tlcat]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      tlCat = btn.dataset.tlcat;
-      document.querySelectorAll("[data-tlcat]").forEach(b => {
-        b.classList.toggle("active", b.dataset.tlcat === tlCat);
-      });
       renderTimelineMonthChips();
-      renderTimeline();
-      trackEvent("click/timeline/cat/" + tlCat);
-    });
-  });
-  renderTimelineMonthChips();
       renderTimeline();
       trackEvent("click/timeline/month/" + tlFilter + "-all");
     });
@@ -5762,6 +5751,18 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
     });
   }
+
+  document.querySelectorAll("[data-tlcat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      tlCat = btn.dataset.tlcat;
+      document.querySelectorAll("[data-tlcat]").forEach(b => {
+        b.classList.toggle("active", b.dataset.tlcat === tlCat);
+      });
+      renderTimelineMonthChips();
+      renderTimeline();
+      trackEvent("click/timeline/cat/" + tlCat);
+    });
+  });
 
   renderTimeline();
   renderCalSelectedDay();
