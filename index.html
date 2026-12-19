@@ -5125,7 +5125,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
                 grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
               }
               if (twEl.parentElement && twEl.parentElement.classList.contains("tl-tweets-pair")) {
-                twEl.style.gridColumn = "1 / -1";
+                twEl.parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
               }
             }
             const btns = Array.from(grid.querySelectorAll(".tl-photo"));
