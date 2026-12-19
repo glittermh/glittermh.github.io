@@ -2845,6 +2845,30 @@ body:not(.edit-mode) .edit-only {
 .tl-post-tag[data-cat="행사"], .vid-card[data-cat="행사"] .vid-ch { background: #FFF0E5; color: #C96528; }
 .tl-post-tag[data-cat="공항"], .vid-card[data-cat="공항"] .vid-ch { background: #E8F4FF; color: #2E7BBF; }
 .tl-post-tag[data-cat="출퇴"], .vid-card[data-cat="출퇴"] .vid-ch { background: #E8F7F0; color: #2A8A62; }
+
+.acc-group-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin: 12px 0 6px;
+}
+.acc-group-label:first-of-type { margin-top: 2px; }
+.acc-sheet .acc-row {
+  min-height: 48px;
+  padding: 10px 12px;
+}
+.acc-sheet .acc-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+.acc-sheet .acc-sub {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
 </style>
 </head>
 <body>
@@ -4814,82 +4838,77 @@ body:not(.edit-mode) .edit-only {
 </div>
 
 <!-- Accounts modal (hero "계정 +") -->
-<div id="accounts-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="공식 계정">
+<div id="accounts-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="계정">
   <div class="sheet acc-sheet">
     <div class="acc-sheet-head">
-      <h3>공식 계정</h3>
+      <h3>계정</h3>
       <button id="btn-accounts-close" class="acc-close" type="button" aria-label="닫기">×</button>
     </div>
+    <div class="acc-group-label">@glitterMH · MAIN</div>
     <div class="grid-2">
       <a class="acc-row" href="https://x.com/glittermh" target="_blank" rel="noopener">
         <div class="acc-left">
-          <div class="acc-plat">Twitter · MAIN</div>
-          <div class="acc-handle">@glitterMH</div>
-          <div class="acc-desc">Photo · Preview · Notice</div>
-        </div>
-        <span class="acc-arrow">↗</span>
-      </a>
-      <a class="acc-row" href="https://x.com/puppykmh" target="_blank" rel="noopener">
-        <div class="acc-left">
-          <div class="acc-plat sub">Twitter · SUB</div>
-          <div class="acc-handle">@puppykmh</div>
-          <div class="acc-desc">Talk · Daily</div>
+          <div class="acc-name">Twitter</div>
+          <div class="acc-sub">Photo · Notice</div>
         </div>
         <span class="acc-arrow">↗</span>
       </a>
       <a class="acc-row" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener">
         <div class="acc-left">
-          <div class="acc-plat">YouTube</div>
-          <div class="acc-handle">@glittermh</div>
-          <div class="acc-desc">Minhee 4K Fancam (110+)</div>
-        </div>
-        <span class="acc-arrow">↗</span>
-      </a>
-      <a class="acc-row" href="https://www.youtube.com/@puppykmh" target="_blank" rel="noopener">
-        <div class="acc-left">
-          <div class="acc-plat sub">YouTube · SUB</div>
-          <div class="acc-handle">@puppykmh</div>
-          <div class="acc-desc">Talk · Daily</div>
-        </div>
-        <span class="acc-arrow">↗</span>
-      </a>
-      <a class="acc-row" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener">
-        <div class="acc-left">
-          <div class="acc-plat">Instagram</div>
-          <div class="acc-handle">@puppykmh</div>
-          <div class="acc-desc">Photo · Reels</div>
+          <div class="acc-name">YouTube</div>
+          <div class="acc-sub">4K Fancam</div>
         </div>
         <span class="acc-arrow">↗</span>
       </a>
       <a class="acc-row" href="https://xhslink.cn/m/93q11MLLMWU" target="_blank" rel="noopener">
         <div class="acc-left">
-          <div class="acc-plat sub">Xiaohongshu (샤오홍슈)</div>
-          <div class="acc-handle">Glitter</div>
-          <div class="acc-desc">Photo · Clips</div>
+          <div class="acc-name">샤오홍슈</div>
+          <div class="acc-sub">Photo · Clips</div>
         </div>
         <span class="acc-arrow">↗</span>
       </a>
       <a class="acc-row" href="https://v.douyin.com/hmW5M7T8sns/" target="_blank" rel="noopener">
         <div class="acc-left">
-          <div class="acc-plat sub">Douyin (도우인)</div>
-          <div class="acc-handle">Glitter</div>
-          <div class="acc-desc">Short Clips</div>
+          <div class="acc-name">도우인</div>
+          <div class="acc-sub">Short Clips</div>
         </div>
         <span class="acc-arrow">↗</span>
       </a>
       <a class="acc-row" href="https://www.tiktok.com/@glittermh" target="_blank" rel="noopener">
         <div class="acc-left">
-          <div class="acc-plat">TikTok</div>
-          <div class="acc-handle">@glittermh</div>
-          <div class="acc-desc">Short Clips</div>
+          <div class="acc-name">TikTok</div>
+          <div class="acc-sub">Short Clips</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+    </div>
+    <div class="acc-group-label">@puppykmh · SUB</div>
+    <div class="grid-2">
+      <a class="acc-row" href="https://x.com/puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-name">Twitter</div>
+          <div class="acc-sub">Talk · Daily</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-name">Instagram</div>
+          <div class="acc-sub">Photo · Reels</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://www.youtube.com/@puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-name">YouTube</div>
+          <div class="acc-sub">Talk · Daily</div>
         </div>
         <span class="acc-arrow">↗</span>
       </a>
       <a class="acc-row" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener">
         <div class="acc-left">
-          <div class="acc-plat sub">Spin</div>
-          <div class="acc-handle">puppykmh</div>
-          <div class="acc-desc">spin-spin.com/puppykmh</div>
+          <div class="acc-name">SpinSpin</div>
+          <div class="acc-sub">Ask · Q&amp;A</div>
         </div>
         <span class="acc-arrow">↗</span>
       </a>
