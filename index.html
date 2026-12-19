@@ -2044,7 +2044,7 @@ body:not(.edit-mode) .edit-only {
     <div class="hero-pills">
       <a class="pill-link primary" href="https://x.com/glittermh" target="_blank" rel="noopener"><span class="pill-dot"></span>Twitter</a>
       <a class="pill-link" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener"><span class="pill-dot"></span>YouTube</a>
-      <a class="pill-link" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Spin</a>
+      <a class="pill-link" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>SpinSpin</a>
     </div>
   </header>
 
@@ -4466,6 +4466,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       document.getElementById("btn-del-photo").style.display = "none";
       lbModal.classList.add("open");
     });
+  }
+
+  if (Date.now() > Date.parse("2026-12-27T23:59:59+09:00")) {
+    const homeNow = document.querySelector(".home-now");
+    if (homeNow) homeNow.style.display = "none";
+    const sg2027 = document.querySelector('#sg-grid .cafe-card[data-year="2027"]');
+    if (sg2027) {
+      sg2027.dataset.date = "2026.12.12 – 12.27";
+      const meta = sg2027.querySelector(".cafe-meta");
+      if (meta) {
+        meta.textContent = "2026.12.12 – 12.27";
+        meta.title = "2026.12.12 – 12.27";
+      }
+    }
   }
 })();
 </script>
