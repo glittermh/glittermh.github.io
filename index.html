@@ -9,13 +9,27 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
 <script>
 (function() {
-  var q = location.search;
-  var isVip = (q === '?0917' || q.indexOf('m=1') !== -1);
+  var qs = location.search || "";
+  var me = null;
+  var m = /(?:^|[?&])me=([01])(?:&|$)/.exec(qs);
+  if (m) me = m[1];
+  try {
+    if (me === "1") localStorage.setItem("glitter_skip_gc", "1");
+    else if (me === "0") localStorage.removeItem("glitter_skip_gc");
+  } catch (e) {}
+  var skipSelf = false;
+  try { skipSelf = localStorage.getItem("glitter_skip_gc") === "1"; } catch (e) {}
+  var isVip = (qs === '?0917' || qs.indexOf('0917') !== -1 || qs.indexOf('m=1') !== -1);
+  // ?me=1 self-exclusion skips ordinary visits/clicks, but VIP link tests (?0917 / m=1) still count.
+  var skipGc = skipSelf && !isVip;
+  window.__gcVipSession = isVip;
+  window.__gcSkip = skipGc;
   window.goatcounter = {
+    no_onload: skipGc,
     path: function(p) { return isVip ? '/minhee-vip' : p; }
   };
-  if (isVip && history.replaceState) {
-    history.replaceState(null, '', location.pathname);
+  if (isVip || me === "1" || me === "0") {
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
 })();
 </script>
@@ -4040,6 +4054,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   // GoatCounter click events (safe no-op if the counter script is unavailable)
   function trackEvent(path) {
     try {
+      if (window.__gcSkip) return;
+      if (localStorage.getItem("glitter_skip_gc") === "1" && !window.__gcVipSession) return;
       if (window.goatcounter && typeof window.goatcounter.count === "function") {
         window.goatcounter.count({ path: path, event: true });
       }
