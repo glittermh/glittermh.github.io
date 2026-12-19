@@ -2284,8 +2284,6 @@ body:not(.edit-mode) .edit-only {
         <button class="chip" data-pfilter="fansign" type="button">팬싸·이벤트</button>
         <button class="chip" data-pfilter="airport" type="button">출입국·일상</button>
       </div>
-      <button class="btn-add edit-only" id="btn-pick-photo" type="button">+ 사진 올리기</button>
-      <input id="photo-file-input" type="file" accept="image/*" multiple hidden>
     </div>
     <div id="photo-grid" class="photo-grid"></div>
     <div id="photo-empty" class="empty-box" style="display:none;">
@@ -2301,7 +2299,6 @@ body:not(.edit-mode) .edit-only {
         <button class="chip" data-nfilter="goods" type="button">우치와·슬로건</button>
         <button class="chip" data-nfilter="cafe" type="button">생일카페</button>
       </div>
-      <button class="btn-add edit-only" id="btn-open-notice-modal" type="button">+ 프로젝트 추가</button>
     </div>
     <div id="notice-stack" class="notice-stack">
       <div class="sg-section notice-card" data-ncat="sg">
@@ -2700,11 +2697,6 @@ body:not(.edit-mode) .edit-only {
       </div>
     </div>
   </section>
-
-  <div class="prompt-bar">
-    <button class="edit-toggle-btn" id="btn-edit-mode" type="button">편집</button>
-    <a class="prompt-link edit-only" href="prompt:민희 아카이브 사이트 디자인이나 내용을 수정하고 싶어요">아카이브 수정 요청</a>
-  </div>
 </div>
 
 <!-- Photo Upload Metadata Modal -->
@@ -2745,19 +2737,7 @@ body:not(.edit-mode) .edit-only {
 
 <script>
 (function() {
-  const editBtn = document.getElementById("btn-edit-mode");
-  function setEditMode(on) {
-    document.body.classList.toggle("edit-mode", on);
-    editBtn.classList.toggle("on", on);
-    editBtn.textContent = on ? "편집 완료" : "편집";
-    sessionStorage.setItem("glitter_edit", on ? "1" : "0");
-  }
-  editBtn.addEventListener("click", () => {
-    setEditMode(!document.body.classList.contains("edit-mode"));
-  });
-  setEditMode(sessionStorage.getItem("glitter_edit") === "1");
-
-  const tabBtns = document.querySelectorAll(".tab-btn");
+const tabBtns = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".panel");
   const savedTab = sessionStorage.getItem("glitter_tab") || "home";
 
