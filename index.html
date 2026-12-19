@@ -668,76 +668,77 @@ html, body {
   gap: 10px;
 }
 
-.home-stat {
+.home-visual-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  justify-content: flex-end;
   min-width: 0;
-  min-height: 100px;
-  padding: 13px 14px 12px;
-  text-align: left;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  padding: 12px;
   border-radius: 16px;
-  box-shadow: var(--shadow);
-  color: inherit;
-  font-family: inherit;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  overflow: hidden;
+  text-align: left;
   cursor: pointer;
+  color: #FFFFFF;
+  font-family: inherit;
+  box-shadow: var(--shadow);
   transition: transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.home-stat:active {
+.home-visual-card:active {
   transform: scale(0.98);
 }
 
-.home-stat-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-sub);
-  line-height: 1.4;
+.home-visual-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.home-stat-label::before {
+.home-visual-card::after {
   content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 14, 24, 0.80) 0%, rgba(17, 14, 24, 0.18) 55%, rgba(17, 14, 24, 0.05) 100%);
+  pointer-events: none;
 }
 
-.home-stat:nth-child(even) .home-stat-label::before {
-  background: var(--accent-2);
+.home-visual-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
 }
 
-.home-stat-value {
-  font-size: 26px;
+.home-visual-title {
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
 
-.home-stat-range {
-  font-family: "JetBrains Mono", Pretendard, monospace;
+.home-visual-sub {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--text-mute);
-  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 2px;
 }
 
-.home-stat-arrow {
-  position: absolute;
-  top: 13px;
-  right: 12px;
+.home-visual-arrow {
   font-size: 14px;
   line-height: 1;
-  color: var(--text-mute);
+  opacity: 0.9;
+  flex-shrink: 0;
 }
 
 @media (min-width: 700px) {
@@ -1418,33 +1419,49 @@ body:not(.edit-mode) .edit-only {
     <!-- 3. 아카이브 요약 -->
     <div class="home-sec">
       <div class="home-sec-head">
-        <h2 class="home-sec-title">아카이브 요약</h2>
+        <h2 class="home-sec-title">아카이브 둘러보기</h2>
         <span class="sec-note">탭하면 이동</span>
       </div>
       <div class="home-stats">
-        <button class="home-stat" type="button" data-home-go="videos">
-          <span class="home-stat-label">4K 직캠</span>
-          <span class="home-stat-value" id="home-stat-videos-value">110+</span>
-          <span class="home-stat-range" id="home-stat-videos-range">2023 – 2026</span>
-          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        <button class="home-visual-card" type="button" data-home-go="videos" data-home-vfilter="popular">
+          <img src="https://i.ytimg.com/vi/C219sTD76A8/hqdefault.jpg" loading="lazy" alt="인기 직캠">
+          <div class="home-visual-meta">
+            <div>
+              <div class="home-visual-title">인기 직캠</div>
+              <div class="home-visual-sub">Top 20</div>
+            </div>
+            <span class="home-visual-arrow" aria-hidden="true">→</span>
+          </div>
         </button>
-        <button class="home-stat" type="button" data-home-go="notices" data-home-filter="sg">
-          <span class="home-stat-label">시즌그리팅</span>
-          <span class="home-stat-value" id="home-stat-sg-value">4년</span>
-          <span class="home-stat-range" id="home-stat-sg-range">2024 – 2027</span>
-          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        <button class="home-visual-card" type="button" data-home-go="notices" data-home-filter="sg">
+          <img src="sg/2026-you-are-my-muse-main.jpg" loading="lazy" alt="시즌그리팅">
+          <div class="home-visual-meta">
+            <div>
+              <div class="home-visual-title">시즌그리팅</div>
+              <div class="home-visual-sub">2024 – 2027</div>
+            </div>
+            <span class="home-visual-arrow" aria-hidden="true">→</span>
+          </div>
         </button>
-        <button class="home-stat" type="button" data-home-go="notices" data-home-filter="goods">
-          <span class="home-stat-label">우치와·슬로건</span>
-          <span class="home-stat-value" id="home-stat-goods-value">13종</span>
-          <span class="home-stat-range" id="home-stat-goods-range">2023 – 2026</span>
-          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        <button class="home-visual-card" type="button" data-home-go="notices" data-home-filter="goods">
+          <img src="goods/2026-sonorous-gangchoco.jpg" loading="lazy" alt="우치와·슬로건">
+          <div class="home-visual-meta">
+            <div>
+              <div class="home-visual-title">우치와·슬로건</div>
+              <div class="home-visual-sub">2023 – 2026</div>
+            </div>
+            <span class="home-visual-arrow" aria-hidden="true">→</span>
+          </div>
         </button>
-        <button class="home-stat" type="button" data-home-go="notices" data-home-filter="cafe">
-          <span class="home-stat-label">생일카페</span>
-          <span class="home-stat-value" id="home-stat-cafe-value">4회</span>
-          <span class="home-stat-range" id="home-stat-cafe-range">2023 – 2026</span>
-          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        <button class="home-visual-card" type="button" data-home-go="notices" data-home-filter="cafe">
+          <img src="cafe/2024-sonagi-main.jpg" loading="lazy" alt="생일카페">
+          <div class="home-visual-meta">
+            <div>
+              <div class="home-visual-title">생일카페</div>
+              <div class="home-visual-sub">2023 – 2026</div>
+            </div>
+            <span class="home-visual-arrow" aria-hidden="true">→</span>
+          </div>
         </button>
       </div>
     </div>
@@ -3438,14 +3455,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   setHomeStat("goods", homeGoodsCards.length + "종", homeYearRange(homeGoodsCards));
   setHomeStat("cafe", homeCafeCards.length + "회", homeYearRange(homeCafeCards));
 
-  function homeGo(tabName, nf) {
+  function homeGo(tabName, nf, vf) {
     if (nf) applyNoticeFilter(nf);
     if (tabName === "videos") {
-      const allChip = document.querySelector('[data-vfilter="all"]');
-      if (allChip) {
+      const targetVf = vf || "all";
+      const chip = document.querySelector(`[data-vfilter="${targetVf}"]`) || document.querySelector('[data-vfilter="all"]');
+      if (chip) {
         document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.remove("active"));
-        allChip.classList.add("active");
-        vFilter = "all";
+        chip.classList.add("active");
+        vFilter = chip.dataset.vfilter;
         vPage = 1;
         renderVideos(false);
       }
@@ -3460,7 +3478,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const homeNowMore = document.getElementById("home-now-more");
   if (homeNowMore) homeNowMore.addEventListener("click", () => homeGo("notices", "sg"));
   document.querySelectorAll("[data-home-go]").forEach(btn => {
-    btn.addEventListener("click", () => homeGo(btn.dataset.homeGo, btn.dataset.homeFilter || null));
+    btn.addEventListener("click", () => homeGo(btn.dataset.homeGo, btn.dataset.homeFilter || null, btn.dataset.homeVfilter || null));
   });
 
   const homeNowThumb = document.getElementById("home-now-thumb");
