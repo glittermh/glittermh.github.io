@@ -614,6 +614,145 @@ html, body {
   text-overflow: ellipsis;
 }
 
+
+/* Birthday Cafe Archive */
+.cafe-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .cafe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.cafe-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.cafe-posters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 6px 0;
+}
+
+.cafe-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: zoom-in;
+  transition: transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cafe-poster:active {
+  transform: scale(0.985);
+}
+
+.cafe-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cafe-poster-tag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(18, 12, 26, 0.62);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.cafe-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.cafe-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cafe-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.cafe-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cafe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.cafe-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.12s ease;
+}
+
+.cafe-tag:active {
+  transform: scale(0.97);
+}
+
 /* Photo Archive */
 .photo-grid {
   display: grid;
@@ -2296,6 +2435,110 @@ body:not(.edit-mode) .edit-only {
         </div>
         </div>
       </div>
+      <div class="cafe-section notice-card" data-ncat="cafe">
+        <div class="sec-head" style="margin-bottom: 12px;">
+          <h3 class="sec-title">생일카페 &amp; 이벤트 아카이브 (4)</h3>
+          <span class="sec-note">2023 – 2026</span>
+        </div>
+        <div id="cafe-grid" class="cafe-grid">
+
+          <article class="cafe-card" data-year="2026" data-event="9회말 17아웃" data-venue="하이디라오 홍대점" data-date="09.17–09.20">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2026 9회말 17아웃 메인 포스터 크게 보기">
+                <img src="cafe/2026-9th-inning-main.jpg" loading="lazy" alt="2026 생일카페 9회말 17아웃 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="정보 포스터" aria-label="2026 9회말 17아웃 정보 포스터 크게 보기">
+                <img src="cafe/2026-9th-inning-info.jpg" loading="lazy" alt="2026 생일카페 9회말 17아웃 정보 포스터">
+                <span class="cafe-poster-tag">정보</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2026</span>
+                <h4 class="cafe-title">9회말 17아웃</h4>
+              </div>
+              <div class="cafe-meta" title="2026.09.17–09.20 · 하이디라오 홍대점">하이디라오 홍대점 · 09.17–09.20</div>
+              <div class="cafe-tags">
+                <a class="cafe-tag" href="https://x.com/hashtag/9%ED%9A%8C%EB%A7%9017%EC%95%84%EC%9B%83?src=hashtag_click" target="_blank" rel="noopener">#9회말17아웃 ↗</a>
+                <a class="cafe-tag" href="https://x.com/hashtag/%EA%B0%95%EA%B5%B0%EC%83%9D%EC%B6%95?src=hashtag_click" target="_blank" rel="noopener">#강군생축 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cafe-card" data-year="2025" data-event="민희네 감자농장" data-venue="홍대 하이디라오" data-date="09.14–09.17">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2025 민희네 감자농장 메인 포스터 크게 보기">
+                <img src="cafe/2025-potato-farm-main.jpg" loading="lazy" alt="2025 생일카페 민희네 감자농장 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="정보 포스터" aria-label="2025 민희네 감자농장 정보 포스터 크게 보기">
+                <img src="cafe/2025-potato-farm-info.jpg" loading="lazy" alt="2025 생일카페 민희네 감자농장 정보 포스터">
+                <span class="cafe-poster-tag">정보</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2025</span>
+                <h4 class="cafe-title">민희네 감자농장</h4>
+              </div>
+              <div class="cafe-meta" title="2025.09.14–09.17 · 홍대 하이디라오">홍대 하이디라오 · 09.14–09.17</div>
+              <div class="cafe-tags">
+                <a class="cafe-tag" href="https://x.com/hashtag/%EA%B0%95%EC%A5%90%EB%8A%94_%EB%AA%BB%EB%A8%B8%EA%B2%85?src=hashtag_click" target="_blank" rel="noopener">#강쥐는_못머겅 ↗</a>
+                <a class="cafe-tag" href="https://x.com/hashtag/%EB%AF%BC%ED%9D%AC%EB%84%A4_%EA%B0%90%EC%9E%90%EB%86%8D%EC%9E%A5?src=hashtag_click" target="_blank" rel="noopener">#민희네_감자농장 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cafe-card" data-year="2024" data-event="소나기" data-venue="카페 블루로그" data-date="09.16–09.17">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2024 소나기 메인 포스터 크게 보기">
+                <img src="cafe/2024-sonagi-main.jpg" loading="lazy" alt="2024 생일카페 소나기 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="정보 포스터" aria-label="2024 소나기 정보 포스터 크게 보기">
+                <img src="cafe/2024-sonagi-info.jpg" loading="lazy" alt="2024 생일카페 소나기 정보 포스터">
+                <span class="cafe-poster-tag">정보</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2024</span>
+                <h4 class="cafe-title">소나기</h4>
+              </div>
+              <div class="cafe-meta" title="2024.09.16–09.17 · 카페 블루로그">카페 블루로그 · 09.16–09.17</div>
+              <div class="cafe-tags">
+                <a class="cafe-tag" href="https://x.com/hashtag/%EB%AF%BC%ED%9D%AC%EC%95%BC_%EC%A2%8B%EC%95%84%ED%95%98%EA%B3%A0_%EC%82%AC%EB%9E%91%ED%95%B4?src=hashtag_click" target="_blank" rel="noopener">#민희야_좋아하고_사랑해 ↗</a>
+                <a class="cafe-tag" href="https://x.com/hashtag/%EC%86%8C%EB%82%98%EA%B8%B0%EC%B2%98%EB%9F%BC_%EB%82%B4%EB%A6%B0_%EB%AF%BC%ED%9D%AC?src=hashtag_click" target="_blank" rel="noopener">#소나기처럼_내린_민희 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cafe-card" data-year="2023" data-event="Shining Moment" data-venue="틸다제이" data-date="09.16–09.17">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2023 Shining Moment 메인 포스터 크게 보기">
+                <img src="cafe/2023-shining-moment-main.jpg" loading="lazy" alt="2023 생일카페 Shining Moment 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="정보 포스터" aria-label="2023 Shining Moment 정보 포스터 크게 보기">
+                <img src="cafe/2023-shining-moment-info.jpg" loading="lazy" alt="2023 생일카페 Shining Moment 정보 포스터">
+                <span class="cafe-poster-tag">정보</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2023</span>
+                <h4 class="cafe-title">Shining Moment</h4>
+              </div>
+              <div class="cafe-meta" title="2023.09.16–09.17 · 틸다제이">틸다제이 · 09.16–09.17</div>
+              <div class="cafe-tags">
+                <a class="cafe-tag" href="https://x.com/hashtag/%EB%B9%9B%EB%82%98%EB%8A%94_%EB%AF%BC%ED%9D%AC%EC%9D%98_%EC%8B%9C%EA%B0%84%EC%9D%84_%EA%B8%B0%EC%96%B5%ED%95%B4?src=hashtag_click" target="_blank" rel="noopener">#빛나는_민희의_시간을_기억해 ↗</a>
+                <a class="cafe-tag" href="https://x.com/hashtag/Shining_Moment_MH?src=hashtag_click" target="_blank" rel="noopener">#Shining_Moment_MH ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2457,6 +2700,21 @@ body:not(.edit-mode) .edit-only {
       document.getElementById("lb-img").src = img ? img.src : "";
       document.getElementById("lb-date").textContent = card.dataset.year + " · " + card.dataset.concert;
       document.getElementById("lb-cap").textContent = card.dataset.name;
+      document.getElementById("btn-del-photo").style.display = "none";
+      lbModal.classList.add("open");
+    });
+  });
+
+  // Birthday cafe archive lightbox
+  document.querySelectorAll("#cafe-grid .cafe-poster").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activePhotoKey = null;
+      const card = btn.closest(".cafe-card");
+      const img = btn.querySelector("img");
+      document.getElementById("lb-img").src = img ? img.src : "";
+      document.getElementById("lb-img").alt = img ? img.alt : "생일카페 포스터";
+      document.getElementById("lb-date").textContent = card.dataset.year + " · " + card.dataset.venue + " · " + card.dataset.date;
+      document.getElementById("lb-cap").textContent = card.dataset.event + " · " + btn.dataset.poster;
       document.getElementById("btn-del-photo").style.display = "none";
       lbModal.classList.add("open");
     });
