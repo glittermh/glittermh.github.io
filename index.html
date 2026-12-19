@@ -5196,7 +5196,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     metaEl.className = "tl-day-meta";
     const bits = [];
     if (photos.length) bits.push("사진 " + photos.length);
-    if (vids.length) bits.push("직캠 " + vids.length);
+    if (showVideos && vids.length) bits.push("직캠 " + vids.length);
     metaEl.textContent = bits.join(" · ");
     head.appendChild(dateWrap);
     head.appendChild(metaEl);
