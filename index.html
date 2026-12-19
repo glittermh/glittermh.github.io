@@ -2211,7 +2211,7 @@ body:not(.edit-mode) .edit-only {
           <div class="home-visual-meta">
             <div>
               <div class="home-visual-title">사진 · 포토북 · 시그</div>
-              <div class="home-visual-sub">포토북 2024 – 2026 · 시그 2024 – 2025</div>
+              <div class="home-visual-sub">포토북 2024 – 2026 · 시그 2024 – 2026</div>
             </div>
             <span class="home-visual-arrow" aria-hidden="true">→</span>
           </div>
@@ -3524,11 +3524,27 @@ body:not(.edit-mode) .edit-only {
         <div>
           <div class="pb-kicker">SEASON'S GREETINGS CALENDAR</div>
           <h2 class="pb-heading">시그 캘린더</h2>
-          <p class="pb-heading-sub">2024 · 2025 — 시즌그리팅 속 달력을 한 장씩 넘겨보세요.</p>
+          <p class="pb-heading-sub">2026 · 2025 · 2024 — 시즌그리팅 속 달력을 한 장씩 넘겨보세요.</p>
         </div>
       </div>
 
       <div id="sgc-library" class="sgc-library">
+        <button class="sgc-card" type="button" data-pb-open="sg2026" aria-label="2026 시그 캘린더 You are my Muse 넘겨보기">
+          <div class="sgc-cover">
+            <img src="sg-cal/2026/001.jpg" loading="lazy" alt="2026 시그 캘린더 You are my Muse 표지">
+          </div>
+          <div class="sgc-body">
+            <div class="pb-card-top">
+              <span class="pb-year">2026</span>
+              <span class="pb-pages-note">전 30p</span>
+            </div>
+            <div class="pb-card-title">You are my Muse</div>
+            <div class="pb-card-sub">Glitter 2026 Season's Greetings Calendar</div>
+            <div class="sgc-tags">표지 + 1~12월 달력·포스터 + 비하인드 컷</div>
+            <span class="pb-card-cta">달력 넘겨보기 →</span>
+          </div>
+        </button>
+
         <button class="sgc-card" type="button" data-pb-open="sg2025" aria-label="2025 시그 캘린더 My Universe 넘겨보기">
           <div class="sgc-cover">
             <img src="sg-cal/2025/001.jpg" loading="lazy" alt="2025 시그 캘린더 My Universe 표지">
@@ -4236,6 +4252,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   };
   // 시그 캘린더: 001.jpg ~ NNN.jpg 낱장 구성 (표지·월별 페이지가 각각 한 장)
   const SGCALENDARS = {
+    "sg2026": { key: "sg2026", year: "2026", title: "You are my Muse", sub: "Glitter 2026 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2026/", flat: true, spread: false },
     "sg2025": { key: "sg2025", year: "2025", title: "My Universe", sub: "Glitter 2025 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2025/", flat: true, spread: false },
     "sg2024": { key: "sg2024", year: "2024", title: "LOVE POEM", sub: "Glitter 2024 Season's Greetings Calendar", pages: 28, dir: "sg-cal/2024/", flat: true, spread: false }
   };
