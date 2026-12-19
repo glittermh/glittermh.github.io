@@ -2145,6 +2145,466 @@ body:not(.edit-mode) .edit-only {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* ===== 🗓️ Timeline: date-grouped Twitter photos + YouTube fancams ===== */
+:root { --tl-vid: #6A5AE0; }
+@media (prefers-color-scheme: dark) { :root { --tl-vid: #A99BFF; } }
+
+.pill-link.pill-account {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tl-cal-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 14px 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.tl-cal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tl-cal-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.tl-cal-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.tl-cal-nav:active { transform: scale(0.95); }
+.tl-cal-nav:disabled { opacity: 0.3; cursor: default; }
+
+.tl-cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-mute);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tl-cal-week span:first-child { color: var(--accent); }
+
+.tl-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.tl-cal-day {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 36px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-mute);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+
+.tl-cal-day.has-any {
+  background: var(--bg-soft);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tl-cal-day.has-any:active { transform: scale(0.94); }
+
+.tl-cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+.tl-cal-day .dot {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+}
+
+.tl-cal-day .dot i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  display: block;
+}
+
+.tl-cal-day .dot i.p { background: var(--accent); }
+.tl-cal-day .dot i.v { background: var(--tl-vid); }
+
+.tl-cal-legend {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-mute);
+}
+
+.tl-cal-legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+.tl-cal-legend .lg::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tl-cal-legend .lg.video::before { background: var(--tl-vid); }
+
+.tl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tl-month {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: 0.04em;
+  margin: 8px 2px -2px;
+}
+
+.tl-day {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 12px;
+}
+
+.tl-day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tl-day-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tl-day-dow {
+  font-size: 12px;
+  color: var(--text-mute);
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+.tl-day-meta {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.tl-tweet { margin-bottom: 12px; }
+.tl-tweet:last-child { margin-bottom: 0; }
+
+.tl-tweet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tl-tweet-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.tl-tweet-link {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.tl-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+}
+
+.tl-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: zoom-in;
+}
+
+.tl-photo:active { transform: scale(0.98); }
+
+.tl-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tl-vids { margin-top: 10px; }
+
+.tl-vids-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tl-vid);
+  margin-bottom: 6px;
+}
+
+.tl-vids-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tl-vid);
+}
+
+.tl-vid-grid { gap: 8px; }
+.tl-vid-grid .vid-card { box-shadow: none; }
+
+/* Twitter photo viewer (Glitter watermark + save block) */
+.tw-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  background: rgba(16, 10, 22, 0.96);
+  backdrop-filter: blur(8px);
+  padding: calc(10px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom));
+}
+
+.tw-viewer[hidden] { display: none; }
+
+.tw-viewer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 6px 6px;
+  color: #fff;
+}
+
+.tw-viewer-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.tw-viewer-close {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.tw-viewer-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tw-viewer-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.tw-viewer-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 190px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.tw-viewer .pb-wm { right: 10px; bottom: 8px; font-size: 11px; }
+
+.tw-viewer-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding-bottom: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tw-viewer-nav[disabled] { opacity: 0.25; cursor: default; }
+.tw-viewer-prev { left: 4px; }
+.tw-viewer-next { right: 4px; }
+
+.tw-viewer-bottom {
+  padding: 8px 8px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tw-viewer-cap {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.tw-viewer-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tw-viewer-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.tw-viewer-src {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+/* Accounts modal */
+.acc-sheet {
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.acc-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.acc-sheet-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.acc-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.acc-sheet .acc-row {
+  min-height: 54px;
+  padding: 10px 12px;
+}
 </style>
 </head>
 <body>
@@ -2163,16 +2623,17 @@ body:not(.edit-mode) .edit-only {
     <div class="hero-pills">
       <a class="pill-link primary" href="https://x.com/glittermh" target="_blank" rel="noopener"><span class="pill-dot"></span>Twitter</a>
       <a class="pill-link" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener"><span class="pill-dot"></span>YouTube</a>
-      <a class="pill-link" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>SpinSpin</a>
+      <a class="pill-link" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Spin</a>
+      <button class="pill-link pill-account" id="btn-accounts-open" type="button" aria-haspopup="dialog" aria-controls="accounts-modal"><span class="pill-dot"></span>계정 +</button>
     </div>
   </header>
 
   <nav class="tabs" aria-label="메뉴">
     <button class="tab-btn active" data-tab="home" type="button">홈</button>
+    <button class="tab-btn" data-tab="timeline" type="button" aria-label="날짜별 아카이브">🗓️</button>
     <button class="tab-btn" data-tab="videos" type="button">영상</button>
     <button class="tab-btn" data-tab="photos" type="button">사진</button>
     <button class="tab-btn" data-tab="notices" type="button">프로젝트</button>
-    <button class="tab-btn" data-tab="accounts" type="button">계정</button>
   </nav>
 
   <!-- TAB 0: 홈 -->
@@ -2256,80 +2717,28 @@ body:not(.edit-mode) .edit-only {
     </div>
   </section>
 
-  <!-- TAB 1: 계정 -->
-  <section id="tab-accounts" class="panel">
-    <div class="card">
-      <div class="sec-head">
-        <h2 class="sec-title">공식 계정</h2>
-        <span class="sec-note">Glitter (@glittermh)</span>
+  <!-- TAB 1: 🗓️ 날짜별 통합 아카이브 -->
+  <section id="tab-timeline" class="panel">
+    <div class="tl-cal-card">
+      <div class="tl-cal-top">
+        <button id="tl-cal-prev" class="tl-cal-nav" type="button" aria-label="이전 달">‹</button>
+        <div class="tl-cal-title" id="tl-cal-title">2026. 12</div>
+        <button id="tl-cal-next" class="tl-cal-nav" type="button" aria-label="다음 달">›</button>
       </div>
-      <div class="grid-2">
-        <a class="acc-row" href="https://x.com/glittermh" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat">Twitter · MAIN</div>
-            <div class="acc-handle">@glitterMH</div>
-            <div class="acc-desc">Photo · Preview · Notice</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://x.com/puppykmh" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat sub">Twitter · SUB</div>
-            <div class="acc-handle">@puppykmh</div>
-            <div class="acc-desc">Talk · Daily</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat">YouTube</div>
-            <div class="acc-handle">@glittermh</div>
-            <div class="acc-desc">Minhee 4K Fancam (110+)</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://www.youtube.com/@puppykmh" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat sub">YouTube · SUB</div>
-            <div class="acc-handle">@puppykmh</div>
-            <div class="acc-desc">Talk · Daily</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat">Instagram</div>
-            <div class="acc-handle">@puppykmh</div>
-            <div class="acc-desc">Photo · Reels</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://xhslink.cn/m/93q11MLLMWU" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat sub">Xiaohongshu (샤오홍슈)</div>
-            <div class="acc-handle">Glitter</div>
-            <div class="acc-desc">Photo · Clips</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://v.douyin.com/hmW5M7T8sns/" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat sub">Douyin (도우인)</div>
-            <div class="acc-handle">Glitter</div>
-            <div class="acc-desc">Short Clips</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
-        <a class="acc-row" href="https://www.tiktok.com/@glittermh" target="_blank" rel="noopener">
-          <div class="acc-left">
-            <div class="acc-plat">TikTok</div>
-            <div class="acc-handle">@glittermh</div>
-            <div class="acc-desc">Short Clips</div>
-          </div>
-          <span class="acc-arrow">↗</span>
-        </a>
+      <div class="tl-cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="tl-cal-grid" class="tl-cal-grid" role="grid" aria-label="날짜별 달력"></div>
+      <div class="tl-cal-legend"><span class="lg">트위터 사진</span><span class="lg video">유튜브 직캠</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="연도 선택">
+        <button class="chip" data-tlfilter="all" type="button">전체</button>
+        <button class="chip active" data-tlfilter="2026" type="button">2026</button>
+        <button class="chip" data-tlfilter="2025" type="button">2025</button>
+        <button class="chip" data-tlfilter="2024" type="button">2024</button>
+        <button class="chip" data-tlfilter="2023" type="button">2023</button>
       </div>
     </div>
+    <div id="tl-list" class="tl-list"></div>
   </section>
 
   <!-- TAB 2: 영상 -->
@@ -4038,6 +4447,90 @@ body:not(.edit-mode) .edit-only {
   </div>
 </div>
 
+<!-- Accounts modal (hero "계정 +") -->
+<div id="accounts-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="공식 계정">
+  <div class="sheet acc-sheet">
+    <div class="acc-sheet-head">
+      <h3>공식 계정</h3>
+      <button id="btn-accounts-close" class="acc-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="grid-2">
+      <a class="acc-row" href="https://x.com/glittermh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat">Twitter · MAIN</div>
+          <div class="acc-handle">@glitterMH</div>
+          <div class="acc-desc">Photo · Preview · Notice</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://x.com/puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat sub">Twitter · SUB</div>
+          <div class="acc-handle">@puppykmh</div>
+          <div class="acc-desc">Talk · Daily</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://www.youtube.com/@glittermh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat">YouTube</div>
+          <div class="acc-handle">@glittermh</div>
+          <div class="acc-desc">Minhee 4K Fancam (110+)</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://www.youtube.com/@puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat sub">YouTube · SUB</div>
+          <div class="acc-handle">@puppykmh</div>
+          <div class="acc-desc">Talk · Daily</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat">Instagram</div>
+          <div class="acc-handle">@puppykmh</div>
+          <div class="acc-desc">Photo · Reels</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://xhslink.cn/m/93q11MLLMWU" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat sub">Xiaohongshu (샤오홍슈)</div>
+          <div class="acc-handle">Glitter</div>
+          <div class="acc-desc">Photo · Clips</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://v.douyin.com/hmW5M7T8sns/" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat sub">Douyin (도우인)</div>
+          <div class="acc-handle">Glitter</div>
+          <div class="acc-desc">Short Clips</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://www.tiktok.com/@glittermh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat">TikTok</div>
+          <div class="acc-handle">@glittermh</div>
+          <div class="acc-desc">Short Clips</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+      <a class="acc-row" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener">
+        <div class="acc-left">
+          <div class="acc-plat sub">Spin</div>
+          <div class="acc-handle">puppykmh</div>
+          <div class="acc-desc">spin-spin.com/puppykmh</div>
+        </div>
+        <span class="acc-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <!-- Photobook viewer (top-level fixed overlay) -->
 <div id="pb-viewer" class="pb-viewer" role="dialog" aria-modal="true" aria-label="포토북 뷰어" hidden>
   <div class="pb-viewer-top">
@@ -4076,6 +4569,32 @@ body:not(.edit-mode) .edit-only {
     <span class="pb-wm" aria-hidden="true">Glitter</span>
   </div>
 </div>
+
+<!-- Twitter photo viewer (Glitter watermark, right-click/drag save blocked) -->
+<div id="tw-viewer" class="tw-viewer" hidden aria-hidden="true" role="dialog" aria-label="사진 확대 보기">
+  <div class="tw-viewer-top">
+    <div class="tw-viewer-date" id="tw-viewer-date"></div>
+    <button id="tw-viewer-close" class="tw-viewer-close" type="button" aria-label="닫기">×</button>
+  </div>
+  <div class="tw-viewer-stage" id="tw-viewer-stage">
+    <button id="tw-viewer-prev" class="tw-viewer-nav tw-viewer-prev" type="button" aria-label="이전 사진">‹</button>
+    <div class="tw-viewer-wrap">
+      <img id="tw-viewer-img" src="" alt="" draggable="false">
+      <span class="pb-wm" aria-hidden="true">Glitter</span>
+    </div>
+    <button id="tw-viewer-next" class="tw-viewer-nav tw-viewer-next" type="button" aria-label="다음 사진">›</button>
+  </div>
+  <div class="tw-viewer-bottom">
+    <div class="tw-viewer-cap" id="tw-viewer-cap"></div>
+    <div class="tw-viewer-side">
+      <span class="tw-viewer-count" id="tw-viewer-count"></span>
+      <a class="tw-viewer-src" id="tw-viewer-src" href="#" target="_blank" rel="noopener">트윗 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- 🗓️ Timeline data: recent @glitterMH photo tweets (date-coded, notices excluded) -->
+<script id="tw-data" type="application/json">[{"id":"2133777975778685172","d":"20261218","t":"출국","ts":"2026-12-18T04:14:00","u":"https://x.com/glitterMH/status/2133777975778685172","m":["tw-photos/2133777975778685172_1.jpg","tw-photos/2133777975778685172_2.jpg"]},{"id":"2132029548632166532","d":"20261213","t":"야구즈 키티 🎀","ts":"2026-12-13T08:27:00","u":"https://x.com/glitterMH/status/2132029548632166532","m":["tw-photos/2132029548632166532_1.jpg","tw-photos/2132029548632166532_2.jpg","tw-photos/2132029548632166532_3.jpg"]},{"id":"2132004462512255486","d":"20261213","t":"푸헤헹기엽다","ts":"2026-12-13T06:47:00","u":"https://x.com/glitterMH/status/2132004462512255486","m":["tw-photos/2132004462512255486_1.jpg","tw-photos/2132004462512255486_2.jpg"]},{"id":"2129493700598530254","d":"20261206","t":"한주끝~~~","ts":"2026-12-06T08:30:00","u":"https://x.com/glitterMH/status/2129493700598530254","m":["tw-photos/2129493700598530254_1.jpg","tw-photos/2129493700598530254_2.jpg","tw-photos/2129493700598530254_3.jpg","tw-photos/2129493700598530254_4.jpg"]},{"id":"2129491414828585048","d":"20261206","t":"😭","ts":"2026-12-06T08:21:00","u":"https://x.com/glitterMH/status/2129491414828585048","m":["tw-photos/2129491414828585048_1.jpg","tw-photos/2129491414828585048_2.jpg","tw-photos/2129491414828585048_3.jpg"]},{"id":"2129145133996405151","d":"20261205","t":"늘어나는 리락쿠마 귀","ts":"2026-12-05T09:25:00","u":"https://x.com/glitterMH/status/2129145133996405151","m":["tw-photos/2129145133996405151_1.jpg","tw-photos/2129145133996405151_2.jpg","tw-photos/2129145133996405151_3.jpg","tw-photos/2129145133996405151_4.jpg","tw-photos/2129145133996405151_5.jpg","tw-photos/2129145133996405151_6.jpg"]},{"id":"2129142143289577860","d":"20261205","t":"9회말17아웃","ts":"2026-12-05T09:13:00","u":"https://x.com/glitterMH/status/2129142143289577860","m":["tw-photos/2129142143289577860_1.jpg","tw-photos/2129142143289577860_2.jpg"]},{"id":"2129136525271244928","d":"20261205","t":"아앙~","ts":"2026-12-05T08:51:00","u":"https://x.com/glitterMH/status/2129136525271244928","m":["tw-photos/2129136525271244928_1.jpg","tw-photos/2129136525271244928_2.jpg","tw-photos/2129136525271244928_3.jpg","tw-photos/2129136525271244928_4.jpg"]},{"id":"2128853913491448197","d":"20261204","t":"겨울즈 뀨~💗","ts":"2026-12-04T14:08:00","u":"https://x.com/glitterMH/status/2128853913491448197","m":["tw-photos/2128853913491448197_1.jpg","tw-photos/2128853913491448197_2.jpg"]},{"id":"2128852280233570514","d":"20261204","t":"하진짜기여어","ts":"2026-12-04T14:01:00","u":"https://x.com/glitterMH/status/2128852280233570514","m":["tw-photos/2128852280233570514_1.jpg","tw-photos/2128852280233570514_2.jpg","tw-photos/2128852280233570514_3.jpg"]},{"id":"2128850865260052609","d":"20261204","t":"모지리 강미니 푸하하","ts":"2026-12-04T13:56:00","u":"https://x.com/glitterMH/status/2128850865260052609","m":["tw-photos/2128850865260052609_1.jpg","tw-photos/2128850865260052609_2.jpg"]},{"id":"2127145370128191762","d":"20261130","t":"한국도착 구라같은데","ts":"2026-11-29T20:59:00","u":"https://x.com/glitterMH/status/2127145370128191762","m":["tw-photos/2127145370128191762_1.jpg","tw-photos/2127145370128191762_2.jpg"]},{"id":"2127138733954846995","d":"20261129","t":"이틀 고생햇음이","ts":"2026-11-29T20:32:00","u":"https://x.com/glitterMH/status/2127138733954846995","m":["tw-photos/2127138733954846995_1.jpg","tw-photos/2127138733954846995_2.jpg","tw-photos/2127138733954846995_3.jpg","tw-photos/2127138733954846995_4.jpg","tw-photos/2127138733954846995_5.jpg","tw-photos/2127138733954846995_6.jpg"]},{"id":"2127138433298755748","d":"20261129","t":"사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕 사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!","ts":"2026-11-29T20:31:00","u":"https://x.com/glitterMH/status/2127138433298755748","m":["tw-photos/2127138433298755748_1.jpg","tw-photos/2127138433298755748_2.jpg","tw-photos/2127138433298755748_3.jpg","tw-photos/2127138433298755748_4.jpg"]},{"id":"2126999463692796298","d":"20261129","t":"겨울즈 뀨~~♡","ts":"2026-11-29T11:19:00","u":"https://x.com/glitterMH/status/2126999463692796298","m":["tw-photos/2126999463692796298_1.jpg","tw-photos/2126999463692796298_2.jpg","tw-photos/2126999463692796298_3.jpg","tw-photos/2126999463692796298_4.jpg"]},{"id":"2126993249684599262","d":"20261129","t":"꽃집어쩌고프리뷰끝","ts":"2026-11-29T10:54:00","u":"https://x.com/glitterMH/status/2126993249684599262","m":["tw-photos/2126993249684599262_1.jpg","tw-photos/2126993249684599262_2.jpg","tw-photos/2126993249684599262_3.jpg","tw-photos/2126993249684599262_4.jpg","tw-photos/2126993249684599262_5.jpg","tw-photos/2126993249684599262_6.jpg"]},{"id":"2126991256618508317","d":"20261129","t":"미니는 너무 귀여워 ~~~♡","ts":"2026-11-29T10:46:00","u":"https://x.com/glitterMH/status/2126991256618508317","m":["tw-photos/2126991256618508317_1.jpg","tw-photos/2126991256618508317_2.jpg","tw-photos/2126991256618508317_3.jpg","tw-photos/2126991256618508317_4.jpg"]},{"id":"2126989015090106869","d":"20261129","t":"겨울즈🫶🏻","ts":"2026-11-29T10:37:00","u":"https://x.com/glitterMH/status/2126989015090106869","m":["tw-photos/2126989015090106869_1.jpg","tw-photos/2126989015090106869_2.jpg"]},{"id":"2126943638647378075","d":"20261129","t":"이런누추한곳에","ts":"2026-11-29T07:37:00","u":"https://x.com/glitterMH/status/2126943638647378075","m":["tw-photos/2126943638647378075_1.jpg","tw-photos/2126943638647378075_2.jpg"]},{"id":"2126688990493618454","d":"20261128","t":"진짜진짜고생해씀땡큐","ts":"2026-11-28T14:45:00","u":"https://x.com/glitterMH/status/2126688990493618454","m":["tw-photos/2126688990493618454_1.jpg","tw-photos/2126688990493618454_2.jpg"]},{"id":"2126687047482315089","d":"20261128","t":"개뽀짝미니모","ts":"2026-11-28T14:37:00","u":"https://x.com/glitterMH/status/2126687047482315089","m":["tw-photos/2126687047482315089_1.jpg","tw-photos/2126687047482315089_2.jpg"]},{"id":"2126684910136304125","d":"20261128","t":"진짜진짜기여버ㅠㅠㅠㅠㅠ","ts":"2026-11-28T14:29:00","u":"https://x.com/glitterMH/status/2126684910136304125","m":["tw-photos/2126684910136304125_1.jpg","tw-photos/2126684910136304125_2.jpg","tw-photos/2126684910136304125_3.jpg","tw-photos/2126684910136304125_4.jpg","tw-photos/2126684910136304125_5.jpg"]},{"id":"2126682793635917993","d":"20261128","t":"냥~~","ts":"2026-11-28T14:21:00","u":"https://x.com/glitterMH/status/2126682793635917993","m":["tw-photos/2126682793635917993_1.jpg","tw-photos/2126682793635917993_2.jpg"]},{"id":"2126665697086546036","d":"20261128","t":"가나디 ~","ts":"2026-11-28T13:13:00","u":"https://x.com/glitterMH/status/2126665697086546036","m":["tw-photos/2126665697086546036_1.jpg","tw-photos/2126665697086546036_2.jpg"]},{"id":"2126540917872148615","d":"20261128","t":"홍콩 날씨좋다","ts":"2026-11-28T04:57:00","u":"https://x.com/glitterMH/status/2126540917872148615","m":["tw-photos/2126540917872148615_1.jpg","tw-photos/2126540917872148615_2.jpg"]},{"id":"2126454474717929478","d":"20261128","t":"강쥐즈 편털","ts":"2026-11-27T23:13:00","u":"https://x.com/glitterMH/status/2126454474717929478","m":["tw-photos/2126454474717929478_1.jpg","tw-photos/2126454474717929478_2.jpg"]},{"id":"2126454168139550748","d":"20261128","t":"비율미쳣지","ts":"2026-11-27T23:12:00","u":"https://x.com/glitterMH/status/2126454168139550748","m":["tw-photos/2126454168139550748_1.jpg","tw-photos/2126454168139550748_2.jpg"]},{"id":"2126317312370479411","d":"20261127","t":"왕자님...","ts":"2026-11-27T14:08:00","u":"https://x.com/glitterMH/status/2126317312370479411","m":["tw-photos/2126317312370479411_1.jpg","tw-photos/2126317312370479411_2.jpg"]},{"id":"2125357764696551431","d":"20261125","t":"졸령~","ts":"2026-11-24T22:35:00","u":"https://x.com/glitterMH/status/2125357764696551431","m":["tw-photos/2125357764696551431_1.jpg","tw-photos/2125357764696551431_2.jpg"]},{"id":"2124444957591421235","d":"20261122","t":"겨울 좋은거같아....","ts":"2026-11-22T10:08:00","u":"https://x.com/glitterMH/status/2124444957591421235","m":["tw-photos/2124444957591421235_1.jpg","tw-photos/2124444957591421235_2.jpg"]},{"id":"2124444128608157707","d":"20261122","t":"강나모롤 🩵","ts":"2026-11-22T10:05:00","u":"https://x.com/glitterMH/status/2124444128608157707","m":["tw-photos/2124444128608157707_1.jpg","tw-photos/2124444128608157707_2.jpg"]},{"id":"2124038778289524874","d":"20261121","t":"모자 사첵 ...","ts":"2026-11-21T07:14:00","u":"https://x.com/glitterMH/status/2124038778289524874","m":["tw-photos/2124038778289524874_1.jpg","tw-photos/2124038778289524874_2.jpg"]},{"id":"2121926672836428219","d":"20261115","t":"머싯서....","ts":"2026-11-15T11:21:00","u":"https://x.com/glitterMH/status/2121926672836428219","m":["tw-photos/2121926672836428219_1.jpg","tw-photos/2121926672836428219_2.jpg","tw-photos/2121926672836428219_3.jpg"]},{"id":"2121922812835397932","d":"20261115","t":"막콘","ts":"2026-11-15T11:06:00","u":"https://x.com/glitterMH/status/2121922812835397932","m":["tw-photos/2121922812835397932_1.jpg","tw-photos/2121922812835397932_2.jpg"]},{"id":"2121921175710241218","d":"20261115","t":"","ts":"2026-11-15T11:00:00","u":"https://x.com/glitterMH/status/2121921175710241218","m":["tw-photos/2121921175710241218_1.jpg","tw-photos/2121921175710241218_2.jpg"]},{"id":"2121920018514325513","d":"20261115","t":"","ts":"2026-11-15T10:55:00","u":"https://x.com/glitterMH/status/2121920018514325513","m":["tw-photos/2121920018514325513_1.jpg","tw-photos/2121920018514325513_2.jpg"]},{"id":"2121832173233991800","d":"20261115","t":"앙존잘","ts":"2026-11-15T05:06:00","u":"https://x.com/glitterMH/status/2121832173233991800","m":["tw-photos/2121832173233991800_1.jpg","tw-photos/2121832173233991800_2.jpg"]},{"id":"2121501096153670069","d":"20261114","t":"sonorous 첫콘 사첵","ts":"2026-11-14T07:10:00","u":"https://x.com/glitterMH/status/2121501096153670069","m":["tw-photos/2121501096153670069_1.jpg","tw-photos/2121501096153670069_2.jpg"]},{"id":"2119053030582591827","d":"20261107","t":"KGMA 🫶🏻","ts":"2026-11-07T13:03:00","u":"https://x.com/glitterMH/status/2119053030582591827","m":["tw-photos/2119053030582591827_1.jpg","tw-photos/2119053030582591827_2.jpg"]},{"id":"2118992916177944992","d":"20261107","t":"오늘 강쥐즈 옆자리 ><","ts":"2026-11-07T09:04:00","u":"https://x.com/glitterMH/status/2118992916177944992","m":["tw-photos/2118992916177944992_1.jpg","tw-photos/2118992916177944992_2.jpg"]},{"id":"2118972854473724329","d":"20261107","t":"KGMA 스타로드","ts":"2026-11-07T07:44:00","u":"https://x.com/glitterMH/status/2118972854473724329","m":["tw-photos/2118972854473724329_1.jpg","tw-photos/2118972854473724329_2.jpg"]},{"id":"2113770197131944362","d":"20261024","t":"아오늘왤케기엽게생겻지","ts":"2026-10-23T23:11:00","u":"https://x.com/glitterMH/status/2113770197131944362","m":["tw-photos/2113770197131944362_1.jpg","tw-photos/2113770197131944362_2.jpg"]},{"id":"2113769359189700821","d":"20261024","t":"오...옷삼?","ts":"2026-10-23T23:07:00","u":"https://x.com/glitterMH/status/2113769359189700821","m":["tw-photos/2113769359189700821_1.jpg","tw-photos/2113769359189700821_2.jpg"]}]</script>
 
 <script>
 (function() {
@@ -4238,6 +4757,419 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   });
   renderVideos(false);
+
+  // ---- 🗓️ Timeline: date-grouped Twitter photos + YouTube fancams ----
+  const TW_DATA = (function () {
+    try { return JSON.parse(document.getElementById("tw-data").textContent || "[]"); } catch (e) { return []; }
+  })();
+  const tlList = document.getElementById("tl-list");
+  const tlCalGrid = document.getElementById("tl-cal-grid");
+  const tlCalTitle = document.getElementById("tl-cal-title");
+  const tlCalPrev = document.getElementById("tl-cal-prev");
+  const tlCalNext = document.getElementById("tl-cal-next");
+  const tlDow = ["일", "월", "화", "수", "목", "금", "토"];
+  let tlFilter = "2026";
+  const tlCalState = { y: 2026, m: 12 };
+  const TL_MIN = 202301, TL_MAX = 202612;
+
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function tlFormatDate(key) { return key.slice(0, 4) + "." + key.slice(4, 6) + "." + key.slice(6, 8); }
+
+  // Parse a .vid-date label into [startKey, endKey] YYYYMMDD (e.g. 261115-21 -> 20261115..20261121)
+  function vidDateRange(card) {
+    function ymdKey(y, m, d, endDay) {
+      if (!(y >= 2000 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return [0, 0];
+      let ey = y, em = m, ed = d;
+      if (endDay) {
+        if (endDay >= d) { ed = endDay; }
+        else { em += 1; if (em > 12) { em = 1; ey += 1; } ed = endDay; }
+      }
+      const dim = new Date(ey, em, 0).getDate();
+      if (ed > dim) return [0, 0];
+      return [y * 10000 + m * 100 + d, ey * 10000 + em * 100 + ed];
+    }
+    const el = card.querySelector(".vid-date");
+    const t = el ? (el.textContent || "").trim() : "";
+    let m = t.match(/^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(?:\s*[-~–]\s*(\d{1,2}))?/);
+    if (m) return ymdKey(Number(m[1]), Number(m[2]), Number(m[3]), m[4] ? Number(m[4]) : 0);
+    m = t.match(/^(\d{2})(\d{2})(\d{2})(?:\s*[-~–]\s*(\d{1,2}))?/);
+    if (m) return ymdKey(2000 + Number(m[1]), Number(m[2]), Number(m[3]), m[4] ? Number(m[4]) : 0);
+    return [0, 0];
+  }
+
+  const tlPhotos = new Map();   // dateKey -> [{src, tw, idx, flat}]
+  const tlVideos = new Map();   // dateKey -> [vid-card, ...]
+  const tlPhotoDates = new Set();
+  const tlAllKeys = new Set();
+  const twFlat = [];            // flat ordered list of photos for the viewer
+
+  TW_DATA.forEach(tw => {
+    const list = [];
+    (tw.m || []).forEach((src, i) => {
+      const item = { src: src, tw: tw, idx: i, flat: twFlat.length };
+      list.push(item);
+      twFlat.push(item);
+    });
+    if (list.length) {
+      tlPhotos.set(tw.d, (tlPhotos.get(tw.d) || []).concat(list));
+      tlPhotoDates.add(tw.d);
+      tlAllKeys.add(tw.d);
+    }
+  });
+
+  allVidCards.forEach(card => {
+    const range = vidDateRange(card);
+    const s = range[0], e = range[1];
+    if (!s) return;
+    const keys = new Set([String(s), String(e)]);
+    tlPhotoDates.forEach(d => {
+      const n = Number(d);
+      if (n >= s && n <= e) keys.add(d);
+    });
+    keys.forEach(k => {
+      if (!tlVideos.has(k)) tlVideos.set(k, []);
+      tlVideos.get(k).push(card);
+      tlAllKeys.add(k);
+    });
+  });
+
+  function tlBuildDay(key) {
+    const date = tlFormatDate(key);
+    const y = Number(key.slice(0, 4)), m = Number(key.slice(4, 6)), d = Number(key.slice(6, 8));
+    const dow = tlDow[new Date(y, m - 1, d).getDay()];
+    const photos = tlPhotos.get(key) || [];
+    const vids = tlVideos.get(key) || [];
+    const art = document.createElement("article");
+    art.className = "tl-day";
+    art.id = "tl-day-" + key;
+    art.dataset.date = key;
+
+    const head = document.createElement("div");
+    head.className = "tl-day-head";
+    const dateWrap = document.createElement("div");
+    const dateEl = document.createElement("span");
+    dateEl.className = "tl-day-date";
+    dateEl.textContent = date;
+    const dowEl = document.createElement("span");
+    dowEl.className = "tl-day-dow";
+    dowEl.textContent = dow;
+    dateWrap.appendChild(dateEl);
+    dateWrap.appendChild(dowEl);
+    const metaEl = document.createElement("span");
+    metaEl.className = "tl-day-meta";
+    const bits = [];
+    if (photos.length) bits.push("사진 " + photos.length);
+    if (vids.length) bits.push("직캠 " + vids.length);
+    metaEl.textContent = bits.join(" · ");
+    head.appendChild(dateWrap);
+    head.appendChild(metaEl);
+    art.appendChild(head);
+
+    if (photos.length) {
+      const byTweet = new Map();
+      photos.forEach(p => {
+        if (!byTweet.has(p.tw.id)) byTweet.set(p.tw.id, { tw: p.tw, items: [] });
+        byTweet.get(p.tw.id).items.push(p);
+      });
+      byTweet.forEach(entry => {
+        const tw = entry.tw;
+        const twEl = document.createElement("div");
+        twEl.className = "tl-tweet";
+        const tHead = document.createElement("div");
+        tHead.className = "tl-tweet-head";
+        const txt = document.createElement("span");
+        txt.className = "tl-tweet-text";
+        txt.textContent = tw.t || date;
+        const lnk = document.createElement("a");
+        lnk.className = "tl-tweet-link";
+        lnk.href = tw.u;
+        lnk.target = "_blank";
+        lnk.rel = "noopener";
+        lnk.setAttribute("aria-label", "원본 트윗 보기");
+        lnk.textContent = "↗";
+        tHead.appendChild(txt);
+        tHead.appendChild(lnk);
+        const grid = document.createElement("div");
+        grid.className = "tl-photos";
+        entry.items.forEach(it => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tl-photo";
+          b.dataset.flat = String(it.flat);
+          b.setAttribute("aria-label", date + " 사진 크게 보기");
+          const img = document.createElement("img");
+          img.src = it.src;
+          img.alt = date + " 민희 사진";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.draggable = false;
+          b.appendChild(img);
+          grid.appendChild(b);
+        });
+        twEl.appendChild(tHead);
+        twEl.appendChild(grid);
+        art.appendChild(twEl);
+      });
+    }
+
+    if (vids.length) {
+      const wrap = document.createElement("div");
+      wrap.className = "tl-vids";
+      const lab = document.createElement("div");
+      lab.className = "tl-vids-label";
+      lab.textContent = "유튜브 직캠";
+      const vg = document.createElement("div");
+      vg.className = "vid-grid tl-vid-grid";
+      vids.forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.style.display = "";
+        clone.querySelectorAll("img").forEach(im => { im.loading = "lazy"; });
+        vg.appendChild(clone);
+      });
+      wrap.appendChild(lab);
+      wrap.appendChild(vg);
+      art.appendChild(wrap);
+    }
+    return art;
+  }
+
+  function renderTimeline() {
+    if (!tlList) return;
+    tlList.innerHTML = "";
+    const keys = Array.from(tlAllKeys)
+      .filter(k => tlFilter === "all" || k.slice(0, 4) === tlFilter)
+      .sort((a, b) => Number(b) - Number(a));
+    if (!keys.length) {
+      const emp = document.createElement("div");
+      emp.className = "empty-box";
+      const pe = document.createElement("p");
+      pe.textContent = "이 날짜에는 아직 사진이 없어요.";
+      emp.appendChild(pe);
+      tlList.appendChild(emp);
+      return;
+    }
+    let lastMonth = "";
+    keys.forEach(k => {
+      const ym = k.slice(0, 6);
+      if (ym !== lastMonth) {
+        const mh = document.createElement("div");
+        mh.className = "tl-month";
+        mh.textContent = k.slice(0, 4) + "년 " + Number(k.slice(4, 6)) + "월";
+        tlList.appendChild(mh);
+        lastMonth = ym;
+      }
+      tlList.appendChild(tlBuildDay(k));
+    });
+  }
+
+  function setTimelineFilter(val, shouldTrack) {
+    tlFilter = val;
+    document.querySelectorAll("[data-tlfilter]").forEach(b => {
+      b.classList.toggle("active", b.dataset.tlfilter === val);
+    });
+    renderTimeline();
+    if (shouldTrack) trackEvent("click/timeline/filter/" + val);
+  }
+
+  function renderTimelineCalendar() {
+    if (!tlCalGrid) return;
+    tlCalTitle.textContent = tlCalState.y + ". " + pad2(tlCalState.m);
+    const cur = tlCalState.y * 100 + tlCalState.m;
+    tlCalPrev.disabled = cur <= TL_MIN;
+    tlCalNext.disabled = cur >= TL_MAX;
+    tlCalGrid.innerHTML = "";
+    const firstDow = new Date(tlCalState.y, tlCalState.m - 1, 1).getDay();
+    const dim = new Date(tlCalState.y, tlCalState.m, 0).getDate();
+    for (let i = 0; i < firstDow; i++) {
+      const sp = document.createElement("span");
+      sp.className = "tl-cal-pad";
+      tlCalGrid.appendChild(sp);
+    }
+    const now = new Date();
+    for (let d = 1; d <= dim; d++) {
+      const key = tlCalState.y + pad2(tlCalState.m) + pad2(d);
+      const hasP = tlPhotos.has(key);
+      const hasV = tlVideos.has(key);
+      const cell = document.createElement((hasP || hasV) ? "button" : "span");
+      cell.className = "tl-cal-day" + ((hasP || hasV) ? " has-any" : "");
+      if (now.getFullYear() === tlCalState.y && now.getMonth() + 1 === tlCalState.m && now.getDate() === d) {
+        cell.classList.add("today");
+      }
+      cell.textContent = String(d);
+      if (hasP || hasV) {
+        cell.type = "button";
+        cell.dataset.key = key;
+        cell.setAttribute("aria-label", tlFormatDate(key) + (hasP ? " 트위터 사진" : "") + (hasV ? " 직캠" : ""));
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        if (hasP) { const i = document.createElement("i"); i.className = "p"; dot.appendChild(i); }
+        if (hasV) { const i = document.createElement("i"); i.className = "v"; dot.appendChild(i); }
+        cell.appendChild(dot);
+        cell.addEventListener("click", () => {
+          const yr = key.slice(0, 4);
+          if (tlFilter !== "all" && tlFilter !== yr) setTimelineFilter(yr, false);
+          trackEvent("click/timeline/day/" + key);
+          const target = document.getElementById("tl-day-" + key);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      } else {
+        cell.setAttribute("aria-hidden", "true");
+      }
+      tlCalGrid.appendChild(cell);
+    }
+  }
+
+  function tlStepMonth(delta) {
+    const minIdx = Math.floor(TL_MIN / 100) * 12 + ((TL_MIN % 100) - 1);
+    const maxIdx = Math.floor(TL_MAX / 100) * 12 + ((TL_MAX % 100) - 1);
+    let idx = tlCalState.y * 12 + (tlCalState.m - 1) + delta;
+    if (idx < minIdx) idx = minIdx;
+    if (idx > maxIdx) idx = maxIdx;
+    tlCalState.y = Math.floor(idx / 12);
+    tlCalState.m = (idx % 12) + 1;
+    renderTimelineCalendar();
+    if (tlFilter !== "all" && tlFilter !== String(tlCalState.y)) setTimelineFilter(String(tlCalState.y), false);
+    trackEvent("click/timeline/cal/" + tlCalState.y + pad2(tlCalState.m));
+  }
+
+  document.querySelectorAll("[data-tlfilter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.tlfilter;
+      setTimelineFilter(val, true);
+      if (val !== "all") {
+        let maxKey = 0;
+        tlAllKeys.forEach(k => { if (k.slice(0, 4) === val) maxKey = Math.max(maxKey, Number(k)); });
+        if (maxKey) {
+          tlCalState.y = Math.floor(maxKey / 10000);
+          tlCalState.m = Math.floor(maxKey / 100) % 100;
+          renderTimelineCalendar();
+        }
+      }
+    });
+  });
+  if (tlCalPrev) tlCalPrev.addEventListener("click", () => tlStepMonth(-1));
+  if (tlCalNext) tlCalNext.addEventListener("click", () => tlStepMonth(1));
+
+  // Twitter photo viewer
+  const twViewer = document.getElementById("tw-viewer");
+  const twViewerStage = document.getElementById("tw-viewer-stage");
+  const twViewerImg = document.getElementById("tw-viewer-img");
+  const twViewerDate = document.getElementById("tw-viewer-date");
+  const twViewerCap = document.getElementById("tw-viewer-cap");
+  const twViewerCount = document.getElementById("tw-viewer-count");
+  const twViewerSrc = document.getElementById("tw-viewer-src");
+  const twViewerPrev = document.getElementById("tw-viewer-prev");
+  const twViewerNext = document.getElementById("tw-viewer-next");
+  const twViewerClose = document.getElementById("tw-viewer-close");
+  let twViewerIndex = -1;
+  let twTouch = null;
+
+  function renderTwViewer() {
+    const it = twFlat[twViewerIndex];
+    if (!it) return;
+    const tw = it.tw;
+    const date = tlFormatDate(tw.d);
+    twViewerImg.src = it.src;
+    twViewerImg.alt = date + " 민희 사진";
+    twViewerDate.textContent = date + " · 사진 " + (it.idx + 1) + " / " + tw.m.length;
+    twViewerCap.textContent = tw.t || date;
+    twViewerCount.textContent = (twViewerIndex + 1) + " / " + twFlat.length;
+    twViewerSrc.href = tw.u;
+    twViewerPrev.disabled = twViewerIndex <= 0;
+    twViewerNext.disabled = twViewerIndex >= twFlat.length - 1;
+    [twViewerIndex + 1, twViewerIndex - 1].forEach(i => {
+      if (twFlat[i]) { const im = new Image(); im.src = twFlat[i].src; }
+    });
+  }
+
+  function openTwViewer(idx) {
+    if (!twViewer || !twFlat[idx]) return;
+    twViewerIndex = idx;
+    renderTwViewer();
+    twViewer.hidden = false;
+    twViewer.setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    twViewerClose.focus({ preventScroll: true });
+  }
+
+  function closeTwViewer() {
+    if (!twViewer || twViewer.hidden) return;
+    twViewer.hidden = true;
+    twViewer.setAttribute("aria-hidden", "true");
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    twViewerImg.src = "";
+    twViewerIndex = -1;
+  }
+
+  function twStep(delta) {
+    const next = twViewerIndex + delta;
+    if (next < 0 || next >= twFlat.length) return;
+    twViewerIndex = next;
+    renderTwViewer();
+  }
+
+  if (twViewer) {
+    twViewerClose.addEventListener("click", closeTwViewer);
+    twViewerPrev.addEventListener("click", () => twStep(-1));
+    twViewerNext.addEventListener("click", () => twStep(1));
+    twViewer.addEventListener("contextmenu", e => e.preventDefault());
+    twViewer.addEventListener("dragstart", e => e.preventDefault());
+    twViewer.addEventListener("click", e => {
+      if (e.target === twViewer || e.target === twViewerStage) closeTwViewer();
+    });
+    twViewer.addEventListener("touchstart", e => {
+      if (!e.touches || e.touches.length !== 1) { twTouch = null; return; }
+      twTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    }, { passive: true });
+    twViewer.addEventListener("touchend", e => {
+      if (!twTouch || !e.changedTouches || !e.changedTouches.length) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - twTouch.x;
+      const dy = t.clientY - twTouch.y;
+      const dt = Date.now() - twTouch.t;
+      twTouch = null;
+      if (dt > 800) return;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.1) twStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (twViewer.hidden) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); twStep(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); twStep(-1); }
+      else if (e.key === "Escape") { e.preventDefault(); closeTwViewer(); }
+    });
+  }
+  document.querySelectorAll("#tab-videos img").forEach(img => {
+    img.setAttribute("draggable", "false");
+    img.style.webkitTouchCallout = "none";
+    img.style.webkitUserSelect = "none";
+    img.style.userSelect = "none";
+    img.addEventListener("contextmenu", e => e.preventDefault());
+    img.addEventListener("dragstart", e => e.preventDefault());
+  });
+
+  if (tlList) {
+    tlList.addEventListener("click", e => {
+      const photoBtn = e.target.closest ? e.target.closest(".tl-photo") : null;
+      if (photoBtn) {
+        openTwViewer(Number(photoBtn.dataset.flat));
+        trackEvent("click/timeline/photo");
+        return;
+      }
+      const vidCard = e.target.closest ? e.target.closest("a.vid-card") : null;
+      if (vidCard) trackEvent("click/timeline/video");
+    });
+    tlList.addEventListener("contextmenu", e => {
+      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
+    });
+    tlList.addEventListener("dragstart", e => {
+      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
+    });
+  }
+
+  renderTimeline();
+  renderTimelineCalendar();
 
   // Static project category filter (default: sg)
   function applyNoticeFilter(nf) {
@@ -4795,6 +5727,31 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const handle = handleEl ? handleEl.textContent.replace(/\s+/g, "").trim() : "account";
       trackEvent("click/account/" + handle);
     });
+  });
+
+  // Accounts modal (hero "계정 +")
+  const accountsModal = document.getElementById("accounts-modal");
+  const accountsOpenBtn = document.getElementById("btn-accounts-open");
+  const accountsCloseBtn = document.getElementById("btn-accounts-close");
+  function closeAccountsModal() {
+    if (accountsModal) accountsModal.classList.remove("open");
+  }
+  if (accountsOpenBtn) {
+    accountsOpenBtn.addEventListener("click", () => {
+      if (!accountsModal) return;
+      accountsModal.classList.add("open");
+      trackEvent("click/hero/계정+");
+      trackEvent("click/accounts/open");
+    });
+  }
+  if (accountsCloseBtn) accountsCloseBtn.addEventListener("click", closeAccountsModal);
+  if (accountsModal) {
+    accountsModal.addEventListener("click", e => {
+      if (e.target === accountsModal) closeAccountsModal();
+    });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && accountsModal && accountsModal.classList.contains("open")) closeAccountsModal();
   });
   document.addEventListener("click", e => {
     const vidCard = e.target && e.target.closest ? e.target.closest("a.vid-card") : null;
