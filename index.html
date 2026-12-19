@@ -2266,6 +2266,19 @@ body:not(.edit-mode) .edit-only {
   font-weight: 700;
 }
 
+.tl-post-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
 .tl-cal-top {
   display: flex;
   align-items: center;
@@ -2476,6 +2489,21 @@ body:not(.edit-mode) .edit-only {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
   }
+}
+
+.tl-photos.n1 {
+  grid-template-columns: minmax(0, 190px);
+}
+.tl-photos.n1 .tl-photo {
+  aspect-ratio: 4 / 3;
+}
+.tl-photos.n2,
+.tl-photos.n4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tl-photos.n2 .tl-photo,
+.tl-photos.n4 .tl-photo {
+  aspect-ratio: 4 / 3;
 }
 
 .tl-photo {
@@ -4907,18 +4935,34 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     ["행사", ["행사", "페스티벌", "드림콘서트", "kcon", "케이콘", "쇼케이스", "시상식", "가요대제전", "가요대전", "가요대축제", "뮤직뱅크 글로벌", "아육대", "팬파티", "축제", "워터밤"]],
     ["출퇴", ["출근", "퇴근", "출퇴", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔"]]
   ];
-  function tlGetTags(key) {
-    if (Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].length) return tlTagsRaw[key];
-    const parts = [];
-    (tlPhotos.get(key) || []).forEach(p => { if (p.tw && p.tw.t) parts.push(p.tw.t); });
-    (tlVideos.get(key) || []).forEach(v => { parts.push(v.textContent || ""); });
-    const txt = parts.join(" ").toLowerCase();
+  function txtMatchCats(txt) {
     if (!txt) return [];
+    const low = txt.toLowerCase();
     const out = [];
     TL_TAG_RULES.forEach(pair => {
-      if (pair[1].some(kw => txt.indexOf(kw) !== -1)) out.push(pair[0]);
+      if (pair[1].some(kw => low.indexOf(kw) !== -1)) out.push(pair[0]);
     });
     return out;
+  }
+  function twGetCats(tw) {
+    if (Array.isArray(tw.cats) && tw.cats.length) return tw.cats;
+    if (tw.cat) return [tw.cat];
+    return txtMatchCats(tw.t || "");
+  }
+  function vidGetCats(card) {
+    if (card.dataset && card.dataset.cat) return [card.dataset.cat];
+    return txtMatchCats(card.textContent || "");
+  }
+  function tlGetTags(key) {
+    const set = new Set();
+    (tlPhotos.get(key) || []).forEach(p => {
+      if (p.tw) twGetCats(p.tw).forEach(c => set.add(c));
+    });
+    (tlVideos.get(key) || []).forEach(v => {
+      vidGetCats(v).forEach(c => set.add(c));
+    });
+    if (Array.isArray(tlTagsRaw[key])) tlTagsRaw[key].forEach(c => set.add(c));
+    return Array.from(set);
   }
   const tlSearchInput = document.getElementById("tl-search");
   const tlSearchClear = document.getElementById("tl-search-clear");
@@ -5034,11 +5078,21 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         const tw = entry.tw;
         const twEl = document.createElement("div");
         twEl.className = "tl-tweet";
+        const twCats = twGetCats(tw);
+        if (tlCat !== "all" && twCats.indexOf(tlCat) === -1 && !(Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1)) {
+          return;
+        }
         const tHead = document.createElement("div");
         tHead.className = "tl-tweet-head";
         const txt = document.createElement("span");
         txt.className = "tl-tweet-text";
-        txt.textContent = tw.t || date;
+        twCats.forEach(c => {
+          const b = document.createElement("span");
+          b.className = "tl-post-tag";
+          b.textContent = c;
+          txt.appendChild(b);
+        });
+        txt.appendChild(document.createTextNode(tw.t || date));
         const lnk = document.createElement("a");
         lnk.className = "tl-tweet-link";
         lnk.href = tw.u;
@@ -5049,7 +5103,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         tHead.appendChild(txt);
         tHead.appendChild(lnk);
         const grid = document.createElement("div");
-        grid.className = "tl-photos";
+        grid.className = "tl-photos n" + entry.items.length;
         entry.items.forEach(it => {
           const b = document.createElement("button");
           b.type = "button";
@@ -5079,15 +5133,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       lab.textContent = "유튜브 직캠";
       const vg = document.createElement("div");
       vg.className = "vid-grid tl-vid-grid";
-      vids.forEach(card => {
-        const clone = card.cloneNode(true);
-        clone.style.display = "";
-        clone.querySelectorAll("img").forEach(im => { im.loading = "lazy"; });
-        vg.appendChild(clone);
-      });
-      wrap.appendChild(lab);
-      wrap.appendChild(vg);
-      art.appendChild(wrap);
+      const showVids = tlCat === "all"
+        ? vids
+        : vids.filter(card => vidGetCats(card).indexOf(tlCat) !== -1);
+      if (showVids.length) {
+        showVids.forEach(card => {
+          const clone = card.cloneNode(true);
+          clone.style.display = "";
+          clone.querySelectorAll("img").forEach(im => { im.loading = "lazy"; });
+          vg.appendChild(clone);
+        });
+        wrap.appendChild(lab);
+        wrap.appendChild(vg);
+        art.appendChild(wrap);
+      }
     }
     return art;
   }
