@@ -647,6 +647,17 @@ html, body {
   padding: 6px 6px 0;
 }
 
+.cafe-extras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 6px 0;
+}
+
+.cafe-extras.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .cafe-poster {
   position: relative;
   display: block;
@@ -2501,6 +2512,20 @@ body:not(.edit-mode) .edit-only {
                 <span class="cafe-poster-tag">정보</span>
               </button>
             </div>
+            <div class="cafe-extras">
+              <button class="cafe-poster" type="button" data-poster="특전 프리뷰" aria-label="2024 소나기 특전 프리뷰 크게 보기">
+                <img src="cafe/2024-sonagi-gift.jpg" loading="lazy" alt="2024 생일카페 소나기 특전 프리뷰">
+                <span class="cafe-poster-tag">특전</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="전시 액자 1 (01–20)" aria-label="2024 소나기 전시 액자 1 (01–20) 크게 보기">
+                <img src="cafe/2024-sonagi-frame1.jpg" loading="lazy" alt="2024 생일카페 소나기 전시 액자 1 (01–20)">
+                <span class="cafe-poster-tag">액자 1</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="전시 액자 2 (21–32)" aria-label="2024 소나기 전시 액자 2 (21–32) 크게 보기">
+                <img src="cafe/2024-sonagi-frame2.jpg" loading="lazy" alt="2024 생일카페 소나기 전시 액자 2 (21–32)">
+                <span class="cafe-poster-tag">액자 2</span>
+              </button>
+            </div>
             <div class="cafe-body">
               <div class="cafe-head">
                 <span class="goods-year">2024</span>
@@ -2523,6 +2548,16 @@ body:not(.edit-mode) .edit-only {
               <button class="cafe-poster" type="button" data-poster="정보 포스터" aria-label="2023 Shining Moment 정보 포스터 크게 보기">
                 <img src="cafe/2023-shining-moment-info.jpg" loading="lazy" alt="2023 생일카페 Shining Moment 정보 포스터">
                 <span class="cafe-poster-tag">정보</span>
+              </button>
+            </div>
+            <div class="cafe-extras cols-2">
+              <button class="cafe-poster" type="button" data-poster="굿즈 &amp; 특전" aria-label="2023 Shining Moment 굿즈 &amp; 특전 크게 보기">
+                <img src="cafe/2023-shining-moment-goods.jpg" loading="lazy" alt="2023 생일카페 Shining Moment 굿즈 &amp; 특전">
+                <span class="cafe-poster-tag">굿즈·특전</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="전시 액자 (01–23)" aria-label="2023 Shining Moment 전시 액자 (01–23) 크게 보기">
+                <img src="cafe/2023-shining-moment-frame.jpg" loading="lazy" alt="2023 생일카페 Shining Moment 전시 액자 (01–23)">
+                <span class="cafe-poster-tag">액자</span>
               </button>
             </div>
             <div class="cafe-body">
