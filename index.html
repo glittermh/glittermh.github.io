@@ -3577,7 +3577,7 @@ body:not(.edit-mode) .edit-only {
           </div>
         </button>
       </div>
-      <p class="pb-footnote">시그 캘린더는 표지와 1~12월 달력·포스터 페이지로 구성되어 있어 낱장(단면) 보기가 기본이에요. 뷰어에서 양면 보기로도 전환할 수 있어요.</p>
+      <p class="pb-footnote">시그 캘린더는 표지·뒷표지를 제외한 1~12월 달력·포스터가 한 달씩 양옆으로 펼쳐지는 양면 보기가 기본이에요. 뷰어에서 낱장(단면) 보기로도 전환할 수 있어요.</p>
     </div>
   </section>
 
@@ -4251,10 +4251,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     "2024": { year: "2024", title: "소나기", sub: "Glitter 1st Photobook", pages: 218 }
   };
   // 시그 캘린더: 001.jpg ~ NNN.jpg 낱장 구성 (표지·월별 페이지가 각각 한 장)
+  // 양면 기본: 표지(001) 단독 → [2·3](1월) [4·5](2월) … 짝 스프레드 → 뒷표지 단독
   const SGCALENDARS = {
-    "sg2026": { key: "sg2026", year: "2026", title: "You are my Muse", sub: "Glitter 2026 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2026/", flat: true, spread: false },
-    "sg2025": { key: "sg2025", year: "2025", title: "My Universe", sub: "Glitter 2025 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2025/", flat: true, spread: false },
-    "sg2024": { key: "sg2024", year: "2024", title: "LOVE POEM", sub: "Glitter 2024 Season's Greetings Calendar", pages: 28, dir: "sg-cal/2024/", flat: true, spread: false }
+    "sg2026": { key: "sg2026", year: "2026", title: "You are my Muse", sub: "Glitter 2026 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2026/", flat: true, spread: true },
+    "sg2025": { key: "sg2025", year: "2025", title: "My Universe", sub: "Glitter 2025 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2025/", flat: true, spread: true },
+    "sg2024": { key: "sg2024", year: "2024", title: "LOVE POEM", sub: "Glitter 2024 Season's Greetings Calendar", pages: 28, dir: "sg-cal/2024/", flat: true, spread: true }
   };
 
   const pbViewer = document.getElementById("pb-viewer");
@@ -4287,6 +4288,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   function pbSpreads(book) {
     const out = [[0]];
     const lastInner = book.pages - 2;
+    if (book.flat) {
+      // 시그 캘린더: 표지 단독 → [2,3](1월) [4,5](2월) … [lastInner-1,lastInner] → 뒷표지 단독
+      for (let i = 1; i <= lastInner; i += 2) {
+        out.push(i + 1 <= lastInner ? [i, i + 1] : [i, null]);
+      }
+      out.push([book.pages - 1]);
+      return out;
+    }
     if (lastInner >= 1) out.push([null, 1]);
     for (let i = 2; i <= lastInner; i += 2) {
       out.push(i + 1 <= lastInner ? [i, i + 1] : [i, null]);
