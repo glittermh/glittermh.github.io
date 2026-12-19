@@ -2491,26 +2491,31 @@ body:not(.edit-mode) .edit-only {
   }
 }
 
-.tl-photos.n1 {
-  grid-template-columns: minmax(0, 190px);
-}
-.tl-photos.n1 .tl-photo {
-  aspect-ratio: 4 / 3;
-}
-.tl-photos.n2,
-.tl-photos.n4 {
+.tl-photos.n2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.tl-photos.n2 .tl-photo,
-.tl-photos.n4 .tl-photo {
-  aspect-ratio: 4 / 3;
+.tl-photos.n1 {
+  grid-template-columns: minmax(0, 140px);
+}
+.tl-tweets-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.tl-tweets-pair .tl-tweet {
+  margin-top: 0;
+  padding-top: 10px;
+}
+.tl-tweets-pair .tl-photos {
+  gap: 4px;
 }
 
 .tl-photo {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 2 / 3;
   padding: 0;
   border: none;
   border-radius: 10px;
@@ -5074,6 +5079,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         if (!byTweet.has(p.tw.id)) byTweet.set(p.tw.id, { tw: p.tw, items: [] });
         byTweet.get(p.tw.id).items.push(p);
       });
+      const tweetEls = [];
       byTweet.forEach(entry => {
         const tw = entry.tw;
         const twEl = document.createElement("div");
@@ -5121,8 +5127,23 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         });
         twEl.appendChild(tHead);
         twEl.appendChild(grid);
-        art.appendChild(twEl);
+        twEl.dataset.n = String(entry.items.length);
+        tweetEls.push(twEl);
       });
+      for (let i = 0; i < tweetEls.length; i++) {
+        const cur = tweetEls[i];
+        const nxt = tweetEls[i + 1];
+        if (cur.dataset.n === "2" && nxt && nxt.dataset.n === "2") {
+          const pair = document.createElement("div");
+          pair.className = "tl-tweets-pair";
+          pair.appendChild(cur);
+          pair.appendChild(nxt);
+          art.appendChild(pair);
+          i++;
+        } else {
+          art.appendChild(cur);
+        }
+      }
     }
 
     if (vids.length) {
