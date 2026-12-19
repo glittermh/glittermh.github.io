@@ -1440,34 +1440,31 @@ body:not(.edit-mode) .edit-only {
 
 .pb-book3d {
   position: relative;
-  width: 60%;
-  max-width: 172px;
+  width: 58%;
+  max-width: 168px;
   aspect-ratio: 621 / 880;
   transform-style: preserve-3d;
-  transform: rotateY(22deg);
+  transform: translateX(8px) rotateY(28deg);
   transition: transform 0.35s ease;
-  box-shadow:
-    3px 0 0 #f5f3f7,
-    5px 0 0 #e4e0ea,
-    12px 16px 28px rgba(34, 20, 48, 0.24);
+  box-shadow: 10px 16px 28px rgba(34, 20, 48, 0.24);
   border-radius: 0 5px 5px 0;
 }
 
 .pb-card:hover .pb-book3d {
-  transform: rotateY(12deg) translateY(-3px);
+  transform: translateX(6px) rotateY(18deg) translateY(-3px);
 }
 
 .pb-book3d-spine {
   position: absolute;
   top: 0;
-  left: -18px;
-  width: 18px;
+  left: -26px;
+  width: 26px;
   height: 100%;
   transform-origin: right center;
-  transform: rotateY(-90deg);
+  transform: rotateY(-78deg);
   overflow: hidden;
   border-radius: 3px 0 0 3px;
-  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.22);
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.24);
 }
 
 .pb-book3d-spine img {
