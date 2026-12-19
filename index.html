@@ -1100,6 +1100,12 @@ html, body {
   transition: transform 0.12s ease;
 }
 
+button.cafe-tag {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
 .cafe-tag:active {
   transform: scale(0.97);
 }
@@ -3637,6 +3643,9 @@ body:not(.edit-mode) .edit-only {
                 <span class="goods-year">2026</span>
                 <h4 class="cafe-title">You are my Muse</h4>
               </div>
+              <div class="cafe-tags">
+                <button class="cafe-tag" type="button" data-sg-open="2026">캘린더 보기 →</button>
+              </div>
             </div>
           </article>
 
@@ -3661,6 +3670,9 @@ body:not(.edit-mode) .edit-only {
               <div class="cafe-head">
                 <span class="goods-year">2025</span>
                 <h4 class="cafe-title">My Universe</h4>
+              </div>
+              <div class="cafe-tags">
+                <button class="cafe-tag" type="button" data-sg-open="2025">캘린더 보기 →</button>
               </div>
             </div>
           </article>
@@ -3698,6 +3710,9 @@ body:not(.edit-mode) .edit-only {
               <div class="cafe-head">
                 <span class="goods-year">2024</span>
                 <h4 class="cafe-title">LOVE POEM</h4>
+              </div>
+              <div class="cafe-tags">
+                <button class="cafe-tag" type="button" data-sg-open="2024">캘린더 보기 →</button>
               </div>
             </div>
           </article>
@@ -4510,6 +4525,13 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   document.querySelectorAll("[data-pb-open]").forEach(card => {
     card.addEventListener("click", () => pbOpen(card.dataset.pbOpen));
+  });
+  document.querySelectorAll("[data-sg-open]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const yr = btn.dataset.sgOpen;
+      trackEvent("click/sg-cal-archive/" + yr);
+      pbOpen("sg" + yr);
+    });
   });
   pbCloseBtn.addEventListener("click", pbClose);
   pbPrev.addEventListener("click", () => pbStep(-1));
