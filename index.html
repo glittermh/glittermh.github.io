@@ -3981,9 +3981,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   const PB_DIR = "photobook/";
   const PHOTOBOOKS = {
-    "2026": { year: "2026", title: "9회말 17아웃", sub: "Glitter 3rd Photobook", pages: 121 },
-    "2025": { year: "2025", title: "Happy Minhee Day", sub: "Glitter 2nd Photobook", pages: 153 },
-    "2024": { year: "2024", title: "소나기", sub: "Glitter 1st Photobook", pages: 217 }
+    "2026": { year: "2026", title: "9회말 17아웃", sub: "Glitter 3rd Photobook", pages: 122 },
+    "2025": { year: "2025", title: "Happy Minhee Day", sub: "Glitter 2nd Photobook", pages: 154 },
+    "2024": { year: "2024", title: "소나기", sub: "Glitter 1st Photobook", pages: 218 }
   };
 
   const pbViewer = document.getElementById("pb-viewer");
@@ -4006,16 +4006,19 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   let pbTouch = null;
 
   function pbSrc(book, idx) {
-    if (idx <= 0) return PB_DIR + book.year + "/cover.jpg";
+    if (idx <= 0) return PB_DIR + book.year + "/front.jpg";
+    if (idx >= book.pages - 1) return PB_DIR + book.year + "/back.jpg";
     return PB_DIR + book.year + "/" + String(idx).padStart(3, "0") + ".jpg";
   }
 
   function pbSpreads(book) {
     const out = [[0]];
-    if (book.pages > 1) out.push([null, 1]);
-    for (let i = 2; i < book.pages; i += 2) {
-      out.push(i + 1 < book.pages ? [i, i + 1] : [i, null]);
+    const lastInner = book.pages - 2;
+    if (lastInner >= 1) out.push([null, 1]);
+    for (let i = 2; i <= lastInner; i += 2) {
+      out.push(i + 1 <= lastInner ? [i, i + 1] : [i, null]);
     }
+    out.push([book.pages - 1]);
     return out;
   }
 
@@ -4063,7 +4066,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     }
     pbPages.innerHTML = "";
     pbPages.classList.toggle("is-spread", list.length > 1);
-    pbPages.classList.toggle("is-cover", list.length === 1 && list[0] === 0);
+    pbPages.classList.toggle("is-cover", list.length === 1 && (list[0] === 0 || list[0] === pbBook.pages - 1));
     list.forEach(idx => {
       if (idx === null) {
         const blank = document.createElement("div");
@@ -4075,7 +4078,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const wrap = document.createElement("div");
       wrap.className = "pb-page-wrap";
       const src = pbSrc(pbBook, idx);
-      const alt = pbBook.year + " " + pbBook.title + (idx === 0 ? " 표지" : " " + idx + "페이지");
+      const alt = pbBook.year + " " + pbBook.title + (idx === 0 ? " 앞표지" : (idx === pbBook.pages - 1 ? " 뒷표지" : " " + idx + "페이지"));
       const img = document.createElement("img");
       img.className = "pb-img";
       img.src = src;
