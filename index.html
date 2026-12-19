@@ -2297,8 +2297,7 @@ body:not(.edit-mode) .edit-only {
   <section id="tab-notices" class="panel">
     <div class="toolbar">
       <div class="chips">
-        <button class="chip active" data-nfilter="all" type="button">전체</button>
-        <button class="chip" data-nfilter="sg" type="button">시즌그리팅</button>
+        <button class="chip active" data-nfilter="sg" type="button">시즌그리팅</button>
         <button class="chip" data-nfilter="goods" type="button">우치와·슬로건</button>
         <button class="chip" data-nfilter="cafe" type="button">생일카페</button>
       </div>
@@ -2840,17 +2839,19 @@ body:not(.edit-mode) .edit-only {
   });
   renderVideos(false);
 
-  // Static project category filter
-  document.querySelectorAll("[data-nfilter]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-nfilter]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const nf = btn.dataset.nfilter;
-      document.querySelectorAll("#notice-stack .notice-card").forEach(card => {
-        card.style.display = (nf === "all" || card.dataset.ncat === nf) ? "" : "none";
-      });
+  // Static project category filter (default: sg)
+  function applyNoticeFilter(nf) {
+    document.querySelectorAll("[data-nfilter]").forEach(b => {
+      b.classList.toggle("active", b.dataset.nfilter === nf);
     });
+    document.querySelectorAll("#notice-stack .notice-card").forEach(card => {
+      card.style.display = (card.dataset.ncat === nf) ? "" : "none";
+    });
+  }
+  document.querySelectorAll("[data-nfilter]").forEach(btn => {
+    btn.addEventListener("click", () => applyNoticeFilter(btn.dataset.nfilter));
   });
+  applyNoticeFilter("sg");
 
   // Goods archive lightbox
   document.querySelectorAll("#goods-grid .goods-card").forEach(card => {
