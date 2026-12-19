@@ -2512,12 +2512,16 @@ body:not(.edit-mode) .edit-only {
 .tl-tweets-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px 10px;
   align-items: start;
+  margin-bottom: 12px;
+}
+.tl-tweets-pair:last-child {
+  margin-bottom: 0;
 }
 .tl-tweets-pair .tl-tweet {
-  margin-top: 0;
-  padding-top: 10px;
+  margin: 0;
+  padding: 0;
 }
 .tl-tweets-pair .tl-photos {
   gap: 4px;
