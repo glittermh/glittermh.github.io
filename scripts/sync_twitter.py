@@ -26,8 +26,8 @@ What a new tweet becomes
   * Photos are downloaded with `?name=orig`, EXIF-rotated, colour-managed to
     sRGB (RGB), shrunk to a long edge of at most 1600px and saved as JPEG
     quality 87 at tw-photos/{status_id}_{idx}.jpg (idx starts at 1).
-  * An entry `{"id","d","t","ts","u","m"}` is added to the `<script id="tw-data"
-    type="application/json">` array in index.html:
+  * An entry `{"id","d","t","ts","u","m","rt","fav"}` is added to the
+    `<script id="tw-data" type="application/json">` array in index.html:
       id  status id
       d   event date from the body YYMMDD code, YYYYMMDD
       t   tweet text cleaned the same way as existing entries
@@ -35,6 +35,8 @@ What a new tweet becomes
       ts  tweet time in UTC, `YYYY-MM-DDTHH:MM:SS`
       u   https://x.com/glitterMH/status/{id}
       m   ["tw-photos/{id}_1.jpg", ...]
+      rt  Retweets count from the timeline's tweet-stats row (0 when not shown)
+      fav Likes (heart) count from the timeline's tweet-stats row (0 when not shown)
     The array is kept sorted by (d, ts) descending. index.html is only rewritten
     when something actually changed.
 
@@ -169,11 +171,21 @@ class _TimelineParser(HTMLParser):
         self._date_level: int | None = None
         self._more_level: int | None = None
         self._content_parts: list[str] = []
+        self._stat_level: int | None = None
+        self._stat_kind: str | None = None
+        self._stat_parts: list[str] = []
 
     # -- helpers ----------------------------------------------------------
     @staticmethod
     def _classes(attrs: dict) -> set[str]:
         return set((attrs.get("class") or "").split())
+
+    def _finish_stat(self) -> None:
+        if self._item is not None and self._stat_kind in ("rt", "fav"):
+            self._item[self._stat_kind] = parse_stat_count("".join(self._stat_parts))
+        self._stat_level = None
+        self._stat_kind = None
+        self._stat_parts = []
 
     def _finish_item(self) -> None:
         if self._item is None:
@@ -185,6 +197,9 @@ class _TimelineParser(HTMLParser):
         self._content_level = None
         self._attach_level = None
         self._date_level = None
+        self._stat_level = None
+        self._stat_kind = None
+        self._stat_parts = []
 
     # -- HTMLParser API ---------------------------------------------------
     def handle_starttag(self, tag, attrs):
@@ -211,6 +226,8 @@ class _TimelineParser(HTMLParser):
                     "content": "",
                     "media": [],
                     "pinned": False,
+                    "rt": 0,
+                    "fav": 0,
                 }
                 self._item_level = level
                 self._content_parts = []
@@ -239,6 +256,15 @@ class _TimelineParser(HTMLParser):
             href = d.get("href") or ""
             if "pbs.twimg.com/media/" in href:
                 self._item["media"].append(href)
+        elif "tweet-stat" in classes and self._stat_level is None:
+            self._stat_level = level
+            self._stat_kind = None
+            self._stat_parts = []
+        elif self._stat_level is not None:
+            if "icon-retweet" in classes:
+                self._stat_kind = "rt"
+            elif "icon-heart" in classes:
+                self._stat_kind = "fav"
 
     def handle_startendtag(self, tag, attrs):
         # <img ... />, <br/> etc. never open a scope
@@ -247,6 +273,8 @@ class _TimelineParser(HTMLParser):
     def handle_data(self, data):
         if self._item is not None and self._content_level is not None:
             self._content_parts.append(data)
+        if self._item is not None and self._stat_level is not None:
+            self._stat_parts.append(data)
 
     def handle_endtag(self, tag):
         if tag in VOID_TAGS or not self._stack:
@@ -267,10 +295,29 @@ class _TimelineParser(HTMLParser):
                     self._attach_level = None
                 if self._date_level == level:
                     self._date_level = None
+                if self._stat_level == level:
+                    self._finish_stat()
                 if "timeline-item" in classes and self._item_level == level:
                     self._finish_item()
             if self._more_level == level and "show-more" in classes:
                 self._more_level = None
+
+
+def parse_stat_count(text: str) -> int:
+    """'1,312' -> 1312, '1.2K' -> 1200, '' -> 0."""
+    t = (text or "").strip().replace(",", "").replace("\u00a0", "")
+    if not t:
+        return 0
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*([KkMm]?)$", t)
+    if not m:
+        return 0
+    val = float(m.group(1))
+    suffix = m.group(2).lower()
+    if suffix == "k":
+        val *= 1_000
+    elif suffix == "m":
+        val *= 1_000_000
+    return int(round(val))
 
 
 def parse_timeline(page_html: str) -> tuple[list[dict], str | None]:
@@ -398,6 +445,8 @@ def tweet_to_candidate(raw: dict, now_utc: dt.datetime | None = None) -> tuple[d
         "ts": ts,
         "u": STATUS_URL.format(sid=sid),
         "m": [f"{PHOTO_URL_PREFIX}/{sid}_{i}.jpg" for i in range(1, len(media) + 1)],
+        "rt": int(raw.get("rt") or 0),
+        "fav": int(raw.get("fav") or 0),
         "_media_urls": media,
         "_code": code,
         "_note": release_note,
@@ -577,6 +626,8 @@ def public_entry(cand: dict) -> dict:
         "ts": cand["ts"],
         "u": cand["u"],
         "m": cand["m"],
+        "rt": cand.get("rt", 0),
+        "fav": cand.get("fav", 0),
     }
 
 
@@ -585,7 +636,7 @@ def print_candidates(candidates: list[dict]) -> None:
         note = c.get("_note") or ""
         log(
             f"  + {c['id']} | {c['d']} (code {c['_code']}) | {c['t'] or '(no text)'} "
-            f"| {len(c['m'])} photo(s){note}"
+            f"| {len(c['m'])} photo(s) | RT {c.get('rt', 0)} · ♥ {c.get('fav', 0)}{note}"
         )
 
 

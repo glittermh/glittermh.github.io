@@ -2530,6 +2530,28 @@ body:not(.edit-mode) .edit-only {
   white-space: nowrap;
 }
 
+.tl-hot-rank {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  margin-right: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 1px;
+}
+
+.tl-hot-meta {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .tl-tweet { margin-bottom: 12px; }
 .tl-tweet:last-child { margin-bottom: 0; }
 
@@ -4292,6 +4314,7 @@ body:not(.edit-mode) .edit-only {
     <div class="toolbar">
       <div class="chips" role="group" aria-label="연도 선택">
         <button class="chip active" data-tlfilter="all" type="button">전체</button>
+        <button class="chip" data-tlfilter="hot" type="button">Hot</button>
         <button class="chip" data-tlfilter="2026" type="button">2026</button>
         <button class="chip" data-tlfilter="2025" type="button">2025</button>
         <button class="chip" data-tlfilter="2024" type="button">2024</button>
@@ -5009,7 +5032,7 @@ body:not(.edit-mode) .edit-only {
 </div>
 
 <!-- 🗓️ Timeline data: recent @glitterMH photo tweets (date-coded, notices excluded) -->
-<script id="tw-data" type="application/json">[{"id":"2133777975778685172","d":"20261218","t":"출국","ts":"2026-12-18T04:14:00","u":"https://x.com/glitterMH/status/2133777975778685172","m":["tw-photos/2133777975778685172_1.jpg","tw-photos/2133777975778685172_2.jpg"],"cat":"공항"},{"id":"2132029548632166532","d":"20261213","t":"야구즈 키티 🎀","ts":"2026-12-13T08:27:00","u":"https://x.com/glitterMH/status/2132029548632166532","m":["tw-photos/2132029548632166532_1.jpg","tw-photos/2132029548632166532_2.jpg","tw-photos/2132029548632166532_3.jpg"],"cat":"팬싸"},{"id":"2132004462512255486","d":"20261213","t":"푸헤헹기엽다","ts":"2026-12-13T06:47:00","u":"https://x.com/glitterMH/status/2132004462512255486","m":["tw-photos/2132004462512255486_1.jpg","tw-photos/2132004462512255486_2.jpg"],"cat":"팬싸"},{"id":"2129493700598530254","d":"20261206","t":"한주끝~~~","ts":"2026-12-06T08:30:00","u":"https://x.com/glitterMH/status/2129493700598530254","m":["tw-photos/2129493700598530254_1.jpg","tw-photos/2129493700598530254_2.jpg","tw-photos/2129493700598530254_3.jpg","tw-photos/2129493700598530254_4.jpg"],"cat":"팬싸"},{"id":"2129491414828585048","d":"20261206","t":"😭","ts":"2026-12-06T08:21:00","u":"https://x.com/glitterMH/status/2129491414828585048","m":["tw-photos/2129491414828585048_1.jpg","tw-photos/2129491414828585048_2.jpg","tw-photos/2129491414828585048_3.jpg"],"cat":"팬싸"},{"id":"2129145133996405151","d":"20261205","t":"늘어나는 리락쿠마 귀","ts":"2026-12-05T09:25:00","u":"https://x.com/glitterMH/status/2129145133996405151","m":["tw-photos/2129145133996405151_1.jpg","tw-photos/2129145133996405151_2.jpg","tw-photos/2129145133996405151_3.jpg","tw-photos/2129145133996405151_4.jpg","tw-photos/2129145133996405151_5.jpg","tw-photos/2129145133996405151_6.jpg"],"cat":"팬싸"},{"id":"2129142143289577860","d":"20261205","t":"9회말17아웃","ts":"2026-12-05T09:13:00","u":"https://x.com/glitterMH/status/2129142143289577860","m":["tw-photos/2129142143289577860_1.jpg","tw-photos/2129142143289577860_2.jpg"],"cat":"팬싸"},{"id":"2129136525271244928","d":"20261205","t":"아앙~","ts":"2026-12-05T08:51:00","u":"https://x.com/glitterMH/status/2129136525271244928","m":["tw-photos/2129136525271244928_1.jpg","tw-photos/2129136525271244928_2.jpg","tw-photos/2129136525271244928_3.jpg","tw-photos/2129136525271244928_4.jpg"],"cat":"팬싸"},{"id":"2128853913491448197","d":"20261204","t":"겨울즈 뀨~💗","ts":"2026-12-04T14:08:00","u":"https://x.com/glitterMH/status/2128853913491448197","m":["tw-photos/2128853913491448197_1.jpg","tw-photos/2128853913491448197_2.jpg"],"cat":"팬싸"},{"id":"2128852280233570514","d":"20261204","t":"하진짜기여어","ts":"2026-12-04T14:01:00","u":"https://x.com/glitterMH/status/2128852280233570514","m":["tw-photos/2128852280233570514_1.jpg","tw-photos/2128852280233570514_2.jpg","tw-photos/2128852280233570514_3.jpg"],"cat":"팬싸"},{"id":"2128850865260052609","d":"20261204","t":"모지리 강미니 푸하하","ts":"2026-12-04T13:56:00","u":"https://x.com/glitterMH/status/2128850865260052609","m":["tw-photos/2128850865260052609_1.jpg","tw-photos/2128850865260052609_2.jpg"],"cat":"팬싸"},{"id":"2127145370128191762","d":"20261130","t":"한국도착 구라같은데","ts":"2026-11-29T20:59:00","u":"https://x.com/glitterMH/status/2127145370128191762","m":["tw-photos/2127145370128191762_1.jpg","tw-photos/2127145370128191762_2.jpg"]},{"id":"2127138733954846995","d":"20261129","t":"이틀 고생햇음이","ts":"2026-11-29T20:32:00","u":"https://x.com/glitterMH/status/2127138733954846995","m":["tw-photos/2127138733954846995_1.jpg","tw-photos/2127138733954846995_2.jpg","tw-photos/2127138733954846995_3.jpg","tw-photos/2127138733954846995_4.jpg","tw-photos/2127138733954846995_5.jpg","tw-photos/2127138733954846995_6.jpg"]},{"id":"2127138433298755748","d":"20261129","t":"사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕 사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!","ts":"2026-11-29T20:31:00","u":"https://x.com/glitterMH/status/2127138433298755748","m":["tw-photos/2127138433298755748_1.jpg","tw-photos/2127138433298755748_2.jpg","tw-photos/2127138433298755748_3.jpg","tw-photos/2127138433298755748_4.jpg"]},{"id":"2126999463692796298","d":"20261129","t":"겨울즈 뀨~~♡","ts":"2026-11-29T11:19:00","u":"https://x.com/glitterMH/status/2126999463692796298","m":["tw-photos/2126999463692796298_1.jpg","tw-photos/2126999463692796298_2.jpg","tw-photos/2126999463692796298_3.jpg","tw-photos/2126999463692796298_4.jpg"]},{"id":"2126993249684599262","d":"20261129","t":"꽃집어쩌고프리뷰끝","ts":"2026-11-29T10:54:00","u":"https://x.com/glitterMH/status/2126993249684599262","m":["tw-photos/2126993249684599262_1.jpg","tw-photos/2126993249684599262_2.jpg","tw-photos/2126993249684599262_3.jpg","tw-photos/2126993249684599262_4.jpg","tw-photos/2126993249684599262_5.jpg","tw-photos/2126993249684599262_6.jpg"]},{"id":"2126991256618508317","d":"20261129","t":"미니는 너무 귀여워 ~~~♡","ts":"2026-11-29T10:46:00","u":"https://x.com/glitterMH/status/2126991256618508317","m":["tw-photos/2126991256618508317_1.jpg","tw-photos/2126991256618508317_2.jpg","tw-photos/2126991256618508317_3.jpg","tw-photos/2126991256618508317_4.jpg"]},{"id":"2126989015090106869","d":"20261129","t":"겨울즈🫶🏻","ts":"2026-11-29T10:37:00","u":"https://x.com/glitterMH/status/2126989015090106869","m":["tw-photos/2126989015090106869_1.jpg","tw-photos/2126989015090106869_2.jpg"]},{"id":"2126943638647378075","d":"20261129","t":"이런누추한곳에","ts":"2026-11-29T07:37:00","u":"https://x.com/glitterMH/status/2126943638647378075","m":["tw-photos/2126943638647378075_1.jpg","tw-photos/2126943638647378075_2.jpg"]},{"id":"2126688990493618454","d":"20261128","t":"진짜진짜고생해씀땡큐","ts":"2026-11-28T14:45:00","u":"https://x.com/glitterMH/status/2126688990493618454","m":["tw-photos/2126688990493618454_1.jpg","tw-photos/2126688990493618454_2.jpg"]},{"id":"2126687047482315089","d":"20261128","t":"개뽀짝미니모","ts":"2026-11-28T14:37:00","u":"https://x.com/glitterMH/status/2126687047482315089","m":["tw-photos/2126687047482315089_1.jpg","tw-photos/2126687047482315089_2.jpg"]},{"id":"2126684910136304125","d":"20261128","t":"진짜진짜기여버ㅠㅠㅠㅠㅠ","ts":"2026-11-28T14:29:00","u":"https://x.com/glitterMH/status/2126684910136304125","m":["tw-photos/2126684910136304125_1.jpg","tw-photos/2126684910136304125_2.jpg","tw-photos/2126684910136304125_3.jpg","tw-photos/2126684910136304125_4.jpg","tw-photos/2126684910136304125_5.jpg"]},{"id":"2126682793635917993","d":"20261128","t":"냥~~","ts":"2026-11-28T14:21:00","u":"https://x.com/glitterMH/status/2126682793635917993","m":["tw-photos/2126682793635917993_1.jpg","tw-photos/2126682793635917993_2.jpg"]},{"id":"2126665697086546036","d":"20261128","t":"가나디 ~","ts":"2026-11-28T13:13:00","u":"https://x.com/glitterMH/status/2126665697086546036","m":["tw-photos/2126665697086546036_1.jpg","tw-photos/2126665697086546036_2.jpg"]},{"id":"2126540917872148615","d":"20261128","t":"홍콩 날씨좋다","ts":"2026-11-28T04:57:00","u":"https://x.com/glitterMH/status/2126540917872148615","m":["tw-photos/2126540917872148615_1.jpg","tw-photos/2126540917872148615_2.jpg"]},{"id":"2126454474717929478","d":"20261128","t":"강쥐즈 편털","ts":"2026-11-27T23:13:00","u":"https://x.com/glitterMH/status/2126454474717929478","m":["tw-photos/2126454474717929478_1.jpg","tw-photos/2126454474717929478_2.jpg"]},{"id":"2126454168139550748","d":"20261128","t":"비율미쳣지","ts":"2026-11-27T23:12:00","u":"https://x.com/glitterMH/status/2126454168139550748","m":["tw-photos/2126454168139550748_1.jpg","tw-photos/2126454168139550748_2.jpg"]},{"id":"2126317312370479411","d":"20261127","t":"왕자님...","ts":"2026-11-27T14:08:00","u":"https://x.com/glitterMH/status/2126317312370479411","m":["tw-photos/2126317312370479411_1.jpg","tw-photos/2126317312370479411_2.jpg"]},{"id":"2125357764696551431","d":"20261125","t":"졸령~","ts":"2026-11-24T22:35:00","u":"https://x.com/glitterMH/status/2125357764696551431","m":["tw-photos/2125357764696551431_1.jpg","tw-photos/2125357764696551431_2.jpg"]},{"id":"2124444957591421235","d":"20261122","t":"겨울 좋은거같아....","ts":"2026-11-22T10:08:00","u":"https://x.com/glitterMH/status/2124444957591421235","m":["tw-photos/2124444957591421235_1.jpg","tw-photos/2124444957591421235_2.jpg"]},{"id":"2124444128608157707","d":"20261122","t":"강나모롤 🩵","ts":"2026-11-22T10:05:00","u":"https://x.com/glitterMH/status/2124444128608157707","m":["tw-photos/2124444128608157707_1.jpg","tw-photos/2124444128608157707_2.jpg"]},{"id":"2124038778289524874","d":"20261121","t":"모자 사첵 ...","ts":"2026-11-21T07:14:00","u":"https://x.com/glitterMH/status/2124038778289524874","m":["tw-photos/2124038778289524874_1.jpg","tw-photos/2124038778289524874_2.jpg"]},{"id":"2121926672836428219","d":"20261115","t":"머싯서....","ts":"2026-11-15T11:21:00","u":"https://x.com/glitterMH/status/2121926672836428219","m":["tw-photos/2121926672836428219_1.jpg","tw-photos/2121926672836428219_2.jpg","tw-photos/2121926672836428219_3.jpg"]},{"id":"2121922812835397932","d":"20261115","t":"막콘","ts":"2026-11-15T11:06:00","u":"https://x.com/glitterMH/status/2121922812835397932","m":["tw-photos/2121922812835397932_1.jpg","tw-photos/2121922812835397932_2.jpg"]},{"id":"2121921175710241218","d":"20261115","t":"","ts":"2026-11-15T11:00:00","u":"https://x.com/glitterMH/status/2121921175710241218","m":["tw-photos/2121921175710241218_1.jpg","tw-photos/2121921175710241218_2.jpg"]},{"id":"2121920018514325513","d":"20261115","t":"","ts":"2026-11-15T10:55:00","u":"https://x.com/glitterMH/status/2121920018514325513","m":["tw-photos/2121920018514325513_1.jpg","tw-photos/2121920018514325513_2.jpg"]},{"id":"2121832173233991800","d":"20261115","t":"앙존잘","ts":"2026-11-15T05:06:00","u":"https://x.com/glitterMH/status/2121832173233991800","m":["tw-photos/2121832173233991800_1.jpg","tw-photos/2121832173233991800_2.jpg"]},{"id":"2121501096153670069","d":"20261114","t":"sonorous 첫콘 사첵","ts":"2026-11-14T07:10:00","u":"https://x.com/glitterMH/status/2121501096153670069","m":["tw-photos/2121501096153670069_1.jpg","tw-photos/2121501096153670069_2.jpg"]},{"id":"2119053030582591827","d":"20261107","t":"KGMA 🫶🏻","ts":"2026-11-07T13:03:00","u":"https://x.com/glitterMH/status/2119053030582591827","m":["tw-photos/2119053030582591827_1.jpg","tw-photos/2119053030582591827_2.jpg"]},{"id":"2118992916177944992","d":"20261107","t":"오늘 강쥐즈 옆자리 ><","ts":"2026-11-07T09:04:00","u":"https://x.com/glitterMH/status/2118992916177944992","m":["tw-photos/2118992916177944992_1.jpg","tw-photos/2118992916177944992_2.jpg"]},{"id":"2118972854473724329","d":"20261107","t":"KGMA 스타로드","ts":"2026-11-07T07:44:00","u":"https://x.com/glitterMH/status/2118972854473724329","m":["tw-photos/2118972854473724329_1.jpg","tw-photos/2118972854473724329_2.jpg"]},{"id":"2113770197131944362","d":"20261024","t":"아오늘왤케기엽게생겻지","ts":"2026-10-23T23:11:00","u":"https://x.com/glitterMH/status/2113770197131944362","m":["tw-photos/2113770197131944362_1.jpg","tw-photos/2113770197131944362_2.jpg"]},{"id":"2113769359189700821","d":"20261024","t":"오...옷삼?","ts":"2026-10-23T23:07:00","u":"https://x.com/glitterMH/status/2113769359189700821","m":["tw-photos/2113769359189700821_1.jpg","tw-photos/2113769359189700821_2.jpg"]}]</script>
+<script id="tw-data" type="application/json">[{"id":"2133777975778685172","d":"20261218","t":"출국","ts":"2026-12-18T04:14:00","u":"https://x.com/glitterMH/status/2133777975778685172","m":["tw-photos/2133777975778685172_1.jpg","tw-photos/2133777975778685172_2.jpg"],"rt":18,"fav":92,"cat":"공항"},{"id":"2132029548632166532","d":"20261213","t":"야구즈 키티 🎀","ts":"2026-12-13T08:27:00","u":"https://x.com/glitterMH/status/2132029548632166532","m":["tw-photos/2132029548632166532_1.jpg","tw-photos/2132029548632166532_2.jpg","tw-photos/2132029548632166532_3.jpg"],"rt":45,"fav":138,"cat":"팬싸"},{"id":"2132004462512255486","d":"20261213","t":"푸헤헹기엽다","ts":"2026-12-13T06:47:00","u":"https://x.com/glitterMH/status/2132004462512255486","m":["tw-photos/2132004462512255486_1.jpg","tw-photos/2132004462512255486_2.jpg"],"rt":11,"fav":56,"cat":"팬싸"},{"id":"2129493700598530254","d":"20261206","t":"한주끝~~~","ts":"2026-12-06T08:30:00","u":"https://x.com/glitterMH/status/2129493700598530254","m":["tw-photos/2129493700598530254_1.jpg","tw-photos/2129493700598530254_2.jpg","tw-photos/2129493700598530254_3.jpg","tw-photos/2129493700598530254_4.jpg"],"rt":16,"fav":64,"cat":"팬싸"},{"id":"2129491414828585048","d":"20261206","t":"😭","ts":"2026-12-06T08:21:00","u":"https://x.com/glitterMH/status/2129491414828585048","m":["tw-photos/2129491414828585048_1.jpg","tw-photos/2129491414828585048_2.jpg","tw-photos/2129491414828585048_3.jpg"],"rt":59,"fav":181,"cat":"팬싸"},{"id":"2129145133996405151","d":"20261205","t":"늘어나는 리락쿠마 귀","ts":"2026-12-05T09:25:00","u":"https://x.com/glitterMH/status/2129145133996405151","m":["tw-photos/2129145133996405151_1.jpg","tw-photos/2129145133996405151_2.jpg","tw-photos/2129145133996405151_3.jpg","tw-photos/2129145133996405151_4.jpg","tw-photos/2129145133996405151_5.jpg","tw-photos/2129145133996405151_6.jpg"],"rt":32,"fav":120,"cat":"팬싸"},{"id":"2129142143289577860","d":"20261205","t":"9회말17아웃","ts":"2026-12-05T09:13:00","u":"https://x.com/glitterMH/status/2129142143289577860","m":["tw-photos/2129142143289577860_1.jpg","tw-photos/2129142143289577860_2.jpg"],"rt":15,"fav":69,"cat":"팬싸"},{"id":"2129136525271244928","d":"20261205","t":"아앙~","ts":"2026-12-05T08:51:00","u":"https://x.com/glitterMH/status/2129136525271244928","m":["tw-photos/2129136525271244928_1.jpg","tw-photos/2129136525271244928_2.jpg","tw-photos/2129136525271244928_3.jpg","tw-photos/2129136525271244928_4.jpg"],"rt":15,"fav":68,"cat":"팬싸"},{"id":"2128853913491448197","d":"20261204","t":"겨울즈 뀨~💗","ts":"2026-12-04T14:08:00","u":"https://x.com/glitterMH/status/2128853913491448197","m":["tw-photos/2128853913491448197_1.jpg","tw-photos/2128853913491448197_2.jpg"],"rt":26,"fav":101,"cat":"팬싸"},{"id":"2128852280233570514","d":"20261204","t":"하진짜기여어","ts":"2026-12-04T14:01:00","u":"https://x.com/glitterMH/status/2128852280233570514","m":["tw-photos/2128852280233570514_1.jpg","tw-photos/2128852280233570514_2.jpg","tw-photos/2128852280233570514_3.jpg"],"rt":7,"fav":40,"cat":"팬싸"},{"id":"2128850865260052609","d":"20261204","t":"모지리 강미니 푸하하","ts":"2026-12-04T13:56:00","u":"https://x.com/glitterMH/status/2128850865260052609","m":["tw-photos/2128850865260052609_1.jpg","tw-photos/2128850865260052609_2.jpg"],"rt":17,"fav":99,"cat":"팬싸"},{"id":"2127145370128191762","d":"20261130","t":"한국도착 구라같은데","ts":"2026-11-29T20:59:00","u":"https://x.com/glitterMH/status/2127145370128191762","m":["tw-photos/2127145370128191762_1.jpg","tw-photos/2127145370128191762_2.jpg"],"rt":11,"fav":63},{"id":"2127138733954846995","d":"20261129","t":"이틀 고생햇음이","ts":"2026-11-29T20:32:00","u":"https://x.com/glitterMH/status/2127138733954846995","m":["tw-photos/2127138733954846995_1.jpg","tw-photos/2127138733954846995_2.jpg","tw-photos/2127138733954846995_3.jpg","tw-photos/2127138733954846995_4.jpg","tw-photos/2127138733954846995_5.jpg","tw-photos/2127138733954846995_6.jpg"],"rt":24,"fav":98},{"id":"2127138433298755748","d":"20261129","t":"사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕 사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!!💕💕사커자!!!💕💕사커자!!!💕💕💕let’s soccer!!!💕⚽️ 제발 나랑 사커자!!","ts":"2026-11-29T20:31:00","u":"https://x.com/glitterMH/status/2127138433298755748","m":["tw-photos/2127138433298755748_1.jpg","tw-photos/2127138433298755748_2.jpg","tw-photos/2127138433298755748_3.jpg","tw-photos/2127138433298755748_4.jpg"],"rt":21,"fav":98},{"id":"2126999463692796298","d":"20261129","t":"겨울즈 뀨~~♡","ts":"2026-11-29T11:19:00","u":"https://x.com/glitterMH/status/2126999463692796298","m":["tw-photos/2126999463692796298_1.jpg","tw-photos/2126999463692796298_2.jpg","tw-photos/2126999463692796298_3.jpg","tw-photos/2126999463692796298_4.jpg"],"rt":20,"fav":104},{"id":"2126993249684599262","d":"20261129","t":"꽃집어쩌고프리뷰끝","ts":"2026-11-29T10:54:00","u":"https://x.com/glitterMH/status/2126993249684599262","m":["tw-photos/2126993249684599262_1.jpg","tw-photos/2126993249684599262_2.jpg","tw-photos/2126993249684599262_3.jpg","tw-photos/2126993249684599262_4.jpg","tw-photos/2126993249684599262_5.jpg","tw-photos/2126993249684599262_6.jpg"],"rt":19,"fav":79},{"id":"2126991256618508317","d":"20261129","t":"미니는 너무 귀여워 ~~~♡","ts":"2026-11-29T10:46:00","u":"https://x.com/glitterMH/status/2126991256618508317","m":["tw-photos/2126991256618508317_1.jpg","tw-photos/2126991256618508317_2.jpg","tw-photos/2126991256618508317_3.jpg","tw-photos/2126991256618508317_4.jpg"],"rt":27,"fav":108},{"id":"2126989015090106869","d":"20261129","t":"겨울즈🫶🏻","ts":"2026-11-29T10:37:00","u":"https://x.com/glitterMH/status/2126989015090106869","m":["tw-photos/2126989015090106869_1.jpg","tw-photos/2126989015090106869_2.jpg"],"rt":22,"fav":77},{"id":"2126943638647378075","d":"20261129","t":"이런누추한곳에","ts":"2026-11-29T07:37:00","u":"https://x.com/glitterMH/status/2126943638647378075","m":["tw-photos/2126943638647378075_1.jpg","tw-photos/2126943638647378075_2.jpg"],"rt":30,"fav":114},{"id":"2126688990493618454","d":"20261128","t":"진짜진짜고생해씀땡큐","ts":"2026-11-28T14:45:00","u":"https://x.com/glitterMH/status/2126688990493618454","m":["tw-photos/2126688990493618454_1.jpg","tw-photos/2126688990493618454_2.jpg"],"rt":16,"fav":76},{"id":"2126687047482315089","d":"20261128","t":"개뽀짝미니모","ts":"2026-11-28T14:37:00","u":"https://x.com/glitterMH/status/2126687047482315089","m":["tw-photos/2126687047482315089_1.jpg","tw-photos/2126687047482315089_2.jpg"],"rt":85,"fav":264},{"id":"2126684910136304125","d":"20261128","t":"진짜진짜기여버ㅠㅠㅠㅠㅠ","ts":"2026-11-28T14:29:00","u":"https://x.com/glitterMH/status/2126684910136304125","m":["tw-photos/2126684910136304125_1.jpg","tw-photos/2126684910136304125_2.jpg","tw-photos/2126684910136304125_3.jpg","tw-photos/2126684910136304125_4.jpg","tw-photos/2126684910136304125_5.jpg"],"rt":24,"fav":104},{"id":"2126682793635917993","d":"20261128","t":"냥~~","ts":"2026-11-28T14:21:00","u":"https://x.com/glitterMH/status/2126682793635917993","m":["tw-photos/2126682793635917993_1.jpg","tw-photos/2126682793635917993_2.jpg"],"rt":20,"fav":89},{"id":"2126665697086546036","d":"20261128","t":"가나디 ~","ts":"2026-11-28T13:13:00","u":"https://x.com/glitterMH/status/2126665697086546036","m":["tw-photos/2126665697086546036_1.jpg","tw-photos/2126665697086546036_2.jpg"],"rt":12,"fav":80},{"id":"2126540917872148615","d":"20261128","t":"홍콩 날씨좋다","ts":"2026-11-28T04:57:00","u":"https://x.com/glitterMH/status/2126540917872148615","m":["tw-photos/2126540917872148615_1.jpg","tw-photos/2126540917872148615_2.jpg"],"rt":19,"fav":86},{"id":"2126454474717929478","d":"20261128","t":"강쥐즈 편털","ts":"2026-11-27T23:13:00","u":"https://x.com/glitterMH/status/2126454474717929478","m":["tw-photos/2126454474717929478_1.jpg","tw-photos/2126454474717929478_2.jpg"],"rt":32,"fav":118},{"id":"2126454168139550748","d":"20261128","t":"비율미쳣지","ts":"2026-11-27T23:12:00","u":"https://x.com/glitterMH/status/2126454168139550748","m":["tw-photos/2126454168139550748_1.jpg","tw-photos/2126454168139550748_2.jpg"],"rt":21,"fav":93},{"id":"2126317312370479411","d":"20261127","t":"왕자님...","ts":"2026-11-27T14:08:00","u":"https://x.com/glitterMH/status/2126317312370479411","m":["tw-photos/2126317312370479411_1.jpg","tw-photos/2126317312370479411_2.jpg"],"rt":16,"fav":82},{"id":"2125357764696551431","d":"20261125","t":"졸령~","ts":"2026-11-24T22:35:00","u":"https://x.com/glitterMH/status/2125357764696551431","m":["tw-photos/2125357764696551431_1.jpg","tw-photos/2125357764696551431_2.jpg"],"rt":11,"fav":103},{"id":"2124444957591421235","d":"20261122","t":"겨울 좋은거같아....","ts":"2026-11-22T10:08:00","u":"https://x.com/glitterMH/status/2124444957591421235","m":["tw-photos/2124444957591421235_1.jpg","tw-photos/2124444957591421235_2.jpg"],"rt":36,"fav":146},{"id":"2124444128608157707","d":"20261122","t":"강나모롤 🩵","ts":"2026-11-22T10:05:00","u":"https://x.com/glitterMH/status/2124444128608157707","m":["tw-photos/2124444128608157707_1.jpg","tw-photos/2124444128608157707_2.jpg"],"rt":32,"fav":128},{"id":"2124038778289524874","d":"20261121","t":"모자 사첵 ...","ts":"2026-11-21T07:14:00","u":"https://x.com/glitterMH/status/2124038778289524874","m":["tw-photos/2124038778289524874_1.jpg","tw-photos/2124038778289524874_2.jpg"],"rt":19,"fav":100},{"id":"2121926672836428219","d":"20261115","t":"머싯서....","ts":"2026-11-15T11:21:00","u":"https://x.com/glitterMH/status/2121926672836428219","m":["tw-photos/2121926672836428219_1.jpg","tw-photos/2121926672836428219_2.jpg","tw-photos/2121926672836428219_3.jpg"],"rt":31,"fav":84},{"id":"2121922812835397932","d":"20261115","t":"막콘","ts":"2026-11-15T11:06:00","u":"https://x.com/glitterMH/status/2121922812835397932","m":["tw-photos/2121922812835397932_1.jpg","tw-photos/2121922812835397932_2.jpg"],"rt":30,"fav":121},{"id":"2121921175710241218","d":"20261115","t":"","ts":"2026-11-15T11:00:00","u":"https://x.com/glitterMH/status/2121921175710241218","m":["tw-photos/2121921175710241218_1.jpg","tw-photos/2121921175710241218_2.jpg"],"rt":15,"fav":73},{"id":"2121920018514325513","d":"20261115","t":"","ts":"2026-11-15T10:55:00","u":"https://x.com/glitterMH/status/2121920018514325513","m":["tw-photos/2121920018514325513_1.jpg","tw-photos/2121920018514325513_2.jpg"],"rt":14,"fav":65},{"id":"2121832173233991800","d":"20261115","t":"앙존잘","ts":"2026-11-15T05:06:00","u":"https://x.com/glitterMH/status/2121832173233991800","m":["tw-photos/2121832173233991800_1.jpg","tw-photos/2121832173233991800_2.jpg"],"rt":24,"fav":126},{"id":"2121501096153670069","d":"20261114","t":"sonorous 첫콘 사첵","ts":"2026-11-14T07:10:00","u":"https://x.com/glitterMH/status/2121501096153670069","m":["tw-photos/2121501096153670069_1.jpg","tw-photos/2121501096153670069_2.jpg"],"rt":64,"fav":270},{"id":"2119053030582591827","d":"20261107","t":"KGMA 🫶🏻","ts":"2026-11-07T13:03:00","u":"https://x.com/glitterMH/status/2119053030582591827","m":["tw-photos/2119053030582591827_1.jpg","tw-photos/2119053030582591827_2.jpg"],"rt":85,"fav":303},{"id":"2118992916177944992","d":"20261107","t":"오늘 강쥐즈 옆자리 ><","ts":"2026-11-07T09:04:00","u":"https://x.com/glitterMH/status/2118992916177944992","m":["tw-photos/2118992916177944992_1.jpg","tw-photos/2118992916177944992_2.jpg"],"rt":20,"fav":98},{"id":"2118972854473724329","d":"20261107","t":"KGMA 스타로드","ts":"2026-11-07T07:44:00","u":"https://x.com/glitterMH/status/2118972854473724329","m":["tw-photos/2118972854473724329_1.jpg","tw-photos/2118972854473724329_2.jpg"],"rt":31,"fav":124},{"id":"2113770197131944362","d":"20261024","t":"아오늘왤케기엽게생겻지","ts":"2026-10-23T23:11:00","u":"https://x.com/glitterMH/status/2113770197131944362","m":["tw-photos/2113770197131944362_1.jpg","tw-photos/2113770197131944362_2.jpg"],"rt":43,"fav":262},{"id":"2113769359189700821","d":"20261024","t":"오...옷삼?","ts":"2026-10-23T23:07:00","u":"https://x.com/glitterMH/status/2113769359189700821","m":["tw-photos/2113769359189700821_1.jpg","tw-photos/2113769359189700821_2.jpg"],"rt":32,"fav":178}]</script>
 <script id="tl-tags" type="application/json">{"20261218":["공항"],"20261121":["콘서트"],"20261115":["콘서트"],"20261114":["콘서트"],"20260725":["행사"],"20260208":["콘서트"],"20260207":["콘서트"],"20250830":["행사"],"20250801":["행사"],"20250713":["콘서트"],"20250712":["콘서트"],"20250705":["팬싸"],"20250628":["팬싸"],"20250627":["팬싸"],"20250511":["행사"],"20250509":["행사"],"20250303":["팬싸"],"20250202":["팬싸"],"20250201":["팬싸"],"20241225":["행사"],"20241220":["행사"],"20241009":["콘서트"],"20240929":["콘서트"],"20240928":["콘서트"],"20240721":["행사"],"20240519":["콘서트"],"20240511":["팬싸"],"20240421":["팬싸"],"20240420":["팬싸"],"20240407":["콘서트"],"20240406":["콘서트"],"20240121":["팬싸"],"20240112":["콘서트"],"20231231":["행사"],"20231225":["행사"],"20231215":["행사"],"20231129":["행사"],"20231112":["팬싸"],"20231105":["팬싸"],"20230916":["팬싸"],"20230514":["콘서트"],"20230513":["콘서트"],"20230416":["팬싸"],"20230325":["팬싸"],"20230324":["팬싸"],"20230319":["팬싸"],"20230314":["팬싸"],"20230312":["팬싸"],"20230219":["콘서트"]}</script>
 
 <script>
@@ -5267,6 +5290,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const tlPhotoDates = new Set();
   const tlAllKeys = new Set();
   const twFlat = [];            // flat ordered list of photos for the viewer
+  const twItemsById = new Map(); // tweet id -> [{src, tw, idx, flat}]
 
   TW_DATA.forEach(tw => {
     const list = [];
@@ -5276,6 +5300,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       twFlat.push(item);
     });
     if (list.length) {
+      twItemsById.set(tw.id, list);
       tlPhotos.set(tw.d, (tlPhotos.get(tw.d) || []).concat(list));
       tlPhotoDates.add(tw.d);
       tlAllKeys.add(tw.d);
@@ -5290,6 +5315,119 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     tlVideos.get(k).push(card);
     tlAllKeys.add(k);
   });
+
+  function tlBuildTweetEl(tw, items, date) {
+    const twCats = twGetCats(tw);
+    const twEl = document.createElement("div");
+    twEl.className = "tl-tweet";
+    const tHead = document.createElement("div");
+    tHead.className = "tl-tweet-head";
+    const txt = document.createElement("span");
+    txt.className = "tl-tweet-text";
+    twCats.forEach(c => {
+      const b = document.createElement("span");
+      b.className = "tl-post-tag";
+      b.dataset.cat = c;
+      b.textContent = c;
+      txt.appendChild(b);
+    });
+    txt.appendChild(document.createTextNode(tw.t || date));
+    const lnk = document.createElement("a");
+    lnk.className = "tl-tweet-link";
+    lnk.href = tw.u;
+    lnk.target = "_blank";
+    lnk.rel = "noopener";
+    lnk.setAttribute("aria-label", "원본 트윗 보기");
+    lnk.textContent = "↗";
+    tHead.appendChild(txt);
+    tHead.appendChild(lnk);
+    const grid = document.createElement("div");
+    grid.className = "tl-photos n" + items.length;
+    items.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tl-photo";
+      b.dataset.flat = String(it.flat);
+      b.setAttribute("aria-label", date + " 사진 크게 보기");
+      const img = document.createElement("img");
+      img.src = it.src;
+      img.alt = date + " 민희 사진";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.draggable = false;
+      img.addEventListener("load", () => {
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h) return;
+        b.dataset.ar = String(w / h);
+        if (w > h) {
+          b.style.aspectRatio = "3 / 2";
+          if (grid.classList.contains("n1")) {
+            grid.style.gridTemplateColumns = "minmax(0, 220px)";
+          } else if (grid.classList.contains("n4")) {
+            grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+          }
+          if (twEl.parentElement && twEl.parentElement.classList.contains("tl-tweets-pair")) {
+            twEl.parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
+          }
+        }
+        const btns = Array.from(grid.querySelectorAll(".tl-photo"));
+        if (btns.length >= 2 && btns.every(x => x.dataset.ar) && !grid.dataset.packed) {
+          const ars = btns.map(x => Number(x.dataset.ar));
+          const lands = btns.filter((x, idx) => ars[idx] > 1.05);
+          const ports = btns.filter((x, idx) => ars[idx] <= 1.05);
+          if (lands.length > 0 && ports.length > 0 && btns.length <= 4) {
+            if (btns.length === 2 || (btns.length === 3 && lands.length === 1)) {
+              grid.dataset.packed = "1";
+              grid.style.display = "flex";
+              grid.style.alignItems = "stretch";
+              btns.forEach((x, idx) => {
+                const r = ars[idx];
+                x.style.flex = r + " 1 0%";
+                x.style.width = "auto";
+                x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
+              });
+            } else if (btns.length === 4) {
+              grid.dataset.packed = "1";
+              grid.style.display = "flex";
+              grid.style.flexDirection = "column";
+              grid.style.gap = "6px";
+              const makeRow = (rowBtns) => {
+                const row = document.createElement("div");
+                row.style.display = "flex";
+                row.style.gap = "6px";
+                row.style.alignItems = "stretch";
+                rowBtns.forEach(x => {
+                  const r = Number(x.dataset.ar);
+                  x.style.flex = r + " 1 0%";
+                  x.style.width = "auto";
+                  x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
+                  row.appendChild(x);
+                });
+                grid.appendChild(row);
+              };
+              if (lands.length === 3 && ports.length === 1) {
+                makeRow([lands[0], lands[1]]);
+                makeRow([lands[2], ports[0]]);
+              } else if (lands.length === 2 && ports.length === 2) {
+                makeRow([lands[0], lands[1]]);
+                makeRow([ports[0], ports[1]]);
+              } else if (lands.length === 1 && ports.length === 3) {
+                makeRow([lands[0], ports[0], ports[1]]);
+                makeRow([ports[2]]);
+              }
+            }
+          } else if (lands.length >= 2) {
+            grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
+          }
+        }
+      });
+      b.appendChild(img);
+      grid.appendChild(b);
+    });
+    twEl.appendChild(tHead);
+    twEl.appendChild(grid);
+    return twEl;
+  }
 
   function tlBuildDay(key, opts) {
     opts = opts || {};
@@ -5346,118 +5484,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       if (opts.chrono) entries.sort((a, b) => (a.tw.ts || "").localeCompare(b.tw.ts || ""));
       entries.forEach(entry => {
         const tw = entry.tw;
-        const twEl = document.createElement("div");
-        twEl.className = "tl-tweet";
         const twCats = twGetCats(tw);
         if (!ignoreCat && tlCat !== "all" && twCats.indexOf(tlCat) === -1 && !(Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1)) {
           return;
         }
-        const tHead = document.createElement("div");
-        tHead.className = "tl-tweet-head";
-        const txt = document.createElement("span");
-        txt.className = "tl-tweet-text";
-        twCats.forEach(c => {
-          const b = document.createElement("span");
-          b.className = "tl-post-tag";
-          b.dataset.cat = c;
-          b.textContent = c;
-          txt.appendChild(b);
-        });
-        txt.appendChild(document.createTextNode(tw.t || date));
-        const lnk = document.createElement("a");
-        lnk.className = "tl-tweet-link";
-        lnk.href = tw.u;
-        lnk.target = "_blank";
-        lnk.rel = "noopener";
-        lnk.setAttribute("aria-label", "원본 트윗 보기");
-        lnk.textContent = "↗";
-        tHead.appendChild(txt);
-        tHead.appendChild(lnk);
-        const grid = document.createElement("div");
-        grid.className = "tl-photos n" + entry.items.length;
-        entry.items.forEach(it => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "tl-photo";
-          b.dataset.flat = String(it.flat);
-          b.setAttribute("aria-label", date + " 사진 크게 보기");
-          const img = document.createElement("img");
-          img.src = it.src;
-          img.alt = date + " 민희 사진";
-          img.loading = "lazy";
-          img.decoding = "async";
-          img.draggable = false;
-          img.addEventListener("load", () => {
-            const w = img.naturalWidth, h = img.naturalHeight;
-            if (!w || !h) return;
-            b.dataset.ar = String(w / h);
-            if (w > h) {
-              b.style.aspectRatio = "3 / 2";
-              if (grid.classList.contains("n1")) {
-                grid.style.gridTemplateColumns = "minmax(0, 220px)";
-              } else if (grid.classList.contains("n4")) {
-                grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
-              }
-              if (twEl.parentElement && twEl.parentElement.classList.contains("tl-tweets-pair")) {
-                twEl.parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
-              }
-            }
-            const btns = Array.from(grid.querySelectorAll(".tl-photo"));
-            if (btns.length >= 2 && btns.every(x => x.dataset.ar) && !grid.dataset.packed) {
-              const ars = btns.map(x => Number(x.dataset.ar));
-              const lands = btns.filter((x, idx) => ars[idx] > 1.05);
-              const ports = btns.filter((x, idx) => ars[idx] <= 1.05);
-              if (lands.length > 0 && ports.length > 0 && btns.length <= 4) {
-                if (btns.length === 2 || (btns.length === 3 && lands.length === 1)) {
-                  grid.dataset.packed = "1";
-                  grid.style.display = "flex";
-                  grid.style.alignItems = "stretch";
-                  btns.forEach((x, idx) => {
-                    const r = ars[idx];
-                    x.style.flex = r + " 1 0%";
-                    x.style.width = "auto";
-                    x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
-                  });
-                } else if (btns.length === 4) {
-                  grid.dataset.packed = "1";
-                  grid.style.display = "flex";
-                  grid.style.flexDirection = "column";
-                  grid.style.gap = "6px";
-                  const makeRow = (rowBtns) => {
-                    const row = document.createElement("div");
-                    row.style.display = "flex";
-                    row.style.gap = "6px";
-                    row.style.alignItems = "stretch";
-                    rowBtns.forEach(x => {
-                      const r = Number(x.dataset.ar);
-                      x.style.flex = r + " 1 0%";
-                      x.style.width = "auto";
-                      x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
-                      row.appendChild(x);
-                    });
-                    grid.appendChild(row);
-                  };
-                  if (lands.length === 3 && ports.length === 1) {
-                    makeRow([lands[0], lands[1]]);
-                    makeRow([lands[2], ports[0]]);
-                  } else if (lands.length === 2 && ports.length === 2) {
-                    makeRow([lands[0], lands[1]]);
-                    makeRow([ports[0], ports[1]]);
-                  } else if (lands.length === 1 && ports.length === 3) {
-                    makeRow([lands[0], ports[0], ports[1]]);
-                    makeRow([ports[2]]);
-                  }
-                }
-              } else if (lands.length >= 2) {
-                grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
-              }
-            }
-          });
-          b.appendChild(img);
-          grid.appendChild(b);
-        });
-        twEl.appendChild(tHead);
-        twEl.appendChild(grid);
+        const twEl = tlBuildTweetEl(tw, entry.items, date);
         twEl.dataset.n = String(entry.items.length);
         tweetEls.push(twEl);
       });
@@ -5533,7 +5564,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function renderTimelineMonthChips() {
     if (!tlMonthChips) return;
-    if (tlQuery.trim() || tlFilter === "all") {
+    if (tlQuery.trim() || tlFilter === "all" || tlFilter === "hot") {
       tlMonthChips.hidden = true;
       tlMonthChips.innerHTML = "";
       return;
@@ -5579,9 +5610,85 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   }
 
+  function tlHotScore(tw) {
+    return (Number(tw.rt) || 0) + (Number(tw.fav) || 0);
+  }
+
+  function tlTweetMatchesQuery(tw, q) {
+    if (!q) return true;
+    const k = tw.d || "";
+    const y4 = k.slice(0, 4), y2 = k.slice(2, 4), m2 = k.slice(4, 6), d2 = k.slice(6, 8);
+    const normQ = q.replace(/[\s./-]+/g, "");
+    const dateForms = [
+      k, y2 + m2 + d2, y4 + "." + m2 + "." + d2, y4 + "-" + m2 + "-" + d2,
+      y4 + m2, y2 + m2, m2 + d2
+    ];
+    if (dateForms.some(f => f.indexOf(q) !== -1 || f.replace(/[\s./-]+/g, "").indexOf(normQ) !== -1)) return true;
+    if ((tw.t || "").toLowerCase().indexOf(q) !== -1) return true;
+    return twGetCats(tw).some(c => c.toLowerCase().indexOf(q) !== -1);
+  }
+
+  function renderHotTimeline() {
+    const q = tlQuery.trim().toLowerCase();
+    const ranked = TW_DATA
+      .filter(tw => tw && tw.m && tw.m.length)
+      .filter(tw => tlCat === "all" || twGetCats(tw).indexOf(tlCat) !== -1)
+      .filter(tw => tlTweetMatchesQuery(tw, q))
+      .sort((a, b) => tlHotScore(b) - tlHotScore(a)
+        || String(b.d || "").localeCompare(String(a.d || ""))
+        || String(b.ts || "").localeCompare(String(a.ts || "")));
+    const top = ranked.slice(0, 20);
+    if (!top.length) {
+      const emp = document.createElement("div");
+      emp.className = "empty-box";
+      const pe = document.createElement("p");
+      pe.textContent = "조건에 맞는 사진이 없어요.";
+      emp.appendChild(pe);
+      tlList.appendChild(emp);
+      return;
+    }
+    top.forEach((tw, i) => {
+      const date = tlFormatDate(tw.d);
+      const y = Number(tw.d.slice(0, 4)), m = Number(tw.d.slice(4, 6)), d = Number(tw.d.slice(6, 8));
+      const dow = tlDow[new Date(y, m - 1, d).getDay()];
+      const art = document.createElement("article");
+      art.className = "tl-day";
+      art.id = "tl-hot-" + tw.id;
+      art.dataset.date = tw.d;
+      const head = document.createElement("div");
+      head.className = "tl-day-head";
+      const dateWrap = document.createElement("div");
+      const rankEl = document.createElement("span");
+      rankEl.className = "tl-hot-rank";
+      rankEl.textContent = String(i + 1);
+      const dateEl = document.createElement("span");
+      dateEl.className = "tl-day-date";
+      dateEl.textContent = date;
+      const dowEl = document.createElement("span");
+      dowEl.className = "tl-day-dow";
+      dowEl.textContent = dow;
+      dateWrap.appendChild(rankEl);
+      dateWrap.appendChild(dateEl);
+      dateWrap.appendChild(dowEl);
+      const metaEl = document.createElement("span");
+      metaEl.className = "tl-day-meta tl-hot-meta";
+      metaEl.textContent = "RT " + (Number(tw.rt) || 0) + " · ♥ " + (Number(tw.fav) || 0);
+      head.appendChild(dateWrap);
+      head.appendChild(metaEl);
+      art.appendChild(head);
+      const items = twItemsById.get(tw.id) || [];
+      if (items.length) art.appendChild(tlBuildTweetEl(tw, items, date));
+      tlList.appendChild(art);
+    });
+  }
+
   function renderTimeline() {
     if (!tlList) return;
     tlList.innerHTML = "";
+    if (tlFilter === "hot") {
+      renderHotTimeline();
+      return;
+    }
     const q = tlQuery.trim().toLowerCase();
     const keys = Array.from(tlPhotos.keys())
       .filter(k => {
@@ -5617,7 +5724,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function setTimelineFilter(val, shouldTrack) {
     tlFilter = val;
-    if (val === "all") {
+    if (val === "all" || val === "hot") {
       tlMonth = "all";
     } else {
       let maxKey = 0;
@@ -5742,7 +5849,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     btn.addEventListener("click", () => {
       const val = btn.dataset.tlfilter;
       setTimelineFilter(val, true);
-      if (val !== "all") {
+      if (val !== "all" && val !== "hot") {
         let maxKey = 0;
         tlAllKeys.forEach(k => { if (k.slice(0, 4) === val) maxKey = Math.max(maxKey, Number(k)); });
         if (maxKey) {
