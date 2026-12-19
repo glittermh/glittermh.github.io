@@ -5174,8 +5174,17 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const date = tlFormatDate(key);
     const y = Number(key.slice(0, 4)), m = Number(key.slice(4, 6)), d = Number(key.slice(6, 8));
     const dow = tlDow[new Date(y, m - 1, d).getDay()];
-    const photos = tlPhotos.get(key) || [];
+    const rawPhotos = tlPhotos.get(key) || [];
     const vids = tlVideos.get(key) || [];
+    const q = (!opts.ignoreQuery && tlQuery) ? tlQuery.trim().toLowerCase() : "";
+    const normQ = q.replace(/[\s./-]+/g, "");
+    const dateForms = [key, key.slice(2), key.slice(0,4)+"."+key.slice(4,6)+"."+key.slice(6,8), key.slice(0,4)+"-"+key.slice(4,6)+"-"+key.slice(6,8), Number(key.slice(4,6))+"월 "+Number(key.slice(6,8))+"일", Number(key.slice(4,6))+"월"];
+    const dateMatches = !!(q && dateForms.some(f => f.indexOf(q) !== -1 || f.replace(/[\s./-]+/g, "").indexOf(normQ) !== -1));
+    const photos = (!q || dateMatches) ? rawPhotos : rawPhotos.filter(p => {
+      const txt = (p.tw && p.tw.t ? p.tw.t : "").toLowerCase();
+      const cats = p.tw ? twGetCats(p.tw).map(c => c.toLowerCase()) : [];
+      return txt.indexOf(q) !== -1 || cats.some(c => c.indexOf(q) !== -1);
+    });
     const art = document.createElement("article");
     art.className = "tl-day";
     art.id = "tl-day-" + key;
@@ -5566,7 +5575,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       calDayBox.appendChild(emp);
       return;
     }
-    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true }));
+    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true, ignoreQuery: true }));
   }
 
   function tlStepMonth(delta) {
