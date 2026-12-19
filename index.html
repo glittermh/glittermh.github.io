@@ -5110,6 +5110,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           img.loading = "lazy";
           img.decoding = "async";
           img.draggable = false;
+          img.addEventListener("load", () => {
+            if (img.naturalWidth > img.naturalHeight) {
+              b.style.aspectRatio = "3 / 2";
+              if (grid.classList.contains("n1")) {
+                grid.style.gridTemplateColumns = "minmax(0, 220px)";
+              }
+            }
+          });
           b.appendChild(img);
           grid.appendChild(b);
         });
