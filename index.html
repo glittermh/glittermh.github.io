@@ -467,8 +467,303 @@ html, body {
   word-break: keep-all;
 }
 
-.home-blank {
-  min-height: 260px;
+/* Home */
+#tab-home.active {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Home · Now / ongoing highlight banner */
+.home-now {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background-color: var(--bg-elev);
+  background-image: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.home-now-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 112px;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  cursor: zoom-in;
+  transition: transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: 0 8px 20px rgba(34, 20, 48, 0.14);
+}
+
+.home-now-thumb:active {
+  transform: scale(0.98);
+}
+
+.home-now-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-now-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.home-now-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  line-height: 1.45;
+  color: var(--accent);
+}
+
+.home-now-badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+  animation: home-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes home-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-soft); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 4px var(--accent-soft); }
+}
+
+.home-now-title {
+  margin: 4px 0 0;
+  font-size: clamp(19px, 5.4vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  word-break: keep-all;
+}
+
+.home-now-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 6px;
+}
+
+.home-now-period {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.home-now-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.home-now-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.home-now-actions .pill-link {
+  padding: 0 16px;
+  font-weight: 800;
+}
+
+.home-now-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease;
+}
+
+.home-now-more:active {
+  transform: scale(0.97);
+}
+
+/* Home · sections */
+.home-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.home-sec-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.home-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease;
+}
+
+.home-more-btn:active {
+  transform: scale(0.97);
+}
+
+.vid-grid.home-vid-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  min-height: 100px;
+  padding: 13px 14px 12px;
+  text-align: left;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.home-stat:active {
+  transform: scale(0.98);
+}
+
+.home-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+
+.home-stat-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.home-stat:nth-child(even) .home-stat-label::before {
+  background: var(--accent-2);
+}
+
+.home-stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.home-stat-range {
+  font-family: "JetBrains Mono", Pretendard, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.home-stat-arrow {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-mute);
+}
+
+@media (min-width: 700px) {
+  .home-now {
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .home-now-thumb {
+    width: 168px;
+  }
+
+  .home-stat {
+    min-height: 112px;
+    padding: 16px 18px 14px;
+  }
+
+  .home-stat-value {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-now-badge::before {
+    animation: none;
+  }
 }
 
 .pager {
@@ -1088,7 +1383,67 @@ body:not(.edit-mode) .edit-only {
 
   <!-- TAB 0: 홈 -->
   <section id="tab-home" class="panel active">
-    <div class="home-blank" aria-label="홈 화면"></div>
+    <!-- 1. NOW · 진행 중 하이라이트 -->
+    <article class="home-now" aria-label="진행 중 · 2027 시즌그리팅 On Cloud Nine">
+      <button class="home-now-thumb" id="home-now-thumb" type="button" aria-label="2027 시즌그리팅 On Cloud Nine 메인 포스터 크게 보기">
+        <img src="sg/2027-on-cloud-nine-main.jpg" alt="2027 시즌그리팅 On Cloud Nine 메인 포스터">
+      </button>
+      <div class="home-now-body">
+        <div class="home-now-badge">NOW · 2027 SEASON'S GREETINGS</div>
+        <h2 class="home-now-title">On Cloud Nine</h2>
+        <div class="home-now-meta">
+          <span class="home-now-period">입금 2026.12.12 – 12.27</span>
+          <span class="home-now-status">진행 중</span>
+        </div>
+        <div class="home-now-actions">
+          <a class="pill-link primary" href="https://bit.ly/2027KMH" target="_blank" rel="noopener">예약 폼 ↗</a>
+          <button class="home-now-more" id="home-now-more" type="button">자세히 →</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. 최신 직캠 -->
+    <div class="home-sec">
+      <div class="home-sec-head">
+        <h2 class="home-sec-title">최신 직캠</h2>
+        <button class="home-more-btn" id="home-more-videos" type="button">전체 보기 →</button>
+      </div>
+      <div id="home-vid-grid" class="vid-grid home-vid-grid"></div>
+    </div>
+
+    <!-- 3. 아카이브 요약 -->
+    <div class="home-sec">
+      <div class="home-sec-head">
+        <h2 class="home-sec-title">아카이브 요약</h2>
+        <span class="sec-note">탭하면 이동</span>
+      </div>
+      <div class="home-stats">
+        <button class="home-stat" type="button" data-home-go="videos">
+          <span class="home-stat-label">4K 직캠</span>
+          <span class="home-stat-value" id="home-stat-videos-value">110+</span>
+          <span class="home-stat-range" id="home-stat-videos-range">2023 – 2026</span>
+          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="home-stat" type="button" data-home-go="notices" data-home-filter="sg">
+          <span class="home-stat-label">시즌그리팅</span>
+          <span class="home-stat-value" id="home-stat-sg-value">4년</span>
+          <span class="home-stat-range" id="home-stat-sg-range">2024 – 2027</span>
+          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="home-stat" type="button" data-home-go="notices" data-home-filter="goods">
+          <span class="home-stat-label">우치와·슬로건</span>
+          <span class="home-stat-value" id="home-stat-goods-value">13종</span>
+          <span class="home-stat-range" id="home-stat-goods-range">2023 – 2026</span>
+          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="home-stat" type="button" data-home-go="notices" data-home-filter="cafe">
+          <span class="home-stat-label">생일카페</span>
+          <span class="home-stat-value" id="home-stat-cafe-value">4회</span>
+          <span class="home-stat-range" id="home-stat-cafe-range">2023 – 2026</span>
+          <span class="home-stat-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 1: 계정 -->
@@ -3038,6 +3393,80 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     renderPhotos();
   });
   renderPhotos();
+
+  // Home tab: latest fancams (first 4 .vid-card in allVidCards) + archive summary
+  const homeVidGrid = document.getElementById("home-vid-grid");
+  if (homeVidGrid) {
+    allVidCards.slice(0, 4).forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.removeAttribute("data-pop");
+      clone.style.display = "";
+      clone.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
+      homeVidGrid.appendChild(clone);
+    });
+  }
+
+  function homeYearRange(cards) {
+    const ys = cards.map(c => parseInt(c.dataset.year, 10)).filter(y => !isNaN(y));
+    if (!ys.length) return "";
+    const min = Math.min.apply(null, ys);
+    const max = Math.max.apply(null, ys);
+    return min === max ? String(min) : min + " – " + max;
+  }
+
+  function setHomeStat(key, value, range) {
+    const v = document.getElementById("home-stat-" + key + "-value");
+    const r = document.getElementById("home-stat-" + key + "-range");
+    if (v) v.textContent = value;
+    if (r) r.textContent = range;
+  }
+
+  const homeSgCards = Array.from(document.querySelectorAll("#sg-grid .cafe-card"));
+  const homeGoodsCards = Array.from(document.querySelectorAll("#goods-grid .goods-card"));
+  const homeCafeCards = Array.from(document.querySelectorAll("#cafe-grid .cafe-card"));
+  setHomeStat("videos", allVidCards.length + "+", homeYearRange(allVidCards));
+  setHomeStat("sg", homeSgCards.length + "년", homeYearRange(homeSgCards));
+  setHomeStat("goods", homeGoodsCards.length + "종", homeYearRange(homeGoodsCards));
+  setHomeStat("cafe", homeCafeCards.length + "회", homeYearRange(homeCafeCards));
+
+  function homeGo(tabName, nf) {
+    if (nf) applyNoticeFilter(nf);
+    if (tabName === "videos") {
+      const allChip = document.querySelector('[data-vfilter="all"]');
+      if (allChip) {
+        document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.remove("active"));
+        allChip.classList.add("active");
+        vFilter = "all";
+        vPage = 1;
+        renderVideos(false);
+      }
+    }
+    setTab(tabName);
+    const anchor = document.querySelector(".tabs") || document.getElementById("tab-" + tabName);
+    if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const homeMoreVideos = document.getElementById("home-more-videos");
+  if (homeMoreVideos) homeMoreVideos.addEventListener("click", () => homeGo("videos"));
+  const homeNowMore = document.getElementById("home-now-more");
+  if (homeNowMore) homeNowMore.addEventListener("click", () => homeGo("notices", "sg"));
+  document.querySelectorAll("[data-home-go]").forEach(btn => {
+    btn.addEventListener("click", () => homeGo(btn.dataset.homeGo, btn.dataset.homeFilter || null));
+  });
+
+  const homeNowThumb = document.getElementById("home-now-thumb");
+  if (homeNowThumb) {
+    homeNowThumb.addEventListener("click", () => {
+      activePhotoKey = null;
+      const lbImg = document.getElementById("lb-img");
+      lbImg.src = "sg/2027-on-cloud-nine-main.jpg";
+      lbImg.alt = "2027 시즌그리팅 On Cloud Nine 메인 포스터";
+      document.getElementById("lb-date").textContent = "2027 · 2026.12.12 – 12.27 · 진행 중";
+      document.getElementById("lb-cap").textContent = "2027 시즌그리팅 On Cloud Nine · 메인 포스터";
+      document.getElementById("btn-del-photo").style.display = "none";
+      lbModal.classList.add("open");
+    });
+  }
 })();
 </script>
 </body>
