@@ -1428,22 +1428,38 @@ body:not(.edit-mode) .edit-only {
 
 .pb-card-cover {
   position: relative;
-  aspect-ratio: 1280 / 884;
-  background: var(--bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px 16px;
+  background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-elev) 100%);
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
 
 .pb-card-cover img {
-  width: 100%;
-  height: 100%;
+  width: 68%;
+  max-width: 185px;
+  aspect-ratio: 621 / 880;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow:
+    inset 6px 0 10px rgba(0, 0, 0, 0.14),
+    3px 0 0 #f5f3f7,
+    5px 0 0 #e4e0ea,
+    8px 14px 26px rgba(34, 20, 48, 0.22);
+  transform: perspective(700px) rotateY(-6deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .pb-card:hover .pb-card-cover img {
-  transform: scale(1.03);
+  transform: perspective(700px) rotateY(-2deg) translateY(-2px);
+  box-shadow:
+    inset 6px 0 10px rgba(0, 0, 0, 0.12),
+    3px 0 0 #f5f3f7,
+    5px 0 0 #e4e0ea,
+    10px 18px 30px rgba(34, 20, 48, 0.26);
 }
 
 .pb-card-body {
@@ -1881,7 +1897,7 @@ body:not(.edit-mode) .edit-only {
       </div>
       <div class="home-stats">
         <button class="home-visual-card" type="button" data-home-go="photos">
-          <img src="photobook/2026/cover.jpg" loading="lazy" alt="사진 · 포토북">
+          <img src="photobook/2026/front.jpg" loading="lazy" alt="사진 · 포토북">
           <div class="home-visual-meta">
             <div>
               <div class="home-visual-title">사진 · 포토북</div>
@@ -3122,7 +3138,7 @@ body:not(.edit-mode) .edit-only {
     <div id="pb-library" class="pb-library">
       <button class="pb-card" type="button" data-pb-open="2026" aria-label="2026 포토북 9회말 17아웃 펼쳐보기">
         <div class="pb-card-cover">
-          <img src="photobook/2026/cover.jpg" alt="2026 민희 생일 포토북 9회말 17아웃 표지" loading="lazy">
+          <img src="photobook/2026/front.jpg" alt="2026 민희 생일 포토북 9회말 17아웃 표지" loading="lazy">
         </div>
         <div class="pb-card-body">
           <div class="pb-card-top">
@@ -3137,7 +3153,7 @@ body:not(.edit-mode) .edit-only {
 
       <button class="pb-card" type="button" data-pb-open="2025" aria-label="2025 포토북 Happy Minhee Day 펼쳐보기">
         <div class="pb-card-cover">
-          <img src="photobook/2025/cover.jpg" alt="2025 민희 생일 포토북 Happy Minhee Day 표지" loading="lazy">
+          <img src="photobook/2025/front.jpg" alt="2025 민희 생일 포토북 Happy Minhee Day 표지" loading="lazy">
         </div>
         <div class="pb-card-body">
           <div class="pb-card-top">
@@ -3152,7 +3168,7 @@ body:not(.edit-mode) .edit-only {
 
       <button class="pb-card" type="button" data-pb-open="2024" aria-label="2024 포토북 소나기 펼쳐보기">
         <div class="pb-card-cover">
-          <img src="photobook/2024/cover.jpg" alt="2024 민희 생일 포토북 소나기 표지" loading="lazy">
+          <img src="photobook/2024/front.jpg" alt="2024 민희 생일 포토북 소나기 표지" loading="lazy">
         </div>
         <div class="pb-card-body">
           <div class="pb-card-top">
@@ -3165,7 +3181,7 @@ body:not(.edit-mode) .edit-only {
         </div>
       </button>
     </div>
-    <p class="pb-footnote">총 페이지 수는 표지를 포함한 수치예요. 모바일에서는 한 장씩, 넓은 화면에서는 양면 펼침으로 넘겨볼 수 있어요.</p>
+    <p class="pb-footnote">총 페이지 수는 표지를 포함한 수치예요. 모바일과 PC 모두 양면 펼침·한 장 보기를 자유롭게 전환할 수 있어요.</p>
 
     <!-- Photobook viewer -->
     <div id="pb-viewer" class="pb-viewer" role="dialog" aria-modal="true" aria-label="포토북 뷰어" hidden>
@@ -4130,7 +4146,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return imgs[Math.floor(Math.random() * imgs.length)];
   }
   const coverPools = [
-    ["[data-home-go='photos'] img", "#tab-photos .pb-thumb img"],
+    ["[data-home-go='photos'] img", "#tab-photos .pb-card-cover img"],
     ["[data-home-filter='sg'] img", "#sg-grid img[alt*='메인 포스터']"],
     ["[data-home-filter='goods'] img", "#goods-grid img"],
     ["[data-home-filter='cafe'] img", "#cafe-grid img[alt*='메인 포스터']"],
