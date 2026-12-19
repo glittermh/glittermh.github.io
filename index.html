@@ -1558,12 +1558,16 @@ body:not(.edit-mode) .edit-only {
 .pb-viewer {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  width: 100%;
+  height: 100dvh;
+  z-index: 200;
   display: flex;
   flex-direction: column;
   background: var(--bg);
   color: var(--text);
   padding-top: env(safe-area-inset-top);
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 .pb-viewer-top {
@@ -1855,8 +1859,6 @@ body:not(.edit-mode) .edit-only {
 }
 
 .pb-pages.is-spread .pb-blank {
-  max-width: calc(50% - 2px);
-}
   max-width: calc(50% - 2px);
 }
 
@@ -3394,44 +3396,6 @@ body:not(.edit-mode) .edit-only {
       </button>
     </div>
     <p class="pb-footnote">총 페이지 수는 표지를 포함한 수치예요. 모바일과 PC 모두 양면 펼침·한 장 보기를 자유롭게 전환할 수 있어요.</p>
-
-    <!-- Photobook viewer -->
-    <div id="pb-viewer" class="pb-viewer" role="dialog" aria-modal="true" aria-label="포토북 뷰어" hidden>
-      <div class="pb-viewer-top">
-        <button id="pb-close" class="pb-back-btn" type="button" aria-label="서재로 돌아가기">← 서재</button>
-        <div class="pb-viewer-title">
-          <span class="pb-v-year" id="pb-v-year">2026</span>
-          <span class="pb-v-title" id="pb-v-title">9회말 17아웃</span>
-        </div>
-        <div class="pb-mode-seg" role="group" aria-label="보기 방식">
-          <button id="pb-mode-spread" type="button" aria-pressed="true">양면</button>
-          <button id="pb-mode-single" type="button" aria-pressed="false">단면</button>
-        </div>
-      </div>
-      <div class="pb-stage" id="pb-stage">
-        <button id="pb-prev" class="pb-nav pb-nav-prev" type="button" aria-label="이전 페이지">‹</button>
-        <div class="pb-pages" id="pb-pages"></div>
-        <button id="pb-next" class="pb-nav pb-nav-next" type="button" aria-label="다음 페이지">›</button>
-      </div>
-      <div class="pb-bottom">
-        <div class="pb-status">
-          <span class="pb-indicator" id="pb-indicator">1 / 121</span>
-          <span class="pb-hint">스와이프 · ← → 키로 넘기기</span>
-        </div>
-        <input id="pb-slider" class="pb-slider" type="range" min="1" max="121" step="1" value="1" aria-label="페이지 이동 슬라이더">
-        <div class="pb-jump">
-          <input id="pb-jump" type="number" min="1" max="121" inputmode="numeric" placeholder="페이지" aria-label="페이지 번호 입력">
-          <button id="pb-jump-btn" type="button">이동</button>
-        </div>
-      </div>
-    <div id="pb-zoom" class="pb-zoom" hidden aria-hidden="true" role="dialog" aria-label="사진 확대 보기">
-      <button id="pb-zoom-close" class="pb-zoom-close" type="button" aria-label="확대 닫기">×</button>
-      <div class="pb-zoom-wrap">
-        <img id="pb-zoom-img" src="" alt="" draggable="false">
-        <span class="pb-wm" aria-hidden="true">Glitter</span>
-      </div>
-    </div>
-    </div>
   </section>
 
   <!-- TAB 4: 프로젝트 -->
@@ -3878,6 +3842,45 @@ body:not(.edit-mode) .edit-only {
   </div>
 </div>
 
+<!-- Photobook viewer (top-level fixed overlay) -->
+<div id="pb-viewer" class="pb-viewer" role="dialog" aria-modal="true" aria-label="포토북 뷰어" hidden>
+  <div class="pb-viewer-top">
+    <button id="pb-close" class="pb-back-btn" type="button" aria-label="서재로 돌아가기">← 서재</button>
+    <div class="pb-viewer-title">
+      <span class="pb-v-year" id="pb-v-year">2026</span>
+      <span class="pb-v-title" id="pb-v-title">9회말 17아웃</span>
+    </div>
+    <div class="pb-mode-seg" role="group" aria-label="보기 방식">
+      <button id="pb-mode-spread" type="button" aria-pressed="true">양면</button>
+      <button id="pb-mode-single" type="button" aria-pressed="false">단면</button>
+    </div>
+  </div>
+  <div class="pb-stage" id="pb-stage">
+    <button id="pb-prev" class="pb-nav pb-nav-prev" type="button" aria-label="이전 페이지">‹</button>
+    <div class="pb-pages" id="pb-pages"></div>
+    <button id="pb-next" class="pb-nav pb-nav-next" type="button" aria-label="다음 페이지">›</button>
+  </div>
+  <div class="pb-bottom">
+    <div class="pb-status">
+      <span class="pb-indicator" id="pb-indicator">1 / 121</span>
+      <span class="pb-hint">스와이프 · ← → 키로 넘기기</span>
+    </div>
+    <input id="pb-slider" class="pb-slider" type="range" min="1" max="121" step="1" value="1" aria-label="페이지 이동 슬라이더">
+    <div class="pb-jump">
+      <input id="pb-jump" type="number" min="1" max="121" inputmode="numeric" placeholder="페이지" aria-label="페이지 번호 입력">
+      <button id="pb-jump-btn" type="button">이동</button>
+    </div>
+  </div>
+</div>
+
+<div id="pb-zoom" class="pb-zoom" hidden aria-hidden="true" role="dialog" aria-label="사진 확대 보기" style="z-index: 220;">
+  <button id="pb-zoom-close" class="pb-zoom-close" type="button" aria-label="확대 닫기">×</button>
+  <div class="pb-zoom-wrap">
+    <img id="pb-zoom-img" src="" alt="" draggable="false">
+    <span class="pb-wm" aria-hidden="true">Glitter</span>
+  </div>
+</div>
+
 <script>
 (function() {
 const tabBtns = document.querySelectorAll(".tab-btn");
@@ -4239,6 +4242,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     pbJump.value = "";
     pbViewer.hidden = false;
     pbViewer.setAttribute("aria-hidden", "false");
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     pbRender();
     pbCloseBtn.focus({ preventScroll: true });
@@ -4248,6 +4252,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (pbViewer.hidden) return;
     pbViewer.hidden = true;
     pbViewer.setAttribute("aria-hidden", "true");
+    document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
     pbBook = null;
     pbPages.innerHTML = "";
