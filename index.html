@@ -1431,35 +1431,66 @@ body:not(.edit-mode) .edit-only {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 24px 16px;
+  padding: 22px 24px 18px;
   background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-elev) 100%);
   overflow: hidden;
   border-bottom: 1px solid var(--border);
+  perspective: 900px;
 }
 
-.pb-card-cover img {
-  width: 68%;
-  max-width: 185px;
+.pb-book3d {
+  position: relative;
+  width: 60%;
+  max-width: 172px;
   aspect-ratio: 621 / 880;
+  transform-style: preserve-3d;
+  transform: rotateY(22deg);
+  transition: transform 0.35s ease;
+  box-shadow:
+    3px 0 0 #f5f3f7,
+    5px 0 0 #e4e0ea,
+    12px 16px 28px rgba(34, 20, 48, 0.24);
+  border-radius: 0 5px 5px 0;
+}
+
+.pb-card:hover .pb-book3d {
+  transform: rotateY(12deg) translateY(-3px);
+}
+
+.pb-book3d-spine {
+  position: absolute;
+  top: 0;
+  left: -18px;
+  width: 18px;
+  height: 100%;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+  overflow: hidden;
+  border-radius: 3px 0 0 3px;
+  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.22);
+}
+
+.pb-book3d-spine img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: 2px 6px 6px 2px;
-  box-shadow:
-    inset 6px 0 10px rgba(0, 0, 0, 0.14),
-    3px 0 0 #f5f3f7,
-    5px 0 0 #e4e0ea,
-    8px 14px 26px rgba(34, 20, 48, 0.22);
-  transform: perspective(700px) rotateY(-6deg);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.pb-card:hover .pb-card-cover img {
-  transform: perspective(700px) rotateY(-2deg) translateY(-2px);
-  box-shadow:
-    inset 6px 0 10px rgba(0, 0, 0, 0.12),
-    3px 0 0 #f5f3f7,
-    5px 0 0 #e4e0ea,
-    10px 18px 30px rgba(34, 20, 48, 0.26);
+.pb-book3d-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 5px 5px 0;
+  overflow: hidden;
+  box-shadow: inset 5px 0 10px rgba(0, 0, 0, 0.14);
+}
+
+.pb-book3d-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .pb-card-body {
@@ -1646,6 +1677,35 @@ body:not(.edit-mode) .edit-only {
   margin: 0 auto;
 }
 
+.pb-page-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+}
+
+.pb-pages.is-spread .pb-page-wrap {
+  max-width: calc(50% - 2px);
+}
+
+.pb-wm {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font-family: "Bodoni Moda", "Pretendard", serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .pb-img,
 .pb-blank {
   display: block;
@@ -1669,8 +1729,9 @@ body:not(.edit-mode) .edit-only {
   aspect-ratio: 210 / 297;
 }
 
-.pb-pages.is-spread .pb-img,
 .pb-pages.is-spread .pb-blank {
+  max-width: calc(50% - 2px);
+}
   max-width: calc(50% - 2px);
 }
 
@@ -3141,7 +3202,10 @@ body:not(.edit-mode) .edit-only {
     <div id="pb-library" class="pb-library">
       <button class="pb-card" type="button" data-pb-open="2026" aria-label="2026 포토북 9회말 17아웃 펼쳐보기">
         <div class="pb-card-cover">
-          <img src="photobook/2026/front.jpg" alt="2026 민희 생일 포토북 9회말 17아웃 표지" loading="lazy">
+          <div class="pb-book3d">
+            <div class="pb-book3d-spine"><img src="photobook/2026/spine.jpg" alt="" loading="lazy"></div>
+            <div class="pb-book3d-front"><img src="photobook/2026/front.jpg" alt="2026 민희 생일 포토북 9회말 17아웃 표지" loading="lazy"></div>
+          </div>
         </div>
         <div class="pb-card-body">
           <div class="pb-card-top">
@@ -3156,7 +3220,10 @@ body:not(.edit-mode) .edit-only {
 
       <button class="pb-card" type="button" data-pb-open="2025" aria-label="2025 포토북 Happy Minhee Day 펼쳐보기">
         <div class="pb-card-cover">
-          <img src="photobook/2025/front.jpg" alt="2025 민희 생일 포토북 Happy Minhee Day 표지" loading="lazy">
+          <div class="pb-book3d">
+            <div class="pb-book3d-spine"><img src="photobook/2025/spine.jpg" alt="" loading="lazy"></div>
+            <div class="pb-book3d-front"><img src="photobook/2025/front.jpg" alt="2025 민희 생일 포토북 Happy Minhee Day 표지" loading="lazy"></div>
+          </div>
         </div>
         <div class="pb-card-body">
           <div class="pb-card-top">
@@ -3171,7 +3238,10 @@ body:not(.edit-mode) .edit-only {
 
       <button class="pb-card" type="button" data-pb-open="2024" aria-label="2024 포토북 소나기 펼쳐보기">
         <div class="pb-card-cover">
-          <img src="photobook/2024/front.jpg" alt="2024 민희 생일 포토북 소나기 표지" loading="lazy">
+          <div class="pb-book3d">
+            <div class="pb-book3d-spine"><img src="photobook/2024/spine.jpg" alt="" loading="lazy"></div>
+            <div class="pb-book3d-front"><img src="photobook/2024/front.jpg" alt="2024 민희 생일 포토북 소나기 표지" loading="lazy"></div>
+          </div>
         </div>
         <div class="pb-card-body">
           <div class="pb-card-top">
@@ -3913,6 +3983,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         pbPages.appendChild(blank);
         return;
       }
+      const wrap = document.createElement("div");
+      wrap.className = "pb-page-wrap";
       const img = document.createElement("img");
       img.className = "pb-img";
       img.src = pbSrc(pbBook, idx);
@@ -3920,7 +3992,13 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       img.decoding = "async";
       img.draggable = false;
       img.addEventListener("load", pbSyncBlankSize);
-      pbPages.appendChild(img);
+      const wm = document.createElement("span");
+      wm.className = "pb-wm";
+      wm.textContent = "Glitter";
+      wm.setAttribute("aria-hidden", "true");
+      wrap.appendChild(img);
+      wrap.appendChild(wm);
+      pbPages.appendChild(wrap);
     });
     const first = real[0] + 1;
     const last = real[real.length - 1] + 1;
@@ -4162,7 +4240,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return imgs[Math.floor(Math.random() * imgs.length)];
   }
   const coverPools = [
-    ["[data-home-go='photos'] img", "#tab-photos .pb-card-cover img"],
+    ["[data-home-go='photos'] img", "#tab-photos .pb-book3d-front img"],
     ["[data-home-filter='sg'] img", "#sg-grid img[alt*='메인 포스터']"],
     ["[data-home-filter='goods'] img", "#goods-grid img"],
     ["[data-home-filter='cafe'] img", "#cafe-grid img[alt*='메인 포스터']"],
