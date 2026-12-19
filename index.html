@@ -658,6 +658,16 @@ html, body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.cafe-extras.cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+  .cafe-extras.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .cafe-poster {
   position: relative;
   display: block;
@@ -2295,6 +2305,121 @@ body:not(.edit-mode) .edit-only {
       <button class="btn-add edit-only" id="btn-open-notice-modal" type="button">+ 프로젝트 추가</button>
     </div>
     <div id="notice-stack" class="notice-stack">
+      <div class="sg-section notice-card" data-ncat="sg">
+        <div class="sec-head" style="margin-bottom: 12px;">
+          <h3 class="sec-title">시즌그리팅 아카이브 (4)</h3>
+          <span class="sec-note">2024 – 2027</span>
+        </div>
+        <div id="sg-grid" class="cafe-grid">
+
+          <article class="cafe-card" data-year="2027" data-event="On Cloud Nine" data-date="2026.12.12 – 12.27 · 진행 중">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2027 시즌그리팅 On Cloud Nine 메인 포스터 크게 보기">
+                <img src="sg/2027-on-cloud-nine-main.jpg" loading="lazy" alt="2027 시즌그리팅 On Cloud Nine 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="상세·안내" aria-label="2027 시즌그리팅 On Cloud Nine 상세·안내 크게 보기">
+                <img src="sg/2027-on-cloud-nine-info.jpg" loading="lazy" alt="2027 시즌그리팅 On Cloud Nine 상세·안내">
+                <span class="cafe-poster-tag">상세·안내</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2027</span>
+                <h4 class="cafe-title">On Cloud Nine</h4>
+              </div>
+              <div class="cafe-meta" title="2026.12.12 – 12.27 · 진행 중">2026.12.12 – 12.27 · 진행 중</div>
+              <div class="cafe-tags">
+                <a class="cafe-tag" href="https://bit.ly/2027KMH" target="_blank" rel="noopener">예약 폼 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cafe-card" data-year="2026" data-event="You are my Muse" data-date="입금 2025.11.26 – 12.10">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2026 시즌그리팅 You are my Muse 메인 포스터 크게 보기">
+                <img src="sg/2026-you-are-my-muse-main.jpg" loading="lazy" alt="2026 시즌그리팅 You are my Muse 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="상세·안내" aria-label="2026 시즌그리팅 You are my Muse 상세·안내 크게 보기">
+                <img src="sg/2026-you-are-my-muse-info.jpg" loading="lazy" alt="2026 시즌그리팅 You are my Muse 상세·안내">
+                <span class="cafe-poster-tag">상세·안내</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2026</span>
+                <h4 class="cafe-title">You are my Muse</h4>
+              </div>
+              <div class="cafe-meta" title="입금 2025.11.26 – 12.10">입금 2025.11.26 – 12.10</div>
+            </div>
+          </article>
+
+          <article class="cafe-card" data-year="2025" data-event="My Universe" data-date="입금 2024.11.10 – 11.30">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2025 시즌그리팅 My Universe 메인 포스터 크게 보기">
+                <img src="sg/2025-my-universe-main.jpg" loading="lazy" alt="2025 시즌그리팅 My Universe 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="상세·안내" aria-label="2025 시즌그리팅 My Universe 상세·안내 크게 보기">
+                <img src="sg/2025-my-universe-info.jpg" loading="lazy" alt="2025 시즌그리팅 My Universe 상세·안내">
+                <span class="cafe-poster-tag">상세·안내</span>
+              </button>
+            </div>
+            <div class="cafe-extras cols-2">
+              <button class="cafe-poster" type="button" data-poster="특전" aria-label="2025 시즌그리팅 My Universe 특전 크게 보기">
+                <img src="sg/2025-my-universe-gift.jpg" loading="lazy" alt="2025 시즌그리팅 My Universe 특전">
+                <span class="cafe-poster-tag">특전</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2025</span>
+                <h4 class="cafe-title">My Universe</h4>
+              </div>
+              <div class="cafe-meta" title="입금 2024.11.10 – 11.30">입금 2024.11.10 – 11.30</div>
+            </div>
+          </article>
+
+          <article class="cafe-card" data-year="2024" data-event="LOVE POEM" data-date="입금 2023.10.02 – 10.31">
+            <div class="cafe-posters">
+              <button class="cafe-poster" type="button" data-poster="메인 포스터" aria-label="2024 시즌그리팅 LOVE POEM 메인 포스터 크게 보기">
+                <img src="sg/2024-love-poem-main.jpg" loading="lazy" alt="2024 시즌그리팅 LOVE POEM 메인 포스터">
+                <span class="cafe-poster-tag">메인</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="상세·안내" aria-label="2024 시즌그리팅 LOVE POEM 상세·안내 크게 보기">
+                <img src="sg/2024-love-poem-info.jpg" loading="lazy" alt="2024 시즌그리팅 LOVE POEM 상세·안내">
+                <span class="cafe-poster-tag">상세·안내</span>
+              </button>
+            </div>
+            <div class="cafe-extras cols-4">
+              <button class="cafe-poster" type="button" data-poster="프리뷰 1" aria-label="2024 시즌그리팅 LOVE POEM 프리뷰 1 크게 보기">
+                <img src="sg/2024-love-poem-preview1.jpg" loading="lazy" alt="2024 시즌그리팅 LOVE POEM 프리뷰 1">
+                <span class="cafe-poster-tag">프리뷰 1</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="프리뷰 2" aria-label="2024 시즌그리팅 LOVE POEM 프리뷰 2 크게 보기">
+                <img src="sg/2024-love-poem-preview2.jpg" loading="lazy" alt="2024 시즌그리팅 LOVE POEM 프리뷰 2">
+                <span class="cafe-poster-tag">프리뷰 2</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="프리뷰 3" aria-label="2024 시즌그리팅 LOVE POEM 프리뷰 3 크게 보기">
+                <img src="sg/2024-love-poem-preview3.jpg" loading="lazy" alt="2024 시즌그리팅 LOVE POEM 프리뷰 3">
+                <span class="cafe-poster-tag">프리뷰 3</span>
+              </button>
+              <button class="cafe-poster" type="button" data-poster="프리뷰 4" aria-label="2024 시즌그리팅 LOVE POEM 프리뷰 4 크게 보기">
+                <img src="sg/2024-love-poem-preview4.jpg" loading="lazy" alt="2024 시즌그리팅 LOVE POEM 프리뷰 4">
+                <span class="cafe-poster-tag">프리뷰 4</span>
+              </button>
+            </div>
+            <div class="cafe-body">
+              <div class="cafe-head">
+                <span class="goods-year">2024</span>
+                <h4 class="cafe-title">LOVE POEM</h4>
+              </div>
+              <div class="cafe-meta" title="입금 2023.10.02 – 10.31">입금 2023.10.02 – 10.31</div>
+            </div>
+          </article>
+        </div>
+      </div>
       <div class="goods-section notice-card" data-ncat="goods" style="padding: 16px;">
         <div class="sec-head" style="margin-bottom: 12px;">
           <h3 class="sec-title">우치와 &amp; 슬로건 아카이브 (13)</h3>
@@ -2749,6 +2874,21 @@ body:not(.edit-mode) .edit-only {
       document.getElementById("lb-img").src = img ? img.src : "";
       document.getElementById("lb-img").alt = img ? img.alt : "생일카페 포스터";
       document.getElementById("lb-date").textContent = card.dataset.year + " · " + card.dataset.venue + " · " + card.dataset.date;
+      document.getElementById("lb-cap").textContent = card.dataset.event + " · " + btn.dataset.poster;
+      document.getElementById("btn-del-photo").style.display = "none";
+      lbModal.classList.add("open");
+    });
+  });
+
+  // Season's Greetings archive lightbox
+  document.querySelectorAll("#sg-grid .cafe-poster").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activePhotoKey = null;
+      const card = btn.closest(".cafe-card");
+      const img = btn.querySelector("img");
+      document.getElementById("lb-img").src = img ? img.src : "";
+      document.getElementById("lb-img").alt = img ? img.alt : "시즌그리팅 포스터";
+      document.getElementById("lb-date").textContent = card.dataset.year + " · " + card.dataset.date;
       document.getElementById("lb-cap").textContent = card.dataset.event + " · " + btn.dataset.poster;
       document.getElementById("btn-del-photo").style.display = "none";
       lbModal.classList.add("open");
