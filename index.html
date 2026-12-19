@@ -2161,7 +2161,8 @@ body:not(.edit-mode) .edit-only {
   border-radius: var(--radius);
   padding: 14px 14px 12px;
   box-shadow: var(--shadow);
-  margin-bottom: 14px;
+  max-width: 420px;
+  margin: 0 auto 14px;
 }
 
 .tl-cal-top {
@@ -2365,8 +2366,15 @@ body:not(.edit-mode) .edit-only {
 
 .tl-photos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
+}
+
+@media (min-width: 700px) {
+  .tl-photos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 .tl-photo {
