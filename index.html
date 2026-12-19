@@ -2838,6 +2838,13 @@ body:not(.edit-mode) .edit-only {
   min-height: 54px;
   padding: 10px 12px;
 }
+
+/* Soft pastel schedule category colors */
+.tl-post-tag[data-cat="팬싸"], .vid-card[data-cat="팬싸"] .vid-ch { background: #FCE7F0; color: #D64D83; }
+.tl-post-tag[data-cat="콘서트"], .vid-card[data-cat="콘서트"] .vid-ch { background: #F2E8FF; color: #8452C9; }
+.tl-post-tag[data-cat="행사"], .vid-card[data-cat="행사"] .vid-ch { background: #FFF0E5; color: #C96528; }
+.tl-post-tag[data-cat="공항"], .vid-card[data-cat="공항"] .vid-ch { background: #E8F4FF; color: #2E7BBF; }
+.tl-post-tag[data-cat="출퇴"], .vid-card[data-cat="출퇴"] .vid-ch { background: #E8F7F0; color: #2A8A62; }
 </style>
 </head>
 <body>
@@ -5303,6 +5310,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         twCats.forEach(c => {
           const b = document.createElement("span");
           b.className = "tl-post-tag";
+          b.dataset.cat = c;
           b.textContent = c;
           txt.appendChild(b);
         });
