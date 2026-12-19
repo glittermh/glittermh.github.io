@@ -15,9 +15,17 @@ How it finds new regular videos (Shorts excluded):
      a Short.
 Either source alone is enough; both together give titles, dates and ordering.
 
-For every new regular video a <a class="vid-card"> block is prepended to
+For every new regular video a <a class="vid-card"> block is inserted into
 <div id="vid-grid" class="vid-grid"> with the same markup and title cleanup
 rule that produced the existing cards, and the "전체 (N)" chip is recounted.
+
+Ordering rules:
+  * The grid DOM is kept sorted by event date (the `vid-date` code, e.g.
+    `261115-21`) DESCENDING. For range codes the END day (`21`) is the sort
+    key. Same-date cards keep their earlier order.
+  * `data-new="1"` .. `data-new="10"` mark the 10 most recent YouTube uploads
+    (newest = 1) for the "New" chip. A newly added video becomes data-new="1"
+    and existing ranks shift +1; anything past 10 drops its data-new.
 index.html is only rewritten when something actually changed.
 """
 
@@ -336,21 +344,94 @@ def render_card(vid: str, raw_title: str, code: str, year: str) -> str:
       </a>'''
 
 
+def _ymd_key(y: int, m: int, d: int, end_day: int = 0) -> int:
+    """Validate (y, m, d); if end_day is given use it (rolling over month/year)."""
+    if not (y >= 2000 and 1 <= m <= 12 and 1 <= d <= 31):
+        return 0
+    if end_day:
+        if end_day >= d:
+            d = end_day
+        else:
+            m += 1
+            if m > 12:
+                m = 1
+                y += 1
+            d = end_day
+    try:
+        dt.date(y, m, d)
+    except ValueError:
+        return 0
+    return y * 10000 + m * 100 + d
+
+
+def event_date_key(code: str) -> int:
+    """Sort key (YYYYMMDD) from a vid-date code like '261121' or '261115-21'.
+
+    Range codes ('YYMMDD-DD' / 'YYYY.MM.DD-DD') sort by their END day.
+    """
+    t = (code or "").strip()
+    m = re.match(r"^(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})(?:\s*[-~\u2013]\s*(\d{1,2}))?", t)
+    if m:
+        return _ymd_key(int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)) if m.group(4) else 0)
+    m = re.match(r"^(\d{2})(\d{2})(\d{2})(?:\s*[-~\u2013]\s*(\d{1,2}))?", t)
+    if m:
+        return _ymd_key(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)) if m.group(4) else 0)
+    return 0
+
+
+def card_date_key(card: str) -> int:
+    m = re.search(r'<span class="vid-date">([^<]*)</span>', card)
+    return event_date_key(m.group(1) if m else "")
+
+
 CHIP_RE = re.compile(
     r'(<button class="chip[^"]*" data-vfilter="all" type="button">전체 \()\d+(\)</button>)'
 )
+CARD_RE = re.compile(r'<a class="vid-card".*?</a>', re.S)
+GRID_RE = re.compile(
+    r'(<div id="vid-grid" class="vid-grid">\n)(.*?)(\n    </div>\n    <div id="vid-pager")',
+    re.S,
+)
+NEW_ATTR_RE = re.compile(r'\s+data-new="\d+"')
+
+
+def _set_new_attr(card: str, rank: int | None) -> str:
+    """Set (or remove) data-new on a card's opening <a ...> tag."""
+    op_end = card.find(">") + 1
+    op = NEW_ATTR_RE.sub("", card[:op_end])
+    if rank is not None:
+        op = op[:-1] + f' data-new="{rank}">'
+    return op + card[op_end:]
 
 
 def apply_cards(index_html: str, cards: list[str]) -> str:
-    """Prepend cards (in the order given) at the top of the grid and recount chip."""
-    if cards:
-        if GRID_ANCHOR not in index_html:
-            raise SystemExit("ERROR: vid-grid anchor not found in index.html; refusing to edit")
-        block = "\n".join(cards) + "\n"
-        index_html = index_html.replace(GRID_ANCHOR, GRID_ANCHOR + block, 1)
+    """Insert new cards (newest upload first), renumber data-new, sort by event date."""
+    m = GRID_RE.search(index_html)
+    if m is None:
+        raise SystemExit("ERROR: vid-grid anchor not found in index.html; refusing to edit")
+    existing = CARD_RE.findall(m.group(2))
+    k = len(cards)
+
+    # New uploads take data-new 1..k (capped at 10); existing ranks shift by k.
+    merged: list[str] = []
+    for idx, card in enumerate(cards, start=1):
+        merged.append(_set_new_attr(card, idx if idx <= 10 else None))
+    for card in existing:
+        dm = re.search(r'data-new="(\d+)"', card[: card.find(">") + 1])
+        if dm:
+            rank = int(dm.group(1)) + k
+            merged.append(_set_new_attr(card, rank if rank <= 10 else None))
+        else:
+            merged.append(card)
+
+    # Stable sort: event date (END day for ranges) descending; ties keep list order.
+    merged = [c for _, c in sorted(enumerate(merged), key=lambda t: (-card_date_key(t[1]), t[0]))]
+
+    new_grid = m.group(1) + "\n".join("      " + c for c in merged) + m.group(3)
+    index_html = index_html[: m.start()] + new_grid + index_html[m.end():]
 
     total = len(re.findall(r'<a class="vid-card"', index_html))
-    new_html, n = CHIP_RE.subn(lambda m: f"{m.group(1)}{total}{m.group(2)}", index_html)
+    new_html, n = CHIP_RE.subn(lambda mm: f"{mm.group(1)}{total}{mm.group(2)}", index_html)
     if n != 1:
         raise SystemExit(f"ERROR: expected exactly 1 '전체 (N)' chip, found {n}")
     return new_html
@@ -458,9 +539,9 @@ def main(argv=None) -> int:
 
     log(f"new regular videos: {len(items)}")
     cards = []
-    for it in reversed(items):  # newest first for display / preview
+    for it in reversed(items):  # newest upload first (gets data-new="1")
         log(f"  + {it['id']} | {it['code']} (from {it['code_source']}) | {it['title']} -> {clean_title(it['title'])}")
-    for it in reversed(items):  # block top = newest upload
+    for it in reversed(items):  # newest upload first -> data-new="1"
         cards.append(render_card(it["id"], it["title"], it["code"], it["year"]))
 
     new_html = apply_cards(index_html, cards)
