@@ -5397,7 +5397,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function renderTimelineMonthChips() {
     if (!tlMonthChips) return;
-    if (tlQuery.trim() || tlFilter === "all" || tlCat !== "all") {
+    if (tlQuery.trim() || tlFilter === "all") {
       tlMonthChips.hidden = true;
       tlMonthChips.innerHTML = "";
       return;
