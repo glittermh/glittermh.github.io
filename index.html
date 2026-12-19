@@ -2363,6 +2363,14 @@ body:not(.edit-mode) .edit-only {
 .tl-cal-day.has-any:active { transform: scale(0.94); }
 
 .tl-cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tl-cal-day.selected {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+}
+.tl-cal-day.selected .dot i {
+  background: #fff;
+}
 
 .tl-cal-day .dot {
   position: absolute;
@@ -2887,29 +2895,7 @@ body:not(.edit-mode) .edit-only {
       <div id="tl-cal-grid" class="tl-cal-grid" role="grid" aria-label="날짜별 달력"></div>
       <div class="tl-cal-legend"><span class="lg">트위터 사진</span><span class="lg video">유튜브 직캠</span></div>
     </div>
-    <div class="tl-search-wrap">
-      <input id="tl-search" class="tl-search" type="search" placeholder="날짜(261115 · 2026.11) 또는 행사·멘트 검색" aria-label="날짜 또는 키워드 검색">
-      <button id="tl-search-clear" class="tl-search-clear" type="button" hidden>지우기</button>
-    </div>
-    <div class="toolbar">
-      <div class="chips" role="group" aria-label="연도 선택">
-        <button class="chip" data-tlfilter="all" type="button">전체</button>
-        <button class="chip active" data-tlfilter="2026" type="button">2026</button>
-        <button class="chip" data-tlfilter="2025" type="button">2025</button>
-        <button class="chip" data-tlfilter="2024" type="button">2024</button>
-        <button class="chip" data-tlfilter="2023" type="button">2023</button>
-      </div>
-    </div>
-    <div id="tl-month-chips" class="tl-month-chips" role="group" aria-label="월 선택"></div>
-    <div id="tl-cat-chips" class="tl-cat-chips" role="group" aria-label="일정 구분">
-      <button class="chip active" data-tlcat="all" type="button">일정 전체</button>
-      <button class="chip" data-tlcat="공항" type="button">공항</button>
-      <button class="chip" data-tlcat="팬싸" type="button">팬싸</button>
-      <button class="chip" data-tlcat="콘서트" type="button">콘서트</button>
-      <button class="chip" data-tlcat="행사" type="button">행사</button>
-      <button class="chip" data-tlcat="출퇴" type="button">출퇴</button>
-    </div>
-    <div id="tl-list" class="tl-list"></div>
+    <div id="cal-day-box" class="tl-list"></div>
   </section>
 
   <!-- TAB 2: 영상 -->
@@ -4141,12 +4127,39 @@ body:not(.edit-mode) .edit-only {
   <section id="tab-photos" class="panel">
     <div class="toolbar">
       <div class="chips" role="group" aria-label="사진 분류">
-        <button class="chip active" data-pfilter="photobook" type="button">포토북</button>
+        <button class="chip active" data-pfilter="twitter" type="button">트위터</button>
+        <button class="chip" data-pfilter="photobook" type="button">포토북</button>
         <button class="chip" data-pfilter="sg" type="button">시그</button>
       </div>
     </div>
 
-    <div id="photo-panel-photobook" class="photo-subpanel">
+    <div id="photo-panel-twitter" class="photo-subpanel">
+    <div class="tl-search-wrap">
+      <input id="tl-search" class="tl-search" type="search" placeholder="날짜(261115 · 2026.11) 또는 행사·멘트 검색" aria-label="날짜 또는 키워드 검색">
+      <button id="tl-search-clear" class="tl-search-clear" type="button" hidden>지우기</button>
+    </div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="연도 선택">
+        <button class="chip" data-tlfilter="all" type="button">전체</button>
+        <button class="chip active" data-tlfilter="2026" type="button">2026</button>
+        <button class="chip" data-tlfilter="2025" type="button">2025</button>
+        <button class="chip" data-tlfilter="2024" type="button">2024</button>
+        <button class="chip" data-tlfilter="2023" type="button">2023</button>
+      </div>
+    </div>
+    <div id="tl-month-chips" class="tl-month-chips" role="group" aria-label="월 선택"></div>
+    <div id="tl-cat-chips" class="tl-cat-chips" role="group" aria-label="일정 구분">
+      <button class="chip active" data-tlcat="all" type="button">일정 전체</button>
+      <button class="chip" data-tlcat="공항" type="button">공항</button>
+      <button class="chip" data-tlcat="팬싸" type="button">팬싸</button>
+      <button class="chip" data-tlcat="콘서트" type="button">콘서트</button>
+      <button class="chip" data-tlcat="행사" type="button">행사</button>
+      <button class="chip" data-tlcat="출퇴" type="button">출퇴</button>
+    </div>
+    <div id="tl-list" class="tl-list"></div>
+    </div>
+
+    <div id="photo-panel-photobook" class="photo-subpanel" hidden>
       <div class="pb-head">
         <div>
           <div class="pb-kicker">BIRTHDAY PHOTOBOOK</div>
@@ -5095,8 +5108,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const tlSearchInput = document.getElementById("tl-search");
   const tlSearchClear = document.getElementById("tl-search-clear");
   const tlMonthChips = document.getElementById("tl-month-chips");
+  const calDayBox = document.getElementById("cal-day-box");
   const tlCalState = { y: 2026, m: 12 };
   const TL_MIN = 202301, TL_MAX = 202612;
+  let tlSelectedKey = "";
 
   function pad2(n) { return String(n).padStart(2, "0"); }
   function tlFormatDate(key) { return key.slice(0, 4) + "." + key.slice(4, 6) + "." + key.slice(6, 8); }
@@ -5152,7 +5167,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     tlAllKeys.add(k);
   });
 
-  function tlBuildDay(key) {
+  function tlBuildDay(key, opts) {
+    opts = opts || {};
+    const showVideos = opts.showVideos !== false;
+    const ignoreCat = !!opts.ignoreCat;
     const date = tlFormatDate(key);
     const y = Number(key.slice(0, 4)), m = Number(key.slice(4, 6)), d = Number(key.slice(6, 8));
     const dow = tlDow[new Date(y, m - 1, d).getDay()];
@@ -5196,7 +5214,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         const twEl = document.createElement("div");
         twEl.className = "tl-tweet";
         const twCats = twGetCats(tw);
-        if (tlCat !== "all" && twCats.indexOf(tlCat) === -1 && !(Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1)) {
+        if (!ignoreCat && tlCat !== "all" && twCats.indexOf(tlCat) === -1 && !(Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1)) {
           return;
         }
         const tHead = document.createElement("div");
@@ -5323,7 +5341,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     }
 
-    if (vids.length) {
+    if (showVideos && vids.length) {
       const wrap = document.createElement("div");
       wrap.className = "tl-vids";
       const lab = document.createElement("div");
@@ -5440,7 +5458,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (!tlList) return;
     tlList.innerHTML = "";
     const q = tlQuery.trim().toLowerCase();
-    const keys = Array.from(tlAllKeys)
+    const keys = Array.from(tlPhotos.keys())
       .filter(k => {
         if (q) return tlMatchesQuery(k, q);
         if (tlFilter !== "all" && k.slice(0, 4) !== tlFilter) return false;
@@ -5468,7 +5486,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         tlList.appendChild(mh);
         lastMonth = ym;
       }
-      tlList.appendChild(tlBuildDay(k));
+      tlList.appendChild(tlBuildDay(k, { showVideos: false }));
     });
   }
 
@@ -5523,29 +5541,38 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         if (hasP) { const i = document.createElement("i"); i.className = "p"; dot.appendChild(i); }
         if (hasV) { const i = document.createElement("i"); i.className = "v"; dot.appendChild(i); }
         cell.appendChild(dot);
+        if (key === tlSelectedKey) cell.classList.add("selected");
         cell.addEventListener("click", () => {
-          const yr = key.slice(0, 4);
-          const mm = key.slice(4, 6);
-          if (tlQuery) {
-            tlQuery = "";
-            if (tlSearchInput) tlSearchInput.value = "";
-            if (tlSearchClear) tlSearchClear.hidden = true;
-          }
-          if (tlFilter !== "all" && tlFilter !== yr) setTimelineFilter(yr, false);
-          if (tlFilter !== "all" && tlMonth !== mm) {
-            tlMonth = mm;
-            renderTimelineMonthChips();
-            renderTimeline();
-          }
+          tlSelectedKey = key;
+          renderTimelineCalendar();
+          renderCalSelectedDay();
           trackEvent("click/timeline/day/" + key);
-          const target = document.getElementById("tl-day-" + key);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       } else {
         cell.setAttribute("aria-hidden", "true");
       }
       tlCalGrid.appendChild(cell);
     }
+  }
+
+  function renderCalSelectedDay() {
+    if (!calDayBox) return;
+    calDayBox.innerHTML = "";
+    const ym = tlCalState.y + pad2(tlCalState.m);
+    if (!tlSelectedKey || tlSelectedKey.slice(0, 6) !== ym || !tlAllKeys.has(tlSelectedKey)) {
+      const monthKeys = Array.from(tlAllKeys).filter(k => k.slice(0, 6) === ym).sort((a, b) => Number(b) - Number(a));
+      tlSelectedKey = monthKeys[0] || "";
+    }
+    if (!tlSelectedKey) {
+      const emp = document.createElement("div");
+      emp.className = "empty-box";
+      const pe = document.createElement("p");
+      pe.textContent = "이 달에는 아직 등록된 기록이 없어요.";
+      emp.appendChild(pe);
+      calDayBox.appendChild(emp);
+      return;
+    }
+    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true }));
   }
 
   function tlStepMonth(delta) {
@@ -5556,16 +5583,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (idx > maxIdx) idx = maxIdx;
     tlCalState.y = Math.floor(idx / 12);
     tlCalState.m = (idx % 12) + 1;
+    tlSelectedKey = "";
+    renderCalSelectedDay();
     renderTimelineCalendar();
-    if (tlFilter !== "all") {
-      tlFilter = String(tlCalState.y);
-      tlMonth = pad2(tlCalState.m);
-      document.querySelectorAll("[data-tlfilter]").forEach(b => {
-        b.classList.toggle("active", b.dataset.tlfilter === tlFilter);
-      });
-      renderTimelineMonthChips();
-      renderTimeline();
-    }
     trackEvent("click/timeline/cal/" + tlCalState.y + pad2(tlCalState.m));
   }
 
@@ -5724,7 +5744,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   }
 
+  if (calDayBox) {
+    calDayBox.addEventListener("click", e => {
+      const photoBtn = e.target.closest ? e.target.closest(".tl-photo") : null;
+      if (photoBtn) {
+        openTwViewer(Number(photoBtn.dataset.flat));
+        trackEvent("click/calendar/photo");
+        return;
+      }
+      const vidCard = e.target.closest ? e.target.closest("a.vid-card") : null;
+      if (vidCard) trackEvent("click/calendar/video");
+    });
+    calDayBox.addEventListener("contextmenu", e => {
+      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
+    });
+    calDayBox.addEventListener("dragstart", e => {
+      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
+    });
+  }
+
   renderTimeline();
+  renderCalSelectedDay();
   renderTimelineCalendar();
 
   // Static project category filter (default: sg)
@@ -6028,7 +6068,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   // Photos sub-tabs: 포토북 | 시그
   function applyPhotoFilter(pf) {
-    const target = (pf === "sg") ? "sg" : "photobook";
+    const target = (pf === "sg" || pf === "photobook") ? pf : "twitter";
     document.querySelectorAll("[data-pfilter]").forEach(b => {
       b.classList.toggle("active", b.dataset.pfilter === target);
     });
@@ -6039,10 +6079,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   document.querySelectorAll("[data-pfilter]").forEach(btn => {
     btn.addEventListener("click", () => {
       applyPhotoFilter(btn.dataset.pfilter);
-      trackEvent("click/photo-tab/" + (btn.dataset.pfilter === "sg" ? "sg" : "photobook"));
+      trackEvent("click/photo-tab/" + btn.dataset.pfilter);
     });
   });
-  applyPhotoFilter("photobook");
+  applyPhotoFilter("twitter");
   // Deep link (e.g. /#photos-sg) for the mini-app & shared links
   (function applyHashDeepLink() {
     const h = (location.hash || "").replace(/^#/, "");
