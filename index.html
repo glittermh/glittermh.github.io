@@ -1356,6 +1356,445 @@ html, body {
 body:not(.edit-mode) .edit-only {
   display: none !important;
 }
+
+/* ===== Photobook library & viewer ===== */
+.pb-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 2px 14px;
+}
+
+.pb-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.pb-heading {
+  margin: 3px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pb-heading-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.pb-library {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .pb-library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.pb-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(34, 20, 48, 0.12);
+}
+
+.pb-card:active {
+  transform: scale(0.985);
+}
+
+.pb-card-cover {
+  position: relative;
+  aspect-ratio: 1280 / 884;
+  background: var(--bg-soft);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.pb-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.pb-card:hover .pb-card-cover img {
+  transform: scale(1.03);
+}
+
+.pb-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+
+.pb-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pb-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.pb-pages-note {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.pb-card-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.pb-card-sub {
+  font-size: 12.5px;
+  color: var(--text-sub);
+}
+
+.pb-card-cta {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pb-footnote {
+  margin: 14px 2px 0;
+  font-size: 12px;
+  color: var(--text-mute);
+}
+
+/* Viewer overlay */
+.pb-viewer[hidden] {
+  display: none;
+}
+
+.pb-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-viewer-top {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+}
+
+.pb-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pb-back-btn:active {
+  transform: scale(0.97);
+}
+
+.pb-viewer-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.pb-v-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.pb-v-title {
+  max-width: 100%;
+  font-size: 14.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-toggle-btn {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pb-toggle-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+
+@media (min-width: 760px) {
+  .pb-toggle-btn {
+    display: inline-flex;
+  }
+}
+
+.pb-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: radial-gradient(circle at 50% 0%, var(--bg-soft), transparent 70%), var(--bg);
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+@media (min-width: 760px) {
+  .pb-stage {
+    padding: 18px 64px;
+  }
+}
+
+.pb-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+}
+
+.pb-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(34, 20, 48, 0.20);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pb-pages.is-spread .pb-img {
+  max-width: calc(50% - 2px);
+}
+
+.pb-pages.is-cover .pb-img {
+  max-width: 100%;
+}
+
+.pb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-size: 27px;
+  line-height: 1;
+  box-shadow: 0 4px 16px rgba(34, 20, 48, 0.14);
+  cursor: pointer;
+  opacity: 0.92;
+}
+
+.pb-nav:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.pb-nav[disabled] {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.pb-nav-prev {
+  left: 8px;
+}
+
+.pb-nav-next {
+  right: 8px;
+}
+
+.pb-bottom {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+}
+
+.pb-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pb-indicator {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.pb-hint {
+  font-size: 11.5px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 6px 0 2px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  outline: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.pb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(217, 56, 121, 0.4);
+  cursor: pointer;
+}
+
+.pb-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid #fff;
+  cursor: pointer;
+}
+
+.pb-jump {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pb-jump input {
+  width: 64px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  text-align: center;
+}
+
+.pb-jump button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -2654,17 +3093,88 @@ body:not(.edit-mode) .edit-only {
 
   <!-- TAB 3: 사진 -->
   <section id="tab-photos" class="panel">
-    <div class="toolbar">
-      <div class="chips">
-        <button class="chip active" data-pfilter="all" type="button">전체 사진</button>
-        <button class="chip" data-pfilter="concert" type="button">콘서트·공연</button>
-        <button class="chip" data-pfilter="fansign" type="button">팬싸·이벤트</button>
-        <button class="chip" data-pfilter="airport" type="button">출입국·일상</button>
+    <div class="pb-head">
+      <div>
+        <div class="pb-kicker">BIRTHDAY PHOTOBOOK</div>
+        <h2 class="pb-heading">민희 생일 포토북</h2>
+        <p class="pb-heading-sub">2024 · 2025 · 2026 — 세 권의 생일 포토북을 책장 넘기듯 감상해 보세요.</p>
       </div>
     </div>
-    <div id="photo-grid" class="photo-grid"></div>
-    <div id="photo-empty" class="empty-box" style="display:none;">
-      <p>아직 올린 민희 사진이 없어요.<br>맨 아래 <strong>편집</strong> 버튼을 누르면 사진을 올릴 수 있어요!</p>
+
+    <div id="pb-library" class="pb-library">
+      <button class="pb-card" type="button" data-pb-open="2026" aria-label="2026 포토북 9회말 17아웃 펼쳐보기">
+        <div class="pb-card-cover">
+          <img src="photobook/2026/cover.jpg" alt="2026 민희 생일 포토북 9회말 17아웃 표지" loading="lazy">
+        </div>
+        <div class="pb-card-body">
+          <div class="pb-card-top">
+            <span class="pb-year">2026</span>
+            <span class="pb-pages-note">전 121p</span>
+          </div>
+          <div class="pb-card-title">9회말 17아웃</div>
+          <div class="pb-card-sub">Glitter 3rd Photobook</div>
+          <span class="pb-card-cta">펼쳐보기 →</span>
+        </div>
+      </button>
+
+      <button class="pb-card" type="button" data-pb-open="2025" aria-label="2025 포토북 Happy Minhee Day 펼쳐보기">
+        <div class="pb-card-cover">
+          <img src="photobook/2025/cover.jpg" alt="2025 민희 생일 포토북 Happy Minhee Day 표지" loading="lazy">
+        </div>
+        <div class="pb-card-body">
+          <div class="pb-card-top">
+            <span class="pb-year">2025</span>
+            <span class="pb-pages-note">전 153p</span>
+          </div>
+          <div class="pb-card-title">Happy Minhee Day</div>
+          <div class="pb-card-sub">Glitter 2nd Photobook</div>
+          <span class="pb-card-cta">펼쳐보기 →</span>
+        </div>
+      </button>
+
+      <button class="pb-card" type="button" data-pb-open="2024" aria-label="2024 포토북 소나기 펼쳐보기">
+        <div class="pb-card-cover">
+          <img src="photobook/2024/cover.jpg" alt="2024 민희 생일 포토북 소나기 표지" loading="lazy">
+        </div>
+        <div class="pb-card-body">
+          <div class="pb-card-top">
+            <span class="pb-year">2024</span>
+            <span class="pb-pages-note">전 217p</span>
+          </div>
+          <div class="pb-card-title">소나기</div>
+          <div class="pb-card-sub">Glitter 1st Photobook</div>
+          <span class="pb-card-cta">펼쳐보기 →</span>
+        </div>
+      </button>
+    </div>
+    <p class="pb-footnote">총 페이지 수는 표지를 포함한 수치예요. 모바일에서는 한 장씩, 넓은 화면에서는 양면 펼침으로 넘겨볼 수 있어요.</p>
+
+    <!-- Photobook viewer -->
+    <div id="pb-viewer" class="pb-viewer" role="dialog" aria-modal="true" aria-label="포토북 뷰어" hidden>
+      <div class="pb-viewer-top">
+        <button id="pb-close" class="pb-back-btn" type="button" aria-label="서재로 돌아가기">← 서재</button>
+        <div class="pb-viewer-title">
+          <span class="pb-v-year" id="pb-v-year">2026</span>
+          <span class="pb-v-title" id="pb-v-title">9회말 17아웃</span>
+        </div>
+        <button id="pb-spread-toggle" class="pb-toggle-btn" type="button" aria-pressed="true">양면 보기</button>
+      </div>
+      <div class="pb-stage" id="pb-stage">
+        <button id="pb-prev" class="pb-nav pb-nav-prev" type="button" aria-label="이전 페이지">‹</button>
+        <div class="pb-pages" id="pb-pages"></div>
+        <button id="pb-next" class="pb-nav pb-nav-next" type="button" aria-label="다음 페이지">›</button>
+      </div>
+      <div class="pb-bottom">
+        <div class="pb-status">
+          <span class="pb-indicator" id="pb-indicator">1 / 121</span>
+          <span class="pb-hint">스와이프 · ← → 키로 넘기기</span>
+        </div>
+        <input id="pb-slider" class="pb-slider" type="range" min="1" max="121" step="1" value="1" aria-label="페이지 이동 슬라이더">
+        <div class="pb-jump">
+          <input id="pb-jump" type="number" min="1" max="121" inputmode="numeric" placeholder="페이지" aria-label="페이지 번호 입력">
+          <button id="pb-jump-btn" type="button">이동</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3274,69 +3784,231 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   });
 
-  // Photos
-  let pFilter = "all";
-  let pendingFiles = [];
+  // Photos — Glitter Birthday Photobook library + viewer
   let activePhotoKey = null;
-  const photoGrid = document.getElementById("photo-grid");
-  const photoEmpty = document.getElementById("photo-empty");
-  const photoInput = document.getElementById("photo-file-input");
-  const photoModal = document.getElementById("photo-modal");
   const lbModal = document.getElementById("lightbox-modal");
 
-  function loadPhotos() {
-    const out = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith("photo_")) {
-        try {
-          const item = JSON.parse(localStorage.getItem(k));
-          if (item && item.src) out.push({ key: k, ...item });
-        } catch (e) {}
-      }
-    }
-    return out.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+  const PB_DIR = "photobook/";
+  const PHOTOBOOKS = {
+    "2026": { year: "2026", title: "9회말 17아웃", sub: "Glitter 3rd Photobook", pages: 121 },
+    "2025": { year: "2025", title: "Happy Minhee Day", sub: "Glitter 2nd Photobook", pages: 153 },
+    "2024": { year: "2024", title: "소나기", sub: "Glitter 1st Photobook", pages: 217 }
+  };
+
+  const pbViewer = document.getElementById("pb-viewer");
+  const pbPages = document.getElementById("pb-pages");
+  const pbStage = document.getElementById("pb-stage");
+  const pbIndicator = document.getElementById("pb-indicator");
+  const pbSlider = document.getElementById("pb-slider");
+  const pbJump = document.getElementById("pb-jump");
+  const pbJumpBtn = document.getElementById("pb-jump-btn");
+  const pbPrev = document.getElementById("pb-prev");
+  const pbNext = document.getElementById("pb-next");
+  const pbToggle = document.getElementById("pb-spread-toggle");
+  const pbCloseBtn = document.getElementById("pb-close");
+  const pbWideQuery = window.matchMedia("(min-width: 760px)");
+  const pbPreloaded = new Set();
+  let pbBook = null;
+  let pbIndex = 0;      // 0-based: 0 = cover, 1.. = 001.jpg ...
+  let pbSpread = false;
+  let pbLastOpened = null;
+  let pbTouch = null;
+
+  function pbSrc(book, idx) {
+    if (idx <= 0) return PB_DIR + book.year + "/cover.jpg";
+    return PB_DIR + book.year + "/" + String(idx).padStart(3, "0") + ".jpg";
   }
 
-  function renderPhotos() {
-    const items = loadPhotos().filter(p => pFilter === "all" || p.cat === pFilter);
-    photoGrid.innerHTML = "";
-    photoEmpty.style.display = items.length ? "none" : "block";
-    items.forEach(p => {
-      const card = document.createElement("div");
-      card.className = "photo-card";
-      card.addEventListener("click", () => {
-        activePhotoKey = p.key;
-        document.getElementById("lb-img").src = p.src;
-        document.getElementById("lb-date").textContent = p.date || "MINHEE";
-        document.getElementById("lb-cap").textContent = p.caption || "";
-        document.getElementById("btn-del-photo").style.display = "";
-        lbModal.classList.add("open");
-      });
+  function pbSpreads(book) {
+    const out = [[0]];
+    for (let i = 1; i < book.pages; i += 2) out.push(i + 1 < book.pages ? [i, i + 1] : [i]);
+    return out;
+  }
 
-      const frame = document.createElement("div");
-      frame.className = "photo-frame";
-      const img = document.createElement("img");
-      img.src = p.src;
-      img.alt = p.caption || "민희 사진";
-      frame.appendChild(img);
+  function pbCurrentSpreadIndex() {
+    const spreads = pbSpreads(pbBook);
+    for (let i = 0; i < spreads.length; i++) {
+      if (spreads[i].indexOf(pbIndex) !== -1) return i;
+    }
+    return 0;
+  }
 
-      const cap = document.createElement("div");
-      cap.className = "photo-cap";
-      const dt = document.createElement("div");
-      dt.className = "photo-date";
-      dt.textContent = p.date || "MINHEE";
-      const tx = document.createElement("div");
-      tx.className = "photo-text";
-      tx.textContent = p.caption || "아카이브";
+  function pbVisibleIndices() {
+    if (!pbBook) return [];
+    if (!pbSpread) return [pbIndex];
+    return pbSpreads(pbBook)[pbCurrentSpreadIndex()];
+  }
 
-      cap.appendChild(dt);
-      cap.appendChild(tx);
-      card.appendChild(frame);
-      card.appendChild(cap);
-      photoGrid.appendChild(card);
+  function pbPreload(indices) {
+    if (!pbBook) return;
+    indices.forEach(i => {
+      if (i < 0 || i >= pbBook.pages || pbPreloaded.has(i)) return;
+      pbPreloaded.add(i);
+      const img = new Image();
+      img.src = pbSrc(pbBook, i);
     });
   }
+
+  function pbRender() {
+    if (!pbBook) return;
+    const list = pbVisibleIndices();
+    pbPages.innerHTML = "";
+    pbPages.classList.toggle("is-spread", list.length > 1);
+    pbPages.classList.toggle("is-cover", list.length === 1 && list[0] === 0);
+    list.forEach(idx => {
+      const img = document.createElement("img");
+      img.className = "pb-img";
+      img.src = pbSrc(pbBook, idx);
+      img.alt = pbBook.year + " " + pbBook.title + (idx === 0 ? " 표지" : " " + idx + "페이지");
+      img.decoding = "async";
+      img.draggable = false;
+      pbPages.appendChild(img);
+    });
+    const first = list[0] + 1;
+    const last = list[list.length - 1] + 1;
+    pbIndicator.textContent = (list.length > 1 ? first + "–" + last : String(first)) + " / " + pbBook.pages;
+    pbSlider.min = "1";
+    pbSlider.max = String(pbBook.pages);
+    pbSlider.value = String(first);
+    pbSlider.setAttribute("aria-valuetext", first + " / " + pbBook.pages);
+    pbJump.max = String(pbBook.pages);
+    pbPrev.disabled = list[0] <= 0;
+    pbNext.disabled = list[list.length - 1] >= pbBook.pages - 1;
+
+    // Preload the adjacent pages so the next turn feels instant
+    const pre = [];
+    if (pbSpread) {
+      const spreads = pbSpreads(pbBook);
+      const cur = pbCurrentSpreadIndex();
+      if (spreads[cur + 1]) pre.push.apply(pre, spreads[cur + 1]);
+      if (spreads[cur - 1]) pre.push.apply(pre, spreads[cur - 1]);
+    } else {
+      pre.push(pbIndex + 1, pbIndex + 2, pbIndex - 1);
+    }
+    pbPreload(pre);
+  }
+
+  function pbStep(dir) {
+    if (!pbBook) return;
+    if (pbSpread) {
+      const spreads = pbSpreads(pbBook);
+      const next = pbCurrentSpreadIndex() + dir;
+      if (next < 0 || next >= spreads.length) return;
+      pbIndex = spreads[next][0];
+    } else {
+      const next = pbIndex + dir;
+      if (next < 0 || next >= pbBook.pages) return;
+      pbIndex = next;
+    }
+    pbRender();
+  }
+
+  function pbGoToPage(pageNumber) {
+    if (!pbBook) return;
+    let idx = Math.min(pbBook.pages, Math.max(1, pageNumber)) - 1;
+    if (pbSpread) {
+      const spreads = pbSpreads(pbBook);
+      for (let i = 0; i < spreads.length; i++) {
+        if (spreads[i].indexOf(idx) !== -1) { idx = spreads[i][0]; break; }
+      }
+    }
+    pbIndex = idx;
+    pbRender();
+  }
+
+  function pbApplySpread(on) {
+    pbSpread = !!on;
+    pbToggle.setAttribute("aria-pressed", pbSpread ? "true" : "false");
+  }
+
+  function pbOpen(year) {
+    const book = PHOTOBOOKS[year];
+    if (!book) return;
+    pbBook = book;
+    pbIndex = 0;
+    pbLastOpened = year;
+    pbPreloaded.clear();
+    document.getElementById("pb-v-year").textContent = book.year;
+    document.getElementById("pb-v-title").textContent = book.title;
+    pbApplySpread(pbWideQuery.matches);
+    pbJump.value = "";
+    pbViewer.hidden = false;
+    pbViewer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    pbRender();
+    pbCloseBtn.focus({ preventScroll: true });
+  }
+
+  function pbClose() {
+    if (pbViewer.hidden) return;
+    pbViewer.hidden = true;
+    pbViewer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    pbBook = null;
+    pbPages.innerHTML = "";
+    if (pbLastOpened) {
+      const opener = document.querySelector('.pb-card[data-pb-open="' + pbLastOpened + '"]');
+      if (opener) opener.focus({ preventScroll: true });
+    }
+  }
+
+  document.querySelectorAll(".pb-card[data-pb-open]").forEach(card => {
+    card.addEventListener("click", () => pbOpen(card.dataset.pbOpen));
+  });
+  pbCloseBtn.addEventListener("click", pbClose);
+  pbPrev.addEventListener("click", () => pbStep(-1));
+  pbNext.addEventListener("click", () => pbStep(1));
+
+  pbToggle.addEventListener("click", () => {
+    if (!pbBook) return;
+    pbApplySpread(!pbSpread);
+    // keep the spread that contains the current page
+    if (pbSpread) pbIndex = pbSpreads(pbBook)[pbCurrentSpreadIndex()][0];
+    pbRender();
+  });
+
+  pbSlider.addEventListener("input", () => {
+    const n = parseInt(pbSlider.value, 10);
+    if (!isNaN(n)) pbGoToPage(n);
+  });
+
+  function pbJumpToInput() {
+    const n = parseInt(pbJump.value, 10);
+    if (isNaN(n) || !pbBook) return;
+    pbGoToPage(n);
+    pbJump.value = "";
+  }
+  pbJumpBtn.addEventListener("click", pbJumpToInput);
+  pbJump.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); pbJumpToInput(); }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (pbViewer.hidden || !pbBook) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); pbStep(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); pbStep(-1); }
+    else if (e.key === "Escape") { e.preventDefault(); pbClose(); }
+    else if (e.key === "Home") { e.preventDefault(); pbGoToPage(1); }
+    else if (e.key === "End") { e.preventDefault(); pbGoToPage(pbBook.pages); }
+  });
+
+  pbStage.addEventListener("touchstart", e => {
+    if (!e.touches || e.touches.length !== 1) { pbTouch = null; return; }
+    pbTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+  }, { passive: true });
+
+  pbStage.addEventListener("touchend", e => {
+    if (!pbTouch || !e.changedTouches || !e.changedTouches.length) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - pbTouch.x;
+    const dy = t.clientY - pbTouch.y;
+    const dt = Date.now() - pbTouch.t;
+    pbTouch = null;
+    if (dt > 800) return;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      pbStep(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 
   document.getElementById("btn-close-lb").addEventListener("click", () => lbModal.classList.remove("open"));
   document.getElementById("btn-del-photo").addEventListener("click", () => {
@@ -3344,81 +4016,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       localStorage.removeItem(activePhotoKey);
       activePhotoKey = null;
       lbModal.classList.remove("open");
-      renderPhotos();
     }
   });
 
-  document.querySelectorAll("[data-pfilter]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-pfilter]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      pFilter = btn.dataset.pfilter;
-      renderPhotos();
-    });
-  });
-
-  const photoPickBtn = document.getElementById("btn-pick-photo");
-  if (photoPickBtn && photoInput) {
-    photoPickBtn.addEventListener("click", () => photoInput.click());
-  }
-  if (photoInput) {
-    photoInput.addEventListener("change", () => {
-      if (!photoInput.files || !photoInput.files.length) return;
-      pendingFiles = Array.from(photoInput.files);
-      document.getElementById("photo-batch-count").textContent = String(pendingFiles.length);
-      photoModal.classList.add("open");
-    });
-  }
-  document.getElementById("btn-cancel-photo").addEventListener("click", () => {
-    pendingFiles = [];
-    if (photoInput) photoInput.value = "";
-    photoModal.classList.remove("open");
-  });
-
-  function compressImage(file) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const maxSide = 960;
-          let w = img.width, h = img.height;
-          if (w > maxSide || h > maxSide) {
-            if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
-            else { w = Math.round(w * maxSide / h); h = maxSide; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  document.getElementById("btn-save-photo").addEventListener("click", async () => {
-    const raw = document.getElementById("photo-date-in").value.trim();
-    const cat = document.getElementById("photo-cat-in").value;
-    const parts = raw.split("·").map(s => s.trim());
-    const date = parts[0] || "261219";
-    const caption = parts[1] || raw || "민희 아카이브";
-
-    for (let i = 0; i < pendingFiles.length; i++) {
-      const src = await compressImage(pendingFiles[i]);
-      localStorage.setItem("photo_" + Date.now() + "_" + i, JSON.stringify({
-        src, date, caption, cat, addedAt: Date.now() + i
-      }));
-    }
-    pendingFiles = [];
-    if (photoInput) photoInput.value = "";
-    document.getElementById("photo-date-in").value = "";
-    photoModal.classList.remove("open");
-    renderPhotos();
-  });
-  renderPhotos();
 
   // Home tab: latest fancams (first 4 .vid-card in allVidCards) + archive summary
   const homeVidGrid = document.getElementById("home-vid-grid");
