@@ -20,15 +20,16 @@
   var skipSelf = false;
   try { skipSelf = localStorage.getItem("glitter_skip_gc") === "1"; } catch (e) {}
   var isVip = (qs === '?0917' || qs.indexOf('0917') !== -1 || qs.indexOf('m=1') !== -1);
-  // ?me=1 self-exclusion skips ordinary visits/clicks, but VIP link tests (?0917 / m=1) still count.
-  var skipGc = skipSelf && !isVip;
-  window.__gcVipSession = isVip;
+  var isFamily = (qs === '?welcome' || qs.indexOf('welcome') !== -1 || qs.indexOf('family') !== -1);
+  // ?me=1 self-exclusion skips ordinary visits/clicks, but VIP link tests still count.
+  var skipGc = skipSelf && !isVip && !isFamily;
+  window.__gcVipSession = isVip || isFamily;
   window.__gcSkip = skipGc;
   window.goatcounter = {
     no_onload: skipGc,
-    path: function(p) { return isVip ? '/minhee-vip' : p; }
+    path: function(p) { return isVip ? '/minhee-vip' : (isFamily ? '/family-vip' : p); }
   };
-  if (isVip || me === "1" || me === "0") {
+  if (isVip || isFamily || me === "1" || me === "0") {
     if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
 })();
