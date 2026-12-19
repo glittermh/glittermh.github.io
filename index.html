@@ -1658,7 +1658,10 @@ body:not(.edit-mode) .edit-only {
   background: #fff;
   box-shadow: 0 12px 34px rgba(34, 20, 48, 0.20);
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .pb-blank {
@@ -4045,6 +4048,19 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   pbJumpBtn.addEventListener("click", pbJumpToInput);
   pbJump.addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); pbJumpToInput(); }
+  });
+
+  pbStage.addEventListener("contextmenu", e => e.preventDefault());
+  pbStage.addEventListener("dragstart", e => e.preventDefault());
+  pbPages.addEventListener("contextmenu", e => e.preventDefault());
+  pbPages.addEventListener("dragstart", e => e.preventDefault());
+  document.querySelectorAll("#tab-photos img, #sg-grid img, #goods-grid img, #cafe-grid img").forEach(img => {
+    img.setAttribute("draggable", "false");
+    img.style.webkitTouchCallout = "none";
+    img.style.webkitUserSelect = "none";
+    img.style.userSelect = "none";
+    img.addEventListener("contextmenu", e => e.preventDefault());
+    img.addEventListener("dragstart", e => e.preventDefault());
   });
 
   document.addEventListener("keydown", e => {
