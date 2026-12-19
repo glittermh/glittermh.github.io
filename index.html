@@ -7,6 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<script>
+(function() {
+  var q = location.search;
+  var isVip = (q === '?0917' || q.indexOf('m=1') !== -1);
+  window.goatcounter = {
+    path: function(p) { return isVip ? '/minhee-vip' : p; }
+  };
+  if (isVip && history.replaceState) {
+    history.replaceState(null, '', location.pathname);
+  }
+})();
+</script>
+<script data-goatcounter="https://glittermh.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 /*
   Three things this page could be off the phone:
