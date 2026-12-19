@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Glitter · 민희 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
 <style>
 /*
   Three things this page could be off the phone:
@@ -1769,19 +1772,21 @@ body:not(.edit-mode) .edit-only {
   place-items: center;
 }
 
-.pb-pages.is-spread .pb-page-wrap {
+.pb-pages.is-spread .pb-page-wrap,
+.pb-pages.is-cover-spread .pb-page-wrap {
   max-width: calc(50% - 2px);
 }
 
 .pb-wm {
   position: absolute;
-  right: 7px;
-  bottom: 5px;
-  font-family: "Bodoni Moda", "Pretendard", serif;
-  font-size: 9px;
+  right: 6px;
+  bottom: 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 8px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.56);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
   pointer-events: none;
   user-select: none;
@@ -1789,7 +1794,7 @@ body:not(.edit-mode) .edit-only {
 }
 
 .pb-zoom .pb-wm {
-  right: 11px;
+  right: 10px;
   bottom: 8px;
   font-size: 11px;
 }
@@ -4095,7 +4100,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     }
     pbPages.innerHTML = "";
     pbPages.classList.toggle("is-spread", list.length > 1);
-    pbPages.classList.toggle("is-cover", list.length === 1 && (list[0] === 0 || list[0] === pbBook.pages - 1));
+    const isCoverPage = list.length === 1 && (list[0] === 0 || list[0] === pbBook.pages - 1);
+    pbPages.classList.toggle("is-cover", isCoverPage);
+    pbPages.classList.toggle("is-cover-spread", pbSpread && isCoverPage);
     list.forEach(idx => {
       if (idx === null) {
         const blank = document.createElement("div");
