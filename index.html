@@ -5060,18 +5060,6 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     head.appendChild(dateWrap);
     head.appendChild(metaEl);
     art.appendChild(head);
-    const dayTags = tlGetTags(key);
-    if (dayTags.length) {
-      const tw = document.createElement("div");
-      tw.className = "tl-day-tags";
-      dayTags.forEach(tg => {
-        const sp = document.createElement("span");
-        sp.className = "tl-day-tag";
-        sp.textContent = tg;
-        tw.appendChild(sp);
-      });
-      art.appendChild(tw);
-    }
 
     if (photos.length) {
       const byTweet = new Map();
