@@ -5142,6 +5142,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
                   x.style.width = "auto";
                   x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
                 });
+              } else if (btns.length === 3 && landCount >= 2) {
+                grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
               }
             }
           });
