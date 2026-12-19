@@ -1694,21 +1694,21 @@ body:not(.edit-mode) .edit-only {
 }
 
 @keyframes pbFlipNext {
-  from { transform: perspective(1600px) rotateY(-12deg) translateX(26px); opacity: 0.45; }
-  to   { transform: perspective(1600px) rotateY(0deg) translateX(0); opacity: 1; }
+  from { transform: perspective(1400px) rotateY(-36deg) translateX(46px) scale(0.96); opacity: 0.35; }
+  to   { transform: perspective(1400px) rotateY(0deg) translateX(0) scale(1); opacity: 1; }
 }
 
 @keyframes pbFlipPrev {
-  from { transform: perspective(1600px) rotateY(12deg) translateX(-26px); opacity: 0.45; }
-  to   { transform: perspective(1600px) rotateY(0deg) translateX(0); opacity: 1; }
+  from { transform: perspective(1400px) rotateY(36deg) translateX(-46px) scale(0.96); opacity: 0.35; }
+  to   { transform: perspective(1400px) rotateY(0deg) translateX(0) scale(1); opacity: 1; }
 }
 
 .pb-pages.is-flip-next {
-  animation: pbFlipNext 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: pbFlipNext 0.36s cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 
 .pb-pages.is-flip-prev {
-  animation: pbFlipPrev 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: pbFlipPrev 0.36s cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 
 .pb-zoom {
