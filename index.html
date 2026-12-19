@@ -3483,9 +3483,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   }
   const coverPools = [
     ["[data-home-vfilter='popular'] img", "#vid-grid .vid-card[data-pop] .vid-thumb img"],
-    ["[data-home-filter='sg'] img", "#sg-grid img"],
+    ["[data-home-filter='sg'] img", "#sg-grid img[alt*='메인 포스터']"],
     ["[data-home-filter='goods'] img", "#goods-grid img"],
-    ["[data-home-filter='cafe'] img", "#cafe-grid img"],
+    ["[data-home-filter='cafe'] img", "#cafe-grid img[alt*='메인 포스터']"],
   ];
   coverPools.forEach(([targetSel, poolSel]) => {
     const target = document.querySelector(targetSel);
