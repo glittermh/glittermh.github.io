@@ -5218,7 +5218,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         byTweet.get(p.tw.id).items.push(p);
       });
       const tweetEls = [];
-      byTweet.forEach(entry => {
+      const entries = Array.from(byTweet.values());
+      if (opts.chrono) entries.sort((a, b) => (a.tw.ts || "").localeCompare(b.tw.ts || ""));
+      entries.forEach(entry => {
         const tw = entry.tw;
         const twEl = document.createElement("div");
         twEl.className = "tl-tweet";
@@ -5575,7 +5577,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       calDayBox.appendChild(emp);
       return;
     }
-    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true, ignoreQuery: true }));
+    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true, ignoreQuery: true, chrono: true }));
   }
 
   function tlStepMonth(delta) {
