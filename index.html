@@ -4140,8 +4140,8 @@ body:not(.edit-mode) .edit-only {
     </div>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="연도 선택">
-        <button class="chip" data-tlfilter="all" type="button">전체</button>
-        <button class="chip active" data-tlfilter="2026" type="button">2026</button>
+        <button class="chip active" data-tlfilter="all" type="button">전체</button>
+        <button class="chip" data-tlfilter="2026" type="button">2026</button>
         <button class="chip" data-tlfilter="2025" type="button">2025</button>
         <button class="chip" data-tlfilter="2024" type="button">2024</button>
         <button class="chip" data-tlfilter="2023" type="button">2023</button>
@@ -5060,8 +5060,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const tlCalPrev = document.getElementById("tl-cal-prev");
   const tlCalNext = document.getElementById("tl-cal-next");
   const tlDow = ["일", "월", "화", "수", "목", "금", "토"];
-  let tlFilter = "2026";
-  let tlMonth = "12";
+  let tlFilter = "all";
+  let tlMonth = "all";
   let tlCat = "all";
   let tlQuery = "";
   const tlTagsRaw = (() => {
