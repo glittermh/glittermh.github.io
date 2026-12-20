@@ -2179,8 +2179,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
     <div class="home-sec">
       <div class="home-sec-head">
-        <h2 class="home-sec-title">최근 트위터</h2>
-        <button class="home-more-btn" id="home-more-twitter" type="button">전체 보기 →</button>
+        <h2 class="home-sec-title">랜덤 픽</h2>
+        <button class="home-more-btn" id="home-reroll-twitter" type="button">↻ 다시 뽑기</button>
       </div>
       <div id="home-tw-grid" class="twgrid"></div>
     </div>
@@ -3735,19 +3735,49 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
   /* ---------- Home ---------- */
   const homeFlat = [];
-  function renderHomeTweets() {
+  let homeTwPickIds = [];
+  function shuffleInPlace(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  /* home 랜덤 픽: 삭제되지 않은 🎞·💖·🐶 트윗 중 사진·영상이 있는 것만 */
+  function homeTwEligible() {
+    return TW_DATA.filter(tw => tw && !tw.isDeleted && tweetCat(tw) !== "🗑" && (tweetHasPhoto(tw) || tweetHasVideo(tw)));
+  }
+  function renderHomeTweets(force) {
     const homeTwGrid = $("#home-tw-grid");
     if (!homeTwGrid) return;
+    const eligible = homeTwEligible();
+    const byId = new Map(eligible.map(tw => [String(tw.id), tw]));
+    /* applyOverrides()가 페이지 로드 직후·override 응답 후 두 번 불려도
+       이미 뽑아 둔 6개가 아직 유효하면 그대로 둔다 (다시 뽑기는 force=true) */
+    if (!force && homeTwPickIds.length && homeTwGrid.children.length === homeTwPickIds.length &&
+        homeTwPickIds.every(id => byId.has(id))) {
+      return;
+    }
     homeFlat.length = 0;
     homeTwGrid.innerHTML = "";
-    TW_DATA.filter(tw => !tw.isDeleted && (tweetHasPhoto(tw) || tweetHasVideo(tw))).slice(0, 6)
-      .forEach(tw => homeTwGrid.appendChild(buildTwCard(tw, homeFlat)));
+    if (!eligible.length) { homeTwPickIds = []; return; }
+    const prevSet = homeTwPickIds.slice().sort().join(",");
+    let picked = null;
+    for (let attempt = 0; attempt < 12; attempt++) {
+      picked = shuffleInPlace(eligible.slice()).slice(0, 6);
+      const setKey = picked.map(tw => String(tw.id)).sort().join(",");
+      if (eligible.length <= 6 || setKey !== prevSet) break;
+    }
+    homeTwPickIds = picked.map(tw => String(tw.id));
+    picked.forEach(tw => homeTwGrid.appendChild(buildTwCard(tw, homeFlat)));
   }
 
   /* ---------- Home: N년 전 오늘의 강바 (정확히 같은 월·일 기록이 있는 과거 연도만) ---------- */
   const homeOtdSec = $("#home-otd");
   const homeOtdTitle = $("#home-otd-title");
   const homeOtdList = $("#home-otd-list");
+  /* 날짜별로 이번 방문에서 뽑아 둔 항목 키 (applyOverrides 재렌더링 때 같은 항목 유지) */
+  const homeOtdPick = new Map();
 
   function homeOtdOpen(key) {
     tlCalState.y = Number(key.slice(0, 4));
@@ -3790,30 +3820,41 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       const ago = curYear - Number(yStr);
       if (years.indexOf(ago) === -1) years.push(ago);
 
-      let thumb = "";
-      let snippet = "";
-      for (let i = 0; i < tws.length; i++) {
-        const photos = tws[i].m || [];
-        if (photos.length) { thumb = photos[0]; break; }
-      }
-      if (!thumb) {
-        for (let i = 0; i < tws.length; i++) {
-          const vids = tws[i].v || [];
-          if (vids.length) { thumb = vids[0].e ? vids[0].p : TW_BASE + vids[0].p; break; }
+      /* 그날의 🎞·💖 트윗과 유튜브 영상 중 하나를 무작위로 골라
+         그 항목의 썸네일과 문구를 함께 보여 준다 */
+      const cands = [];
+      tws.forEach(tw => {
+        const photos = tw.m || [];
+        const vids = tw.v || [];
+        let twThumb = "";
+        if (photos.length) twThumb = photos[0];
+        else if (vids.length) twThumb = vids[0].e ? vids[0].p : TW_BASE + vids[0].p;
+        const twText = tw.t ? String(tw.t).replace(/\s+/g, " ").trim() : "";
+        if (!twThumb && !twText) return;
+        cands.push({ key: "tw:" + tw.id, thumb: twThumb, snippet: twText });
+      });
+      ytv.forEach((cardEl, idx) => {
+        const im = cardEl.querySelector("img");
+        const titleEl = cardEl.querySelector(".vid-title");
+        const subEl = cardEl.querySelector(".vid-sub");
+        const vidText = [titleEl ? titleEl.textContent.trim() : "", subEl ? subEl.textContent.trim() : ""].filter(Boolean).join(" · ");
+        const vidThumb = im ? (im.getAttribute("src") || "") : "";
+        if (!vidThumb && !vidText) return;
+        cands.push({ key: "yt:" + (cardEl.getAttribute("href") || idx), thumb: vidThumb, snippet: vidText });
+      });
+      let picked = null;
+      const prevPick = homeOtdPick.get(key);
+      if (prevPick) {
+        for (let i = 0; i < cands.length; i++) {
+          if (cands[i].key === prevPick) { picked = cands[i]; break; }
         }
       }
-      if (!thumb && ytv.length) {
-        const im = ytv[0].querySelector("img");
-        if (im) thumb = im.getAttribute("src") || "";
+      if (!picked && cands.length) {
+        picked = cands[Math.floor(Math.random() * cands.length)];
+        homeOtdPick.set(key, picked.key);
       }
-      for (let i = 0; i < tws.length; i++) {
-        if (tws[i].t) { snippet = String(tws[i].t).replace(/\s+/g, " ").trim(); break; }
-      }
-      if (!snippet && ytv.length) {
-        const titleEl = ytv[0].querySelector(".vid-title");
-        const subEl = ytv[0].querySelector(".vid-sub");
-        snippet = [titleEl ? titleEl.textContent.trim() : "", subEl ? subEl.textContent.trim() : ""].filter(Boolean).join(" · ");
-      }
+      const thumb = picked ? picked.thumb : "";
+      const snippet = picked ? picked.snippet : "";
 
       const card = document.createElement("button");
       card.type = "button";
@@ -3898,8 +3939,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         if (btn) openViewer(homeFlat, Number(btn.dataset.flat));
       });
     }
-    const homeMoreTwitter = $("#home-more-twitter");
-    if (homeMoreTwitter) homeMoreTwitter.addEventListener("click", () => homeGo("twitter"));
+    const homeRerollTwitter = $("#home-reroll-twitter");
+    if (homeRerollTwitter) homeRerollTwitter.addEventListener("click", () => renderHomeTweets(true));
     $$("[data-home-go]").forEach(btn => btn.addEventListener("click", () => {
       homeGo(btn.dataset.homeGo, { vfilter: btn.dataset.homeVfilter || null });
     }));
