@@ -2769,14 +2769,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     dateEl.className = "tw-date";
     dateEl.textContent = shortDate(tw.d);
     metaL.appendChild(dateEl);
-    const cardOvDate = overrides.date[String(tw.id)];
-    if (cardOvDate && /^\d{4}-\d{2}-\d{2}$/.test(cardOvDate)) {
-      const pill = document.createElement("span");
-      pill.className = "tw-cal-pill";
-      pill.textContent = "📅 " + shortDate(cardOvDate.replace(/-/g, ""));
-      pill.setAttribute("aria-label", "달력 날짜 " + fmtDate(cardOvDate.replace(/-/g, "")) + "로 수정됨");
-      metaL.appendChild(pill);
-    }
     meta.appendChild(metaL);
     const lnk = document.createElement("a");
     lnk.className = "tw-src";
@@ -3197,14 +3189,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     txt.className = "tl-tweet-text";
     txt.textContent = tw.t || fmtDate(key);
     tHead.appendChild(txt);
-    const dayOvDate = overrides.date[String(tw.id)];
-    if (dayOvDate && /^\d{4}-\d{2}-\d{2}$/.test(dayOvDate)) {
-      const pill = document.createElement("span");
-      pill.className = "tw-cal-pill";
-      pill.textContent = "📅 " + shortDate(dayOvDate.replace(/-/g, ""));
-      pill.setAttribute("aria-label", "달력 날짜 " + fmtDate(dayOvDate.replace(/-/g, "")) + "로 수정됨");
-      tHead.appendChild(pill);
-    }
     const lnk = document.createElement("a");
     lnk.className = "tl-tweet-link";
     lnk.href = tw.u;
