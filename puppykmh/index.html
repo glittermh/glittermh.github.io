@@ -1417,14 +1417,48 @@ html, body {
 }
 
 .gl-day .tl-tweet {
-  background: var(--gl-pink-soft);
-  border-color: var(--gl-pink-border);
-  margin-bottom: 10px;
-  padding: 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 14px;
+  padding: 0;
 }
 
 .gl-day .tl-tweet:last-child {
   margin-bottom: 0;
+}
+
+.gl-day .tl-tweets-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.gl-day .tl-tweets-pair:last-child {
+  margin-bottom: 0;
+}
+
+.gl-day .tl-tweets-pair .tl-tweet {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.gl-day .tl-tweets-pair .tl-photos {
+  gap: 4px;
+  margin-top: auto;
+}
+
+.gl-day .tl-photos.n1 {
+  grid-template-columns: minmax(0, 140px);
+}
+
+.gl-day .tl-photos.n1 .tl-photo {
+  aspect-ratio: 2 / 3;
 }
 
 .gl-day .tl-tweet-link {
@@ -3267,7 +3301,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         lab.className = "gl-label";
         lab.textContent = "트위터";
         body.appendChild(lab);
-        photoTws.forEach(t => {
+        const buildGlRow = t => {
           const row = document.createElement("div");
           row.className = "tl-tweet gl-tweet";
           const rh = document.createElement("div");
@@ -3305,8 +3339,22 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
             grid.appendChild(b);
           });
           row.appendChild(grid);
-          body.appendChild(row);
-        });
+          return row;
+        };
+        for (let idx = 0; idx < photoTws.length; idx++) {
+          const cur = photoTws[idx];
+          const nxt = photoTws[idx + 1];
+          if (cur.m.length === 2 && nxt && nxt.m.length === 2) {
+            const pair = document.createElement("div");
+            pair.className = "tl-tweets-pair";
+            pair.appendChild(buildGlRow(cur));
+            pair.appendChild(buildGlRow(nxt));
+            body.appendChild(pair);
+            idx++;
+          } else {
+            body.appendChild(buildGlRow(cur));
+          }
+        }
       }
       if (vids.length) {
         const lab = document.createElement("div");
