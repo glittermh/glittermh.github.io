@@ -3184,6 +3184,88 @@ body:not(.edit-mode) .edit-only {
   white-space: nowrap;
 }
 
+/* ===== Likes (🤍 → 💖, 1 heart per browser) ===== */
+.like-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-sub);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.like-pill[hidden] { display: none; }
+.like-pill .like-heart {
+  font-size: 12px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+.like-pill .like-count {
+  font-variant-numeric: tabular-nums;
+}
+.like-pill:active:not(:disabled) { transform: scale(0.94); }
+.like-pill.is-liked, .like-pill:disabled { cursor: default; }
+.like-pill.is-liked {
+  background: var(--accent-soft);
+  border-color: rgba(242, 125, 169, 0.45);
+  color: var(--accent);
+}
+.like-pill.is-pop {
+  animation: likePop 0.46s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes likePop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.24); }
+  68% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.like-hero {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+}
+.like-sm {
+  min-height: 22px;
+  padding: 2px 7px;
+  gap: 3px;
+  font-size: 10px;
+}
+.like-sm .like-heart { font-size: 11px; }
+/* leave room so the hero pill never sits on the hero-code line */
+.hero-code { padding-right: 52px; }
+.twvid-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+/* viewer sits on a dark backdrop */
+.tw-viewer .like-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+.tw-viewer .like-pill.is-liked {
+  background: rgba(247, 154, 192, 0.28);
+  border-color: rgba(247, 154, 192, 0.6);
+  color: #FFC0D8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .like-pill.is-pop { animation: none; }
+}
+
 /* Accounts modal */
 .acc-sheet {
   max-width: 560px;
@@ -3462,6 +3544,7 @@ body:not(.edit-mode) .edit-only {
 <body>
 <div class="wrap">
   <header class="hero">
+    <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="home" aria-label="홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
     <div class="hero-top">
       <div class="hero-avatar">
         <img src="profile.jpg?v=yt" alt="Glitter 프로필">
@@ -5597,6 +5680,7 @@ body:not(.edit-mode) .edit-only {
   <div class="tw-viewer-bottom">
     <div class="tw-viewer-cap" id="tw-viewer-cap"></div>
     <div class="tw-viewer-side">
+      <button id="tw-viewer-like" class="like-pill like-sm" type="button" hidden aria-label="사진에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
       <span class="tw-viewer-count" id="tw-viewer-count"></span>
       <a class="tw-viewer-src" id="tw-viewer-src" href="#" target="_blank" rel="noopener">트윗 ↗</a>
     </div>
@@ -5613,6 +5697,120 @@ body:not(.edit-mode) .edit-only {
 const tabBtns = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".panel");
   const savedTab = sessionStorage.getItem("glitter_tab") || "home";
+
+  // ---- 🤍 Likes (Cloudflare Worker + KV, 1 heart per browser) ----
+  const LIKE_API = "https://glitter-likes.glittermh.workers.dev";
+  const LIKE_STORE_KEY = "glitter_liked_v1";
+  const LIKE_KEY_RE = /^(home|p:[A-Za-z0-9_.-]{1,64}|v:[A-Za-z0-9_.-]{1,64})$/;
+  const likeCounts = Object.create(null);
+  const likePending = Object.create(null);
+  const likeLiked = (function () {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LIKE_STORE_KEY) || "{}");
+      return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+    } catch (_) { return {}; }
+  })();
+  function likeSaveLiked() {
+    try { localStorage.setItem(LIKE_STORE_KEY, JSON.stringify(likeLiked)); } catch (_) {}
+  }
+  function likeIsLiked(key) {
+    return Object.prototype.hasOwnProperty.call(likeLiked, key);
+  }
+  function likeStemKey(prefix, src) {
+    if (!src) return null;
+    const m = /(?:^|\/)([^\/]+)\.[A-Za-z0-9]+(?:\?.*)?$/.exec(String(src));
+    if (!m) return null;
+    const key = prefix + m[1];
+    return LIKE_KEY_RE.test(key) ? key : null;
+  }
+  function twPhotoLikeKey(it) {
+    if (!it || !it.src || String(it.src).indexOf("tw-photos/") !== 0) return null;
+    return likeStemKey("p:", it.src);
+  }
+  function twVidLikeKey(vid) {
+    return vid ? likeStemKey("v:", vid.v) : null;
+  }
+  function likeRender(btn) {
+    if (!btn || !btn.dataset) return;
+    const key = btn.dataset.likeKey;
+    if (!key) return;
+    const liked = likeIsLiked(key);
+    const count = Number(likeCounts[key]) || 0;
+    btn.classList.toggle("is-liked", liked);
+    btn.disabled = liked;
+    btn.setAttribute("aria-pressed", liked ? "true" : "false");
+    btn.setAttribute("aria-label", (liked ? "하트 보냄" : "하트 보내기") + " · " + count + "개");
+    const h = btn.querySelector(".like-heart");
+    const c = btn.querySelector(".like-count");
+    if (h) h.textContent = liked ? "💖" : "🤍";
+    if (c) c.textContent = String(count);
+  }
+  function likeFetchCounts(keys) {
+    const uniq = Array.from(new Set((keys || []).filter(k => typeof k === "string" && LIKE_KEY_RE.test(k))));
+    if (!uniq.length) return;
+    for (let i = 0; i < uniq.length; i += 60) {
+      const chunk = uniq.slice(i, i + 60);
+      fetch(LIKE_API + "/counts?keys=" + encodeURIComponent(chunk.join(",")))
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (!data || typeof data !== "object") return;
+          Object.keys(data).forEach(k => {
+            if (likePending[k]) return;
+            const n = parseInt(data[k], 10);
+            if (Number.isFinite(n) && n >= 0) likeCounts[k] = n;
+          });
+          document.querySelectorAll(".like-pill[data-like-key]").forEach(likeRender);
+        })
+        .catch(() => {});
+    }
+  }
+  function likeTap(btn) {
+    const key = btn && btn.dataset ? btn.dataset.likeKey : null;
+    if (!key || !LIKE_KEY_RE.test(key) || likeIsLiked(key) || likePending[key]) return;
+    const prevCount = Number(likeCounts[key]) || 0;
+    likeLiked[key] = Date.now();
+    likeSaveLiked();
+    likePending[key] = true;
+    likeCounts[key] = prevCount + 1;
+    likeRender(btn);
+    btn.classList.remove("is-pop");
+    void btn.offsetWidth;
+    btn.classList.add("is-pop");
+    setTimeout(() => btn.classList.remove("is-pop"), 650);
+    trackEvent("click/like/" + (key === "home" ? "home" : key.slice(0, 1)));
+    fetch(LIKE_API + "/like", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: key })
+    }).then(res => {
+      if (!res.ok) throw new Error("like " + res.status);
+      return res.json();
+    }).then(data => {
+      likePending[key] = false;
+      const n = data ? parseInt(data.count, 10) : NaN;
+      if (Number.isFinite(n) && n >= 0) likeCounts[key] = n;
+      document.querySelectorAll('.like-pill[data-like-key="' + key + '"]').forEach(likeRender);
+    }).catch(() => {
+      likePending[key] = false;
+      delete likeLiked[key];
+      likeSaveLiked();
+      likeCounts[key] = prevCount;
+      document.querySelectorAll('.like-pill[data-like-key="' + key + '"]').forEach(likeRender);
+    });
+  }
+  document.addEventListener("click", e => {
+    const btn = e.target && e.target.closest ? e.target.closest(".like-pill") : null;
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    likeTap(btn);
+  }, true);
+  (function initHomeLike() {
+    const homeBtn = document.getElementById("home-like-btn");
+    if (!homeBtn) return;
+    likeRender(homeBtn);
+    likeFetchCounts(["home"]);
+  })();
 
   // GoatCounter click events (safe no-op if the counter script is unavailable)
   function trackEvent(path) {
@@ -5756,7 +5954,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }
 
-  function buildTwVidCard(entry, vid) {
+  function buildTwVidCard(entry, vid, opts) {
     const card = document.createElement("article");
     card.className = "twvid-card";
     const media = document.createElement("div");
@@ -5835,7 +6033,23 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     lnk.rel = "noopener";
     lnk.setAttribute("aria-label", "원본 트윗 보기");
     lnk.textContent = "트윗 ↗";
-    meta.appendChild(lnk);
+    const vidLikeKey = (opts && opts.withLike) ? twVidLikeKey(vid) : null;
+    if (vidLikeKey) {
+      const right = document.createElement("span");
+      right.className = "twvid-meta-right";
+      const likeBtn = document.createElement("button");
+      likeBtn.type = "button";
+      likeBtn.className = "like-pill like-sm";
+      likeBtn.dataset.likeKey = vidLikeKey;
+      likeBtn.setAttribute("aria-label", "영상에 하트 보내기");
+      likeBtn.innerHTML = '<span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span>';
+      likeBtn.addEventListener("click", e => { e.stopPropagation(); });
+      right.appendChild(likeBtn);
+      right.appendChild(lnk);
+      meta.appendChild(right);
+    } else {
+      meta.appendChild(lnk);
+    }
     body.appendChild(meta);
     const p = document.createElement("p");
     p.className = "twvid-text";
@@ -5878,7 +6092,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       return;
     }
     const shown = Math.min(list.length, twvidLimit);
-    list.slice(0, shown).forEach(x => twvidGrid.appendChild(buildTwVidCard(x.entry, x.vid)));
+    const shownItems = list.slice(0, shown);
+    shownItems.forEach(x => twvidGrid.appendChild(buildTwVidCard(x.entry, x.vid, { withLike: true })));
+    const likeKeys = [];
+    twvidGrid.querySelectorAll(".like-pill[data-like-key]").forEach(btn => {
+      likeRender(btn);
+      likeKeys.push(btn.dataset.likeKey);
+    });
+    likeFetchCounts(likeKeys);
     if (list.length > shown) {
       const moreBtn = document.createElement("button");
       moreBtn.type = "button";
@@ -6743,6 +6964,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const twViewerPrev = document.getElementById("tw-viewer-prev");
   const twViewerNext = document.getElementById("tw-viewer-next");
   const twViewerClose = document.getElementById("tw-viewer-close");
+  const twViewerLike = document.getElementById("tw-viewer-like");
   let twViewerIndex = -1;
   let twTouch = null;
 
@@ -6762,6 +6984,24 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     [twViewerIndex + 1, twViewerIndex - 1].forEach(i => {
       if (twFlat[i]) { const im = new Image(); im.src = twFlat[i].src; }
     });
+    const likeKey = twPhotoLikeKey(it);
+    if (twViewerLike) {
+      if (likeKey) {
+        twViewerLike.hidden = false;
+        twViewerLike.dataset.likeKey = likeKey;
+        likeRender(twViewerLike);
+      } else {
+        twViewerLike.hidden = true;
+        delete twViewerLike.dataset.likeKey;
+      }
+    }
+    const nearKeys = [];
+    for (let d = -2; d <= 2; d++) {
+      const near = twFlat[twViewerIndex + d];
+      const k = near ? twPhotoLikeKey(near) : null;
+      if (k) nearKeys.push(k);
+    }
+    likeFetchCounts(nearKeys);
   }
 
   function openTwViewer(idx) {
