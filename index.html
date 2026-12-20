@@ -5390,6 +5390,22 @@ const tabBtns = document.querySelectorAll(".tab-btn");
                 x.style.width = "auto";
                 x.style.aspectRatio = r > 1.05 ? "3 / 2" : "2 / 3";
               });
+            } else if (btns.length === 3 && lands.length === 2) {
+              grid.dataset.packed = "1";
+              grid.style.display = "grid";
+              grid.style.gridTemplateColumns = "8fr 9fr";
+              grid.style.gap = "6px";
+              grid.style.alignItems = "stretch";
+              const p = ports[0];
+              p.style.gridColumn = "1";
+              p.style.gridRow = "1 / 3";
+              p.style.height = "100%";
+              p.style.aspectRatio = "auto";
+              lands.forEach((x, idx) => {
+                x.style.gridColumn = "2";
+                x.style.gridRow = String(idx + 1);
+                x.style.aspectRatio = "3 / 2";
+              });
             } else if (btns.length === 4) {
               grid.dataset.packed = "1";
               grid.style.display = "flex";
