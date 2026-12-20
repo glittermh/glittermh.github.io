@@ -5709,8 +5709,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       .filter(k => {
         if (q) return tlMatchesQuery(k, q);
         if (tlFilter !== "all" && k.slice(0, 4) !== tlFilter) return false;
-        if (tlCat !== "all") return tlGetTags(k).indexOf(tlCat) !== -1;
         if (tlFilter !== "all" && tlMonth !== "all" && k.slice(4, 6) !== tlMonth) return false;
+        if (tlCat !== "all") {
+          const hasMatchingTweet = (tlPhotos.get(k) || []).some(p => p.tw && twGetCats(p.tw).indexOf(tlCat) !== -1);
+          if (!hasMatchingTweet) return false;
+        }
         return true;
       })
       .sort((a, b) => Number(b) - Number(a));
