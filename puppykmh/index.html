@@ -1099,6 +1099,15 @@ html, body {
   box-shadow: var(--shadow);
 }
 
+.tw-card.is-wide { grid-column: 1 / -1; }
+
+.tw-media-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--border);
+}
+
 .tw-media {
   position: relative;
   display: block;
@@ -2756,6 +2765,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     card.dataset.id = tw.id;
     const photos = tw.m || [];
     const vids = tw.v || [];
+    const mediaBlocks = [];
     if (photos.length) {
       const flatStart = flat ? flat.length : -1;
       if (flat) {
@@ -2781,9 +2791,18 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         badge.textContent = "1/" + photos.length;
         btn.appendChild(badge);
       }
-      card.appendChild(btn);
+      mediaBlocks.push(btn);
     }
-    vids.forEach(v => card.appendChild(buildTwVidBlock(tw, v)));
+    vids.forEach(v => mediaBlocks.push(buildTwVidBlock(tw, v)));
+    if (mediaBlocks.length >= 2) {
+      card.classList.add("is-wide");
+      const pair = document.createElement("div");
+      pair.className = "tw-media-pair";
+      mediaBlocks.forEach(el => pair.appendChild(el));
+      card.appendChild(pair);
+    } else if (mediaBlocks.length === 1) {
+      card.appendChild(mediaBlocks[0]);
+    }
     const body = document.createElement("div");
     body.className = "tw-body";
     const meta = document.createElement("div");
