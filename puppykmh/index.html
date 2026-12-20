@@ -3796,7 +3796,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       b.className = "tw-admin-cat" + (c === cur ? " active" : "");
       b.dataset.cat = c;
       b.textContent = (c === "🎞" || c === "🗑") ? (c + "\uFE0F") : c;
-      b.setAttribute("aria-label", CAT_NAMES[c] + "로 이동");
+      b.setAttribute("aria-label", "분류: " + CAT_NAMES[c]);
       b.setAttribute("aria-pressed", c === cur ? "true" : "false");
       bar.appendChild(b);
     });
