@@ -5108,10 +5108,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       .forEach(x => grid.appendChild(x.card));
   })();
 
-  // Static video year filter + pagination (20 per page = 10x2)
+  // Static video year filter + "더 보기" pagination (20 per batch = 10x2)
   const VID_PAGE_SIZE = 20;
   let vFilter = "all";
-  let vPage = 1;
+  let vLimit = VID_PAGE_SIZE;
   const allVidCards = Array.from(document.querySelectorAll("#vid-grid .vid-card"));
   const vidGrid = document.getElementById("vid-grid");
   const vidPager = document.getElementById("vid-pager");
@@ -5142,51 +5142,21 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       vidDomOrder = "orig";
     }
 
-    const totalPages = Math.max(1, Math.ceil(filtered.length / VID_PAGE_SIZE));
-    if (vPage > totalPages) vPage = totalPages;
-    const start = (vPage - 1) * VID_PAGE_SIZE;
-    const end = start + VID_PAGE_SIZE;
-
+    const shown = Math.min(filtered.length, vLimit);
     allVidCards.forEach(card => { card.style.display = "none"; });
-    filtered.slice(start, end).forEach(card => { card.style.display = ""; });
+    filtered.slice(0, shown).forEach(card => { card.style.display = ""; });
 
     vidPager.innerHTML = "";
-    if (totalPages > 1) {
-      const prevBtn = document.createElement("button");
-      prevBtn.type = "button";
-      prevBtn.className = "pager-btn";
-      prevBtn.textContent = "이전";
-      prevBtn.disabled = vPage === 1;
-      prevBtn.addEventListener("click", () => {
-        if (vPage > 1) { vPage--; renderVideos(true); }
+    if (filtered.length > shown) {
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "pager-btn";
+      moreBtn.textContent = "더 보기 (" + shown + " / " + filtered.length + ")";
+      moreBtn.addEventListener("click", () => {
+        vLimit += VID_PAGE_SIZE;
+        renderVideos();
       });
-      vidPager.appendChild(prevBtn);
-
-      for (let i = 1; i <= totalPages; i++) {
-        const pBtn = document.createElement("button");
-        pBtn.type = "button";
-        pBtn.className = "pager-btn" + (i === vPage ? " active" : "");
-        pBtn.textContent = String(i);
-        pBtn.addEventListener("click", () => {
-          if (vPage !== i) { vPage = i; renderVideos(true); }
-        });
-        vidPager.appendChild(pBtn);
-      }
-
-      const nextBtn = document.createElement("button");
-      nextBtn.type = "button";
-      nextBtn.className = "pager-btn";
-      nextBtn.textContent = "다음";
-      nextBtn.disabled = vPage === totalPages;
-      nextBtn.addEventListener("click", () => {
-        if (vPage < totalPages) { vPage++; renderVideos(true); }
-      });
-      vidPager.appendChild(nextBtn);
-    }
-
-    if (scrollToTop) {
-      const vidSection = document.getElementById("tab-videos");
-      if (vidSection) vidSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      vidPager.appendChild(moreBtn);
     }
   }
 
@@ -5195,11 +5165,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       vFilter = btn.dataset.vfilter;
-      vPage = 1;
-      renderVideos(false);
+      vLimit = VID_PAGE_SIZE;
+      renderVideos();
     });
   });
-  renderVideos(false);
+  renderVideos();
 
   // ---- 🗓️ Timeline: date-grouped Twitter photos + YouTube fancams ----
   const TW_DATA = (function () {
@@ -5708,8 +5678,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   }
 
-  function renderTimeline() {
+  const TL_PAGE_SIZE = 20;
+  let tlLimit = TL_PAGE_SIZE;
+
+  function renderTimeline(keepLimit) {
     if (!tlList) return;
+    if (!keepLimit) tlLimit = TL_PAGE_SIZE;
     tlList.innerHTML = "";
     if (tlFilter === "hot") {
       renderHotTimeline();
@@ -5734,8 +5708,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       tlList.appendChild(emp);
       return;
     }
+    const shown = Math.min(keys.length, tlLimit);
     let lastMonth = "";
-    keys.forEach(k => {
+    keys.slice(0, shown).forEach(k => {
       const ym = k.slice(0, 6);
       if (ym !== lastMonth) {
         const mh = document.createElement("div");
@@ -5746,17 +5721,25 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
       tlList.appendChild(tlBuildDay(k, { showVideos: false }));
     });
+    if (keys.length > shown) {
+      const pager = document.createElement("div");
+      pager.className = "pager";
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "pager-btn";
+      moreBtn.textContent = "더 보기 (" + shown + " / " + keys.length + "일)";
+      moreBtn.addEventListener("click", () => {
+        tlLimit += TL_PAGE_SIZE;
+        renderTimeline(true);
+      });
+      pager.appendChild(moreBtn);
+      tlList.appendChild(pager);
+    }
   }
 
   function setTimelineFilter(val, shouldTrack) {
     tlFilter = val;
-    if (val === "all" || val === "hot") {
-      tlMonth = "all";
-    } else {
-      let maxKey = 0;
-      tlAllKeys.forEach(k => { if (k.slice(0, 4) === val) maxKey = Math.max(maxKey, Number(k)); });
-      tlMonth = maxKey ? String(maxKey).slice(4, 6) : "all";
-    }
+    tlMonth = "all";
     document.querySelectorAll("[data-tlfilter]").forEach(b => {
       b.classList.toggle("active", b.dataset.tlfilter === val);
     });
