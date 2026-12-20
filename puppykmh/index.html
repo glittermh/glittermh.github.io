@@ -975,7 +975,8 @@ html, body {
 
 .tl-photos.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tl-photos.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tl-photos.n1 { grid-template-columns: minmax(0, 150px); }
+.tl-photos.n1 { grid-template-columns: minmax(0, 1fr); }
+.tl-photos.n1 .tl-photo { aspect-ratio: 4 / 3; }
 
 @media (min-width: 700px) {
   .tl-photos.n2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -989,7 +990,7 @@ html, body {
   aspect-ratio: 2 / 3;
   padding: 0;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--bg-soft);
   cursor: zoom-in;
@@ -1038,6 +1039,19 @@ html, body {
   gap: 8px;
   margin-top: 8px;
   max-width: 480px;
+}
+
+.tl-tweet-vids.n1 {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+}
+
+.tl-tweet-vids .tw-vmedia {
+  border-radius: 14px;
+}
+
+.tl-tweet-vids.n1 .tw-vmedia {
+  aspect-ratio: 1 / 1;
 }
 
 /* ===== Twitter cards ===== */
@@ -3225,7 +3239,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     const vids = tw.v || [];
     if (vids.length) {
       const vg = document.createElement("div");
-      vg.className = "tl-tweet-vids";
+      vg.className = vids.length === 1 ? "tl-tweet-vids n1" : "tl-tweet-vids";
       vids.forEach(v => vg.appendChild(buildTwVidBlock(tw, v)));
       twEl.appendChild(vg);
     }
