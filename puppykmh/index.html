@@ -2113,7 +2113,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       </div>
     </div>
     <div class="gl-toggle-row" role="group" aria-label="달력 보기 방식">
-      <button id="btn-glitter-toggle" class="chip" type="button" aria-pressed="false">🐶 강바만 보기</button>
+      <button id="btn-glitter-toggle" class="chip" type="button" aria-pressed="false">💖 Glitter 같이 보기</button>
     </div>
     <div id="cal-day-box" class="tl-list"></div>
   </section>
@@ -3465,10 +3465,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   const glToggleBtn = $("#btn-glitter-toggle");
   function syncGlToggle() {
     if (!glToggleBtn) return;
-    glToggleBtn.classList.toggle("gl-chip", glOverlayOn);
-    glToggleBtn.classList.toggle("active", glOverlayOn);
+    glToggleBtn.classList.toggle("gl-chip", !glOverlayOn);
+    glToggleBtn.classList.remove("active");
     glToggleBtn.setAttribute("aria-pressed", glOverlayOn ? "true" : "false");
-    glToggleBtn.textContent = glOverlayOn ? "💖 Glitter 같이 보기" : "🐶 강바만 보기";
+    glToggleBtn.textContent = glOverlayOn ? "🐶 강바만 보기" : "💖 Glitter 같이 보기";
   }
   function setGlOverlay(next) {
     if (glOverlayOn === next) return;
