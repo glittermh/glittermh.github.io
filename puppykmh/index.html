@@ -1337,10 +1337,14 @@ html, body {
 
 .tw-hot-stat {
   font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--gl-pink-strong);
   white-space: nowrap;
+}
+
+.tw-card.is-hot .tw-meta-l {
+  gap: 4px;
 }
 
 .tw-src {
@@ -2880,6 +2884,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     const card = document.createElement("article");
     card.className = "tw-card";
     card.dataset.id = tw.id;
+    if (opts && typeof opts.hotFav === "number") card.classList.add("is-hot");
     const photos = tw.m || [];
     const vids = tw.v || [];
     const mediaBlocks = [];
