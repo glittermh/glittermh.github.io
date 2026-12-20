@@ -4521,12 +4521,10 @@ body:not(.edit-mode) .edit-only {
 
   <!-- TAB 4: 프로젝트 -->
   <section id="tab-notices" class="panel">
-    <div class="toolbar">
-      <div class="chips">
-        <button class="chip active" data-nfilter="sg" type="button">시즌그리팅</button>
-        <button class="chip" data-nfilter="goods" type="button">우치와·슬로건</button>
-        <button class="chip" data-nfilter="cafe" type="button">생일카페</button>
-      </div>
+    <div class="photo-subtabs" role="tablist" aria-label="프로젝트 분류">
+      <button class="photo-subtab active" data-nfilter="sg" type="button">시즌그리팅</button>
+      <button class="photo-subtab" data-nfilter="goods" type="button">우치와·슬로건</button>
+      <button class="photo-subtab" data-nfilter="cafe" type="button">생일카페</button>
     </div>
     <div id="notice-stack" class="notice-stack">
       <div class="sg-section notice-card" data-ncat="sg">
