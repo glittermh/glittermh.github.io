@@ -2611,7 +2611,7 @@ body:not(.edit-mode) .edit-only {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 10px;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 12px;
 }
 .tl-tweets-pair:last-child {
@@ -2620,9 +2620,13 @@ body:not(.edit-mode) .edit-only {
 .tl-tweets-pair .tl-tweet {
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .tl-tweets-pair .tl-photos {
   gap: 4px;
+  margin-top: auto;
 }
 
 .tl-photo {
