@@ -1017,19 +1017,46 @@ html, body {
 }
 
 .tl-tweets-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  align-items: start;
+  display: block;
 }
 
 .tl-tweet {
-  margin-bottom: 0;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 8px;
+  margin-bottom: 14px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
   min-width: 0;
+}
+
+.tl-tweet:last-child {
+  margin-bottom: 0;
+}
+
+.tl-tweets-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.tl-tweets-pair:last-child {
+  margin-bottom: 0;
+}
+
+.tl-tweets-pair .tl-tweet {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tl-tweets-pair .tl-photos,
+.tl-tweets-pair .tl-tweet-vids {
+  gap: 4px;
+  margin-top: auto;
 }
 
 .tl-tweet.is-wide {
@@ -3547,7 +3574,37 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     if (tws.length) {
       const twGrid = document.createElement("div");
       twGrid.className = "tl-tweets-grid";
-      tws.forEach(tw => twGrid.appendChild(buildDayTweet(tw, key)));
+      const used = new Set();
+      for (let i = 0; i < tws.length; i++) {
+        if (used.has(i)) continue;
+        const cur = tws[i];
+        const curM = (cur.m || []).length, curV = (cur.v || []).length;
+        const curTotal = curM + curV;
+        let partner = -1;
+        if (curTotal === 1) {
+          for (let j = i + 1; j < tws.length; j++) {
+            if (used.has(j)) continue;
+            if ((tws[j].m || []).length + (tws[j].v || []).length === 1) { partner = j; break; }
+          }
+        } else if (curM === 2 && curV === 0) {
+          const nxt = tws[i + 1];
+          if (nxt && !used.has(i + 1) && (nxt.m || []).length === 2 && (nxt.v || []).length === 0) {
+            partner = i + 1;
+          }
+        }
+        if (partner !== -1) {
+          used.add(i);
+          used.add(partner);
+          const pair = document.createElement("div");
+          pair.className = "tl-tweets-pair";
+          pair.appendChild(buildDayTweet(cur, key));
+          pair.appendChild(buildDayTweet(tws[partner], key));
+          twGrid.appendChild(pair);
+        } else {
+          used.add(i);
+          twGrid.appendChild(buildDayTweet(cur, key));
+        }
+      }
       art.appendChild(twGrid);
     }
 
