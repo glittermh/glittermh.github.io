@@ -2915,8 +2915,12 @@ body:not(.edit-mode) .edit-only {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   background: #1B1118;
+}
+
+.twvid-media.is-playing video {
+  object-fit: contain;
 }
 
 .twvid-play {
@@ -5632,9 +5636,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
     const startPlay = () => {
       playBtn.hidden = true;
+      media.classList.add("is-playing");
       video.controls = true;
       video.play().catch(() => {
         playBtn.hidden = false;
+        media.classList.remove("is-playing");
         video.controls = false;
       });
     };
@@ -5644,6 +5650,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
     video.addEventListener("ended", () => {
       video.controls = false;
+      media.classList.remove("is-playing");
       playBtn.hidden = false;
     });
     media.appendChild(playBtn);
