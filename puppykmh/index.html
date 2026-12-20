@@ -191,10 +191,15 @@ html, body {
 .hero-title-btn:active { opacity: 0.7; }
 
 .hero-caret {
-  font-size: 13px;
-  color: var(--accent-strong);
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
   line-height: 1;
-  transform: translateY(2px);
 }
 
 .hero-sub {
@@ -1860,17 +1865,14 @@ html, body {
 }
 
 .switch-ico {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background: var(--bg-elev);
-  display: grid;
-  place-items: center;
-  font-size: 17px;
+  object-fit: cover;
+  display: block;
   flex-shrink: 0;
+  background: var(--bg-elev);
 }
-
-.switch-item.glitter .switch-ico { color: var(--gl-pink-strong); }
 
 .switch-txt {
   display: flex;
@@ -2800,17 +2802,17 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 <div id="switch-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="전환">
   <div class="sheet switch-sheet">
     <div class="switch-head">
-      <h3>어디로 볼까요?</h3>
+      <h3>아카이브 전환</h3>
       <button id="btn-switch-close" class="acc-close" type="button" aria-label="닫기">×</button>
     </div>
     <div class="switch-item current" aria-current="page">
-      <span class="switch-ico" aria-hidden="true">🐶</span>
-      <span class="switch-txt"><span class="switch-name">강바</span><span class="switch-sub">@puppykmh · Vlog &amp; Daily Archive</span></span>
-      <span class="switch-now">현재</span>
+      <img class="switch-ico" src="avatar.jpg" alt="강바 프로필">
+      <span class="switch-txt"><span class="switch-name">강바</span><span class="switch-sub">@puppykmh · 브이로그 &amp; 일상</span></span>
+      <span class="switch-now">현재 페이지</span>
     </div>
     <a class="switch-item glitter" href="/">
-      <span class="switch-ico" aria-hidden="true">✦</span>
-      <span class="switch-txt"><span class="switch-name">Glitter</span><span class="switch-sub">민희 아카이브 · glittermh.com</span></span>
+      <img class="switch-ico" src="../avatar.jpg" alt="Glitter 프로필">
+      <span class="switch-txt"><span class="switch-name">Glitter</span><span class="switch-sub">@glitterMH · 민희 아카이브</span></span>
       <span class="switch-go">이동 →</span>
     </a>
   </div>
