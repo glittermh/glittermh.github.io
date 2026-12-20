@@ -1623,6 +1623,45 @@ body:not(.edit-mode) .edit-only {
   display: none !important;
 }
 
+.photo-subtabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1.5px solid var(--border);
+  margin: 0 0 14px;
+  padding: 0 4px;
+}
+
+.photo-subtab {
+  position: relative;
+  padding: 8px 4px 10px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color 0.15s ease;
+}
+
+.photo-subtab.active {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.photo-subtab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--pink, #F27DA9);
+}
+
 .sgc-library {
   display: grid;
   grid-template-columns: 1fr;
@@ -4318,12 +4357,10 @@ body:not(.edit-mode) .edit-only {
 
   <!-- TAB 3: 사진 -->
   <section id="tab-photos" class="panel">
-    <div class="toolbar">
-      <div class="chips" role="group" aria-label="사진 분류">
-        <button class="chip active" data-pfilter="twitter" type="button">트위터</button>
-        <button class="chip" data-pfilter="photobook" type="button">포토북</button>
-        <button class="chip" data-pfilter="sg" type="button">시그</button>
-      </div>
+    <div class="photo-subtabs" role="tablist" aria-label="사진 분류">
+      <button class="photo-subtab active" data-pfilter="twitter" type="button">트위터</button>
+      <button class="photo-subtab" data-pfilter="photobook" type="button">포토북</button>
+      <button class="photo-subtab" data-pfilter="sg" type="button">시그</button>
     </div>
 
     <div id="photo-panel-twitter" class="photo-subpanel">
