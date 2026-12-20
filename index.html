@@ -2913,7 +2913,8 @@ body:not(.edit-mode) .edit-only {
   background: #1B1118;
 }
 
-.twvid-media video {
+.twvid-media video,
+.twvid-poster {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2921,6 +2922,15 @@ body:not(.edit-mode) .edit-only {
   display: block;
   object-fit: cover;
   background: #1B1118;
+}
+
+.twvid-poster {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.twvid-poster[hidden] {
+  display: none;
 }
 
 .twvid-media.is-playing video {
@@ -5633,6 +5643,13 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     video.appendChild(src);
     media.appendChild(video);
 
+    const posterImg = document.createElement("img");
+    posterImg.className = "twvid-poster";
+    posterImg.src = TW_VID_BASE + vid.p;
+    posterImg.loading = "lazy";
+    posterImg.alt = "";
+    media.appendChild(posterImg);
+
     const playBtn = document.createElement("button");
     playBtn.type = "button";
     playBtn.className = "twvid-play";
@@ -5640,10 +5657,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
     const startPlay = () => {
       playBtn.hidden = true;
+      posterImg.hidden = true;
       media.classList.add("is-playing");
       video.controls = true;
       video.play().catch(() => {
         playBtn.hidden = false;
+        posterImg.hidden = false;
         media.classList.remove("is-playing");
         video.controls = false;
       });
@@ -5655,6 +5674,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     video.addEventListener("ended", () => {
       video.controls = false;
       media.classList.remove("is-playing");
+      posterImg.hidden = false;
       playBtn.hidden = false;
     });
     media.appendChild(playBtn);
