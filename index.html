@@ -3351,6 +3351,119 @@ body:not(.edit-mode) .edit-only {
   color: var(--text-mute);
   word-break: keep-all;
 }
+.hero-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-switch-btn:active {
+  opacity: 0.72;
+}
+.hero-switch-caret {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1;
+}
+.switch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.switch-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.switch-item:active {
+  transform: scale(0.985);
+}
+.switch-item.current {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+}
+.switch-item.sky {
+  border-color: #C7E0FA;
+  background: linear-gradient(135deg, #EFF7FF, #E6F2FF);
+  color: #1F2B37;
+}
+@media (prefers-color-scheme: dark) {
+  .switch-item.sky {
+    border-color: #2B4562;
+    background: linear-gradient(135deg, #162435, #1B2D42);
+    color: #EEF6FF;
+  }
+}
+.switch-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.switch-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.switch-meta {
+  flex: 1;
+  min-width: 0;
+}
+.switch-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.switch-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.switch-item.sky .switch-sub {
+  color: #55708A;
+}
+@media (prefers-color-scheme: dark) {
+  .switch-item.sky .switch-sub {
+    color: #9BB8D4;
+  }
+}
+.switch-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.switch-item.sky .switch-badge {
+  color: #4D98E4;
+}
 </style>
 </head>
 <body>
@@ -3362,7 +3475,7 @@ body:not(.edit-mode) .edit-only {
       </div>
       <div class="hero-info">
         <div class="hero-code">CRAVITY MINHEE · ARCHIVE</div>
-        <h1 class="hero-title">Glitter</h1>
+        <h1 class="hero-title"><button class="hero-switch-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal">Glitter <span class="hero-switch-caret" aria-hidden="true">▾</span></button></h1>
         <p class="hero-sub">민희 ૮˃̵֊ ˂̵ ა💖 · 4K Fancam &amp; Photo</p>
       </div>
     </div>
@@ -5347,6 +5460,34 @@ body:not(.edit-mode) .edit-only {
     <div class="sheet-actions">
       <button class="btn-danger edit-only" id="btn-del-photo" type="button">삭제</button>
       <button class="btn-solid" id="btn-close-lb" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Archive switcher modal (hero "Glitter ▾") -->
+<div id="switch-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="아카이브 전환">
+  <div class="sheet acc-sheet">
+    <div class="acc-sheet-head">
+      <h3>아카이브 전환</h3>
+      <button id="btn-switch-close" class="acc-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="switch-list">
+      <div class="switch-item current">
+        <span class="switch-avatar"><img src="profile.jpg?v=yt" alt="Glitter"></span>
+        <span class="switch-meta">
+          <span class="switch-name">Glitter</span>
+          <span class="switch-sub">@glitterMH · 민희 아카이브</span>
+        </span>
+        <span class="switch-badge">현재 페이지</span>
+      </div>
+      <a class="switch-item sky" href="/puppykmh/">
+        <span class="switch-avatar"><img src="/puppykmh/profile.jpg" alt="강바"></span>
+        <span class="switch-meta">
+          <span class="switch-name">강바</span>
+          <span class="switch-sub">@puppykmh · 브이로그 &amp; 일상</span>
+        </span>
+        <span class="switch-badge">이동 →</span>
+      </a>
     </div>
   </div>
 </div>
@@ -7432,6 +7573,25 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   });
 
+  // Archive switcher modal (hero "Glitter ▾")
+  const switchModal = document.getElementById("switch-modal");
+  const switchOpenBtn = document.getElementById("btn-switch-open");
+  const switchCloseBtn = document.getElementById("btn-switch-close");
+  if (switchOpenBtn && switchModal) {
+    switchOpenBtn.addEventListener("click", () => {
+      switchModal.classList.add("open");
+      trackEvent("click/hero/switch");
+    });
+  }
+  if (switchCloseBtn && switchModal) {
+    switchCloseBtn.addEventListener("click", () => switchModal.classList.remove("open"));
+  }
+  if (switchModal) {
+    switchModal.addEventListener("click", e => {
+      if (e.target === switchModal) switchModal.classList.remove("open");
+    });
+  }
+
   // Accounts modal (hero "계정 +")
   const accountsModal = document.getElementById("accounts-modal");
   const accountsOpenBtn = document.getElementById("btn-accounts-open");
@@ -7498,6 +7658,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       { id: "pb-zoom", isOpen: el => !el.hidden, close: () => document.getElementById("pb-zoom-close")?.click() },
       { id: "pb-viewer", isOpen: el => !el.hidden, close: () => document.getElementById("pb-close")?.click() },
       { id: "tw-viewer", isOpen: el => !el.hidden, close: () => document.getElementById("tw-viewer-close")?.click() },
+      { id: "switch-modal", isOpen: el => el.classList.contains("open"), close: () => document.getElementById("btn-switch-close")?.click() },
       { id: "accounts-modal", isOpen: el => el.classList.contains("open"), close: () => document.getElementById("btn-accounts-close")?.click() },
       { id: "lightbox-modal", isOpen: el => el.classList.contains("open"), close: () => document.getElementById("btn-close-lb")?.click() },
     ];
