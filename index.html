@@ -3251,6 +3251,20 @@ body:not(.edit-mode) .edit-only {
   gap: 5px;
   flex-shrink: 0;
 }
+.vid-meta .like-sm {
+  min-height: 20px;
+  padding: 1px 6px;
+  font-size: 9.5px;
+}
+.vid-meta .like-sm .like-heart { font-size: 10px; }
+.pb-card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pb-card-foot .pb-card-cta { margin-top: 0; }
 /* viewer sits on a dark backdrop */
 .tw-viewer .like-pill {
   background: rgba(255, 255, 255, 0.12);
@@ -4968,7 +4982,7 @@ body:not(.edit-mode) .edit-only {
       </div>
 
       <div id="pb-library" class="pb-library">
-        <button class="pb-card" type="button" data-pb-open="2026" aria-label="2026 포토북 9회말 17아웃 펼쳐보기">
+        <div class="pb-card" role="button" tabindex="0" data-pb-open="2026" aria-label="2026 포토북 9회말 17아웃 펼쳐보기">
           <div class="pb-card-cover">
             <div class="pb-book3d">
               <div class="pb-book3d-spine"><img src="photobook/2026/spine.jpg" alt="" loading="lazy"></div>
@@ -4982,11 +4996,14 @@ body:not(.edit-mode) .edit-only {
             </div>
             <div class="pb-card-title">9회말 17아웃</div>
             <div class="pb-card-sub">Glitter 3rd Photobook</div>
-            <span class="pb-card-cta">펼쳐보기 →</span>
+            <div class="pb-card-foot">
+              <span class="pb-card-cta">펼쳐보기 →</span>
+              <button class="like-pill like-sm" type="button" data-like-key="p:pb_2026" aria-label="2026 포토북에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+            </div>
           </div>
-        </button>
+        </div>
 
-        <button class="pb-card" type="button" data-pb-open="2025" aria-label="2025 포토북 Happy Minhee Day 펼쳐보기">
+        <div class="pb-card" role="button" tabindex="0" data-pb-open="2025" aria-label="2025 포토북 Happy Minhee Day 펼쳐보기">
           <div class="pb-card-cover">
             <div class="pb-book3d">
               <div class="pb-book3d-spine"><img src="photobook/2025/spine.jpg" alt="" loading="lazy"></div>
@@ -5000,11 +5017,14 @@ body:not(.edit-mode) .edit-only {
             </div>
             <div class="pb-card-title">Happy Minhee Day</div>
             <div class="pb-card-sub">Glitter 2nd Photobook</div>
-            <span class="pb-card-cta">펼쳐보기 →</span>
+            <div class="pb-card-foot">
+              <span class="pb-card-cta">펼쳐보기 →</span>
+              <button class="like-pill like-sm" type="button" data-like-key="p:pb_2025" aria-label="2025 포토북에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+            </div>
           </div>
-        </button>
+        </div>
 
-        <button class="pb-card" type="button" data-pb-open="2024" aria-label="2024 포토북 소나기 펼쳐보기">
+        <div class="pb-card" role="button" tabindex="0" data-pb-open="2024" aria-label="2024 포토북 소나기 펼쳐보기">
           <div class="pb-card-cover">
             <div class="pb-book3d">
               <div class="pb-book3d-spine"><img src="photobook/2024/spine.jpg" alt="" loading="lazy"></div>
@@ -5018,9 +5038,12 @@ body:not(.edit-mode) .edit-only {
             </div>
             <div class="pb-card-title">소나기</div>
             <div class="pb-card-sub">Glitter 1st Photobook</div>
-            <span class="pb-card-cta">펼쳐보기 →</span>
+            <div class="pb-card-foot">
+              <span class="pb-card-cta">펼쳐보기 →</span>
+              <button class="like-pill like-sm" type="button" data-like-key="p:pb_2024" aria-label="2024 포토북에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+            </div>
           </div>
-        </button>
+        </div>
       </div>
       <p class="pb-footnote">총 페이지 수는 표지를 포함한 수치예요. 모바일과 PC 모두 양면 펼침·한 장 보기를 자유롭게 전환할 수 있어요.</p>
     </div>
@@ -5035,7 +5058,7 @@ body:not(.edit-mode) .edit-only {
       </div>
 
       <div id="sgc-library" class="sgc-library">
-        <button class="sgc-card" type="button" data-pb-open="sg2026" aria-label="2026 시그 캘린더 You are my Muse 넘겨보기">
+        <div class="sgc-card" role="button" tabindex="0" data-pb-open="sg2026" aria-label="2026 시그 캘린더 You are my Muse 넘겨보기">
           <div class="sgc-cover">
             <img src="sg-cal/2026/001.jpg" loading="lazy" alt="2026 시그 캘린더 You are my Muse 표지">
           </div>
@@ -5047,11 +5070,14 @@ body:not(.edit-mode) .edit-only {
             <div class="pb-card-title">You are my Muse</div>
             <div class="pb-card-sub">Glitter 2026 Season's Greetings Calendar</div>
             <div class="sgc-tags">표지 + 1~12월 달력·포스터 + 비하인드 컷</div>
-            <span class="pb-card-cta">달력 넘겨보기 →</span>
+            <div class="pb-card-foot">
+              <span class="pb-card-cta">달력 넘겨보기 →</span>
+              <button class="like-pill like-sm" type="button" data-like-key="p:sg2026" aria-label="2026 시그 캘린더에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+            </div>
           </div>
-        </button>
+        </div>
 
-        <button class="sgc-card" type="button" data-pb-open="sg2025" aria-label="2025 시그 캘린더 My Universe 넘겨보기">
+        <div class="sgc-card" role="button" tabindex="0" data-pb-open="sg2025" aria-label="2025 시그 캘린더 My Universe 넘겨보기">
           <div class="sgc-cover">
             <img src="sg-cal/2025/001.jpg" loading="lazy" alt="2025 시그 캘린더 My Universe 표지">
           </div>
@@ -5063,11 +5089,14 @@ body:not(.edit-mode) .edit-only {
             <div class="pb-card-title">My Universe</div>
             <div class="pb-card-sub">Glitter 2025 Season's Greetings Calendar</div>
             <div class="sgc-tags">표지 + 1~12월 달력·포스터 + 비하인드 컷</div>
-            <span class="pb-card-cta">달력 넘겨보기 →</span>
+            <div class="pb-card-foot">
+              <span class="pb-card-cta">달력 넘겨보기 →</span>
+              <button class="like-pill like-sm" type="button" data-like-key="p:sg2025" aria-label="2025 시그 캘린더에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+            </div>
           </div>
-        </button>
+        </div>
 
-        <button class="sgc-card" type="button" data-pb-open="sg2024" aria-label="2024 시그 캘린더 LOVE POEM 넘겨보기">
+        <div class="sgc-card" role="button" tabindex="0" data-pb-open="sg2024" aria-label="2024 시그 캘린더 LOVE POEM 넘겨보기">
           <div class="sgc-cover">
             <img src="sg-cal/2024/001.jpg" loading="lazy" alt="2024 시그 캘린더 LOVE POEM 표지">
           </div>
@@ -5079,9 +5108,12 @@ body:not(.edit-mode) .edit-only {
             <div class="pb-card-title">LOVE POEM</div>
             <div class="pb-card-sub">Glitter 2024 Season's Greetings Calendar</div>
             <div class="sgc-tags">표지 + 1~12월 달력·포스터 + 비하인드 컷</div>
-            <span class="pb-card-cta">달력 넘겨보기 →</span>
+            <div class="pb-card-foot">
+              <span class="pb-card-cta">달력 넘겨보기 →</span>
+              <button class="like-pill like-sm" type="button" data-like-key="p:sg2024" aria-label="2024 시그 캘린더에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+            </div>
           </div>
-        </button>
+        </div>
       </div>
       <p class="pb-footnote">시그 캘린더는 표지·뒷표지를 제외한 1~12월 달력·포스터가 한 달씩 양옆으로 펼쳐지는 양면 보기가 기본이에요. 뷰어에서 낱장(단면) 보기로도 전환할 수 있어요.</p>
     </div>
@@ -5809,7 +5841,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const homeBtn = document.getElementById("home-like-btn");
     if (!homeBtn) return;
     likeRender(homeBtn);
-    likeFetchCounts(["home"]);
+    likeFetchCounts(["home", "p:pb_2026", "p:pb_2025", "p:pb_2024", "p:sg2026", "p:sg2025", "p:sg2024"]);
   })();
 
   // GoatCounter click events (safe no-op if the counter script is unavailable)
@@ -5875,6 +5907,36 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       .forEach(x => grid.appendChild(x.card));
   })();
 
+  function ytLikeKey(card) {
+    if (!card) return null;
+    const href = card.getAttribute("href") || "";
+    const m = href.match(/[?&]v=([A-Za-z0-9_-]{6,40})/);
+    return m ? ("v:yt_" + m[1]) : null;
+  }
+  function ensureYtLike(card) {
+    const key = ytLikeKey(card);
+    if (!key) return null;
+    const meta = card.querySelector(".vid-meta");
+    if (!meta) return key;
+    if (!meta.querySelector(".like-pill")) {
+      const right = document.createElement("span");
+      right.className = "twvid-meta-right";
+      const likeBtn = document.createElement("button");
+      likeBtn.type = "button";
+      likeBtn.className = "like-pill like-sm";
+      likeBtn.dataset.likeKey = key;
+      likeBtn.setAttribute("aria-label", "유튜브 영상에 하트 보내기");
+      likeBtn.innerHTML = '<span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span>';
+      const dateEl = meta.querySelector(".vid-date");
+      right.appendChild(likeBtn);
+      if (dateEl) right.appendChild(dateEl);
+      meta.appendChild(right);
+    }
+    const btn = meta.querySelector(".like-pill");
+    if (btn) likeRender(btn);
+    return key;
+  }
+
   // Static video year filter + "더 보기" pagination (20 per batch = 10x2)
   const VID_PAGE_SIZE = 20;
   let vFilter = "all";
@@ -5911,7 +5973,13 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
     const shown = Math.min(filtered.length, vLimit);
     allVidCards.forEach(card => { card.style.display = "none"; });
-    filtered.slice(0, shown).forEach(card => { card.style.display = ""; });
+    const ytKeys = [];
+    filtered.slice(0, shown).forEach(card => {
+      card.style.display = "";
+      const k = ensureYtLike(card);
+      if (k) ytKeys.push(k);
+    });
+    if (ytKeys.length) likeFetchCounts(ytKeys);
 
     vidPager.innerHTML = "";
     if (filtered.length > shown) {
@@ -7549,7 +7617,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   })();
 
   document.querySelectorAll("[data-pb-open]").forEach(card => {
-    card.addEventListener("click", () => pbOpen(card.dataset.pbOpen));
+    card.addEventListener("click", e => {
+      if (e.target && e.target.closest && e.target.closest(".like-pill")) return;
+      pbOpen(card.dataset.pbOpen);
+    });
+    card.addEventListener("keydown", e => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pbOpen(card.dataset.pbOpen); }
+    });
   });
   document.querySelectorAll("[data-sg-open]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -7674,13 +7749,17 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const j = Math.floor(Math.random() * (i + 1));
       const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
+    const homeYtKeys = [];
     pool.slice(0, 4).forEach(card => {
       const clone = card.cloneNode(true);
       clone.removeAttribute("data-pop");
       clone.style.display = "";
       clone.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
+      const k = ensureYtLike(clone);
+      if (k) homeYtKeys.push(k);
       homeVidGrid.appendChild(clone);
     });
+    if (homeYtKeys.length) likeFetchCounts(homeYtKeys);
   }
 
   function homeYearRange(cards) {
