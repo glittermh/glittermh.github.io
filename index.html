@@ -3598,6 +3598,237 @@ body:not(.edit-mode) .edit-only {
 .switch-item.sky .switch-badge {
   color: #4D98E4;
 }
+
+/* ===== Admin mode (🔐 only with ?admin=1 session) ===== */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(42, 29, 36, 0.32);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.admin-modal-backdrop[hidden] { display: none; }
+.admin-modal {
+  width: 100%;
+  max-width: 320px;
+  padding: 22px 20px 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-elev);
+  box-shadow: 0 16px 44px rgba(242, 125, 169, 0.28);
+}
+.admin-modal-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.admin-pass-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.admin-pass-input:focus { border-color: var(--accent); background: var(--bg-elev); }
+.admin-pass-err { margin: 8px 2px 0; font-size: 12px; font-weight: 700; color: #D64D83; }
+.admin-pass-err[hidden] { display: none; }
+.admin-pass-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.admin-pass-submit:active { transform: scale(0.98); }
+.admin-pass-submit:disabled { opacity: 0.6; }
+.admin-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.admin-bar[hidden] { display: none; }
+.admin-bar-label { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: -0.01em; }
+.admin-bar-exit {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-bar-exit:active { transform: scale(0.96); }
+body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+
+.tw-admin-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 7px 5px 8px;
+  border-top: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+.tw-admin-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.tw-admin-cat,
+.tw-admin-del,
+.tw-admin-date {
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: inherit;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tw-admin-cat {
+  flex: 1 1 28%;
+  min-width: 46px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tw-admin-cat.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(242, 125, 169, 0.35);
+}
+.tw-admin-del {
+  flex: 0 0 auto;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.tw-admin-del.delete {
+  color: #D64D83;
+  border-color: rgba(242, 125, 169, 0.38);
+  background: #FCE7F0;
+}
+.tw-admin-del.restore {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.tw-admin-date-wrap { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+.tw-admin-date-wrap .tw-admin-date { width: 100%; }
+.tw-admin-date {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.tw-admin-date.overridden {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.tw-admin-date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.tw-admin-cat:active,
+.tw-admin-del:active,
+.tw-admin-date:active { transform: scale(0.95); }
+.tw-admin-cat:disabled,
+.tw-admin-del:disabled,
+.tw-admin-date:disabled { opacity: 0.5; }
+
+.admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  z-index: 1150;
+  transform: translate(-50%, 8px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(42, 29, 36, 0.88);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.admin-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.tl-date-ov {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px !important;
+}
+
+/* Deep-link day card highlight */
+@keyframes tlDayFlash {
+  0%, 45% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px var(--accent-soft), var(--shadow); }
+  100% { box-shadow: var(--shadow); }
+}
+.tl-day.tl-day-flash { animation: tlDayFlash 2.2s ease-out; }
+.tl-day.is-open { display: block; }
+
+/* Pastel schedule category colors (6 default tags + legacy) */
+.tl-post-tag[data-cat="공방"], .vid-card[data-cat="공방"] .vid-ch { background: #E8F7F0; color: #2A8A62; }
+.tl-post-tag[data-cat="기타"], .vid-card[data-cat="기타"] .vid-ch { background: #F1EDF3; color: #6E5E6A; }
+
+#video-panel-youtube .toolbar { margin-bottom: 10px; }
+.twvid-meta-l { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.twvid-meta-l .tl-post-tag { margin-right: 0; }
 </style>
 </head>
 <body>
@@ -3742,6 +3973,10 @@ body:not(.edit-mode) .edit-only {
       <button class="photo-subtab" data-vtabfilter="twitter" type="button">트위터</button>
     </div>
     <div id="video-panel-youtube" class="photo-subpanel">
+    <div class="tl-search-wrap">
+      <input id="vid-search" class="tl-search" type="search" placeholder="🔍 영상 제목·날짜(261115) 검색" aria-label="영상 제목 또는 날짜 검색">
+      <button id="vid-search-clear" class="tl-search-clear" type="button" hidden>지우기</button>
+    </div>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="영상 연도 선택">
         <button class="chip active" data-vfilter="all" type="button">전체 (110)</button>
@@ -4964,6 +5199,7 @@ body:not(.edit-mode) .edit-only {
         </div>
       </a>
     </div>
+    <div id="vid-empty" class="empty-box" hidden><p>검색 결과에 맞는 영상이 없어요.</p></div>
     <div id="vid-pager" class="pager" aria-label="영상 페이지 이동"></div>
     </div>
 
@@ -5009,14 +5245,7 @@ body:not(.edit-mode) .edit-only {
       </div>
     </div>
     <div id="tl-month-chips" class="tl-month-chips" role="group" aria-label="월 선택"></div>
-    <div id="tl-cat-chips" class="tl-cat-chips" role="group" aria-label="일정 구분">
-      <button class="chip active" data-tlcat="all" type="button">일정 전체</button>
-      <button class="chip" data-tlcat="공항" type="button">공항</button>
-      <button class="chip" data-tlcat="팬싸" type="button">팬싸</button>
-      <button class="chip" data-tlcat="콘서트" type="button">콘서트</button>
-      <button class="chip" data-tlcat="행사" type="button">행사</button>
-      <button class="chip" data-tlcat="출퇴" type="button">출퇴</button>
-    </div>
+    <div id="tl-cat-chips" class="tl-cat-chips" role="group" aria-label="일정 구분"></div>
     <div class="tw-sort-wrap" role="group" aria-label="정렬">
       <button class="tw-sort-btn active" data-tlsort="latest" type="button" aria-pressed="true">최신순</button>
       <button class="tw-sort-btn" data-tlsort="popular" type="button" aria-pressed="false">인기순</button>
@@ -5780,6 +6009,49 @@ body:not(.edit-mode) .edit-only {
 
 <script>
 (function() {
+  // ★★★ 관리자 모드(?admin=1) 트위터 사진·영상 태그 목록 — 여기만 바꾸면 태그 칩·필터가 바뀝니다 ★★★
+  // (태그 이름을 바꾸면 아래 TL_TAG_RULES 자동 매칭 키워드도 함께 손보면 좋아요.)
+  const GLITTER_ADMIN_TAGS = ["공방", "팬싸", "콘서트", "행사", "공항", "기타"];
+  // 예전 분류 이름이 남아 있으면 새 태그로 이어 준다.
+  const GLITTER_TAG_ALIAS = { "출퇴": "공방" };
+
+  /* ---------- 관리자 모드(?admin=1) 상태 ---------- */
+  const ADMIN_API = "https://glitter-likes.glittermh.workers.dev";
+  const ADMIN_SESSION_KEY = "glitter_admin_session";
+  const ADMIN_PASS_KEY = "glitter_admin_pass_v1";
+  let adminMode = false;
+  let adminAuthed = false;
+  let adminPass = "";
+  let overrides = { del: [], move: {}, date: {} };
+
+  (function initAdminParam() {
+    let params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) {}
+    if (!params) return;
+    const a = params.get("admin");
+    if (a === "1") {
+      try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (e) {}
+      adminMode = true;
+      if (!params.get("tab")) {
+        try { sessionStorage.setItem("glitter_tab", "photos"); } catch (e) {}
+      }
+    } else if (a === "0") {
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+      adminMode = false;
+    } else {
+      try { adminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (e) {}
+    }
+    if (a === "1" || a === "0") {
+      try {
+        const keep = new URLSearchParams(location.search);
+        keep.delete("admin");
+        const qs = keep.toString();
+        history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      } catch (e) {}
+    }
+  })();
+
 const tabBtns = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".panel");
   const savedTab = sessionStorage.getItem("glitter_tab") || "home";
@@ -6039,10 +6311,59 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const allVidCards = Array.from(document.querySelectorAll("#vid-grid .vid-card"));
   const vidGrid = document.getElementById("vid-grid");
   const vidPager = document.getElementById("vid-pager");
+  const vidSearchInput = document.getElementById("vid-search");
+  const vidSearchClear = document.getElementById("vid-search-clear");
+  const vidEmpty = document.getElementById("vid-empty");
+  let vidQuery = "";
   let vidDomOrder = "orig";
 
+  function vidNorm(s) { return String(s || "").toLowerCase().replace(/[\s./-]+/g, ""); }
+  function vidSearchText(card) {
+    if (card.dataset.searchText === undefined) {
+      const titleEl = card.querySelector(".vid-title");
+      const subEl = card.querySelector(".vid-sub");
+      const chEl = card.querySelector(".vid-ch");
+      const dateEl = card.querySelector(".vid-date");
+      const imgEl = card.querySelector(".vid-thumb img");
+      const parts = [
+        titleEl && titleEl.textContent,
+        subEl && subEl.textContent,
+        chEl && chEl.textContent,
+        dateEl && dateEl.textContent,
+        imgEl && imgEl.getAttribute("alt")
+      ];
+      card.dataset.searchText = parts.filter(Boolean).join(" ").toLowerCase();
+    }
+    return card.dataset.searchText;
+  }
+  function vidMatchesQuery(card, q) {
+    if (!q) return true;
+    const normQ = vidNorm(q);
+    if (vidNorm(vidSearchText(card)).indexOf(normQ) !== -1) return true;
+    const k = vidDateKey(card);
+    if (k) {
+      const s = String(k);
+      const y4 = s.slice(0, 4), y2 = s.slice(2, 4), m2 = s.slice(4, 6), d2 = s.slice(6, 8);
+      const forms = [s, y2 + m2 + d2, y4 + "." + m2 + "." + d2, y4 + "-" + m2 + "-" + d2, y4 + m2, y4 + "." + m2, y2 + m2];
+      for (let i = 0; i < forms.length; i++) {
+        if (forms[i].indexOf(q) !== -1 || vidNorm(forms[i]).indexOf(normQ) !== -1) return true;
+      }
+    }
+    return false;
+  }
+  function clearVidSearch() {
+    vidQuery = "";
+    if (vidSearchInput) vidSearchInput.value = "";
+    if (vidSearchClear) vidSearchClear.hidden = true;
+  }
+
   function renderVideos(scrollToTop) {
-    const base = vFilter === "all" ? allVidCards.slice() : allVidCards.filter(card => card.dataset.year === vFilter);
+    const q = vidQuery.trim().toLowerCase();
+    const base = allVidCards.filter(card => {
+      if (vFilter !== "all" && card.dataset.year !== vFilter) return false;
+      if (q && !vidMatchesQuery(card, q)) return false;
+      return true;
+    });
     let filtered = base;
     if (vSort === "popular") {
       filtered = base
@@ -6063,6 +6384,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
     const shown = Math.min(filtered.length, vLimit);
     allVidCards.forEach(card => { card.style.display = "none"; });
+    if (vidEmpty) vidEmpty.hidden = filtered.length > 0;
     const ytKeys = [];
     filtered.slice(0, shown).forEach(card => {
       card.style.display = "";
@@ -6111,12 +6433,28 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       trackEvent("click/youtube/sort/" + vSort);
     });
   });
+  if (vidSearchInput) {
+    vidSearchInput.addEventListener("input", () => {
+      vidQuery = vidSearchInput.value || "";
+      if (vidSearchClear) vidSearchClear.hidden = !vidQuery.trim();
+      vLimit = VID_PAGE_SIZE;
+      renderVideos();
+    });
+  }
+  if (vidSearchClear) {
+    vidSearchClear.addEventListener("click", () => {
+      clearVidSearch();
+      vLimit = VID_PAGE_SIZE;
+      renderVideos();
+    });
+  }
   renderVideos();
 
   // ---- Twitter short videos (영상 → 트위터) ----
-  const TW_VID_DATA = (function () {
+  const RAW_TW_VID_DATA = (function () {
     try { return JSON.parse(document.getElementById("tw-vid-data").textContent || "[]"); } catch (e) { return []; }
   })();
+  let TW_VID_DATA = RAW_TW_VID_DATA;
   const TW_VID_BASE = "https://pub-4124d245d79b455bb1aae1919f545545.r2.dev/";
   const TWVID_PAGE_SIZE = 20;
   let twvidFilter = "all";
@@ -6145,7 +6483,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       video.width = vid.w;
       video.height = vid.h;
     }
-    video.setAttribute("aria-label", String(entry.d || "").slice(2) + " 트위터 영상");
+    video.setAttribute("aria-label", twCalKey(entry).slice(2) + " 트위터 영상");
     const src = document.createElement("source");
     src.src = TW_VID_BASE + vid.v;
     src.type = "video/mp4";
@@ -6198,10 +6536,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     body.className = "twvid-body";
     const meta = document.createElement("div");
     meta.className = "twvid-meta";
+    const metaL = document.createElement("span");
+    metaL.className = "twvid-meta-l";
+    if (entry.cat) {
+      const catEl = document.createElement("span");
+      catEl.className = "tl-post-tag";
+      catEl.dataset.cat = normTag(entry.cat);
+      catEl.textContent = normTag(entry.cat);
+      metaL.appendChild(catEl);
+    }
     const dateEl = document.createElement("span");
     dateEl.className = "twvid-date";
-    dateEl.textContent = String(entry.d || "").slice(2);
-    meta.appendChild(dateEl);
+    dateEl.textContent = twCalKey(entry).slice(2);
+    metaL.appendChild(dateEl);
+    meta.appendChild(metaL);
     const lnk = document.createElement("a");
     lnk.className = "twvid-link";
     lnk.href = entry.u || ("https://x.com/glitterMH/status/" + entry.id);
@@ -6232,22 +6580,24 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     p.textContent = entry.t || "";
     body.appendChild(p);
     card.appendChild(body);
+    attachAdminBar(card, entry, "video");
     return card;
   }
 
-  const TWVID_ALL = (function () {
+  function buildTwvidAll() {
     const out = [];
     TW_VID_DATA.forEach(entry => {
       (entry.videos || []).forEach(vid => out.push({ entry: entry, vid: vid }));
     });
     return out;
-  })();
+  }
+  let TWVID_ALL = buildTwvidAll();
 
   function renderTwVideos() {
     if (!twvidGrid) return;
     let list = twvidFilter === "all"
       ? TWVID_ALL.slice()
-      : TWVID_ALL.filter(x => String(x.entry.d || "").slice(0, 4) === twvidFilter);
+      : TWVID_ALL.filter(x => twCalKey(x.entry).slice(0, 4) === twvidFilter);
     if (twvidSort === "popular") {
       list.sort((a, b) =>
         (((Number(b.entry.rt) || 0) + (Number(b.entry.fav) || 0)) -
@@ -6341,9 +6691,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   }, true);
 
   // ---- 🗓️ Timeline: date-grouped Twitter photos + YouTube fancams ----
-  const TW_DATA = (function () {
+  const RAW_TW_DATA = (function () {
     try { return JSON.parse(document.getElementById("tw-data").textContent || "[]"); } catch (e) { return []; }
   })();
+  let TW_DATA = RAW_TW_DATA;
   const tlList = document.getElementById("tl-list");
   const tlCalGrid = document.getElementById("tl-cal-grid");
   const tlCalTitle = document.getElementById("tl-cal-title");
@@ -6365,26 +6716,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     ["팬싸", ["팬싸", "사인회", "대면"]],
     ["콘서트", ["콘서트", "팬콘", "막콘", "사첵", "사운드체크", "투어", "beyond your memories", "luvity games", "viti festa", "date to crave", "sonorous", "masterpiece"]],
     ["행사", ["행사", "페스티벌", "드림콘서트", "kcon", "케이콘", "쇼케이스", "시상식", "가요대제전", "가요대전", "가요대축제", "뮤직뱅크 글로벌", "아육대", "팬파티", "축제", "워터밤"]],
-    ["출퇴", ["출근", "퇴근", "출퇴", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔"]]
+    ["공방", ["출근", "퇴근", "출퇴", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔", "음방", "방송", "공방", "시구"]]
   ];
   function txtMatchCats(txt) {
     if (!txt) return [];
     const low = txt.toLowerCase();
     if (["공항", "출국", "입국", "귀국"].some(kw => low.indexOf(kw) !== -1)) return ["공항"];
-    if (["출근", "퇴근", "출퇴"].some(kw => low.indexOf(kw) !== -1)) return ["출퇴"];
+    if (["출근", "퇴근", "출퇴"].some(kw => low.indexOf(kw) !== -1)) return ["공방"];
     for (let i = 0; i < TL_TAG_RULES.length; i++) {
       const pair = TL_TAG_RULES[i];
       if (pair[1].some(kw => low.indexOf(kw) !== -1)) return [pair[0]];
     }
     return [];
   }
+  function normTag(c) { return (c && GLITTER_TAG_ALIAS[c]) ? GLITTER_TAG_ALIAS[c] : c; }
   function twGetCats(tw) {
-    if (Array.isArray(tw.cats) && tw.cats.length) return tw.cats;
-    if (tw.cat) return [tw.cat];
+    if (Array.isArray(tw.cats) && tw.cats.length) return tw.cats.map(normTag);
+    if (tw.cat) return [normTag(tw.cat)];
     return txtMatchCats(tw.t || "");
   }
   function vidGetCats(card) {
-    if (card.dataset && card.dataset.cat) return [card.dataset.cat];
+    if (card.dataset && card.dataset.cat) return [normTag(card.dataset.cat)];
     return txtMatchCats(card.textContent || "");
   }
   function tlGetTags(key) {
@@ -6395,9 +6747,29 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     (tlVideos.get(key) || []).forEach(v => {
       vidGetCats(v).forEach(c => set.add(c));
     });
-    if (Array.isArray(tlTagsRaw[key])) tlTagsRaw[key].forEach(c => set.add(c));
+    if (Array.isArray(tlTagsRaw[key])) tlTagsRaw[key].forEach(c => set.add(normTag(c)));
     return Array.from(set);
   }
+  // 공개 사진 탭의 일정 칩도 상단 태그 배열(GLITTER_ADMIN_TAGS)에서 그린다.
+  (function buildCatChips() {
+    const wrap = document.getElementById("tl-cat-chips");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "chip active";
+    allBtn.dataset.tlcat = "all";
+    allBtn.textContent = "일정 전체";
+    wrap.appendChild(allBtn);
+    GLITTER_ADMIN_TAGS.forEach(tag => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.tlcat = tag;
+      b.textContent = tag;
+      wrap.appendChild(b);
+    });
+  })();
   const tlSearchInput = document.getElementById("tl-search");
   const tlSearchClear = document.getElementById("tl-search-clear");
   const tlMonthChips = document.getElementById("tl-month-chips");
@@ -6437,40 +6809,61 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const tlAllKeys = new Set();
   const twFlat = [];            // flat ordered list of photos for the viewer
   const twItemsById = new Map(); // tweet id -> [{src, tw, idx, flat}]
-
-  TW_DATA.forEach(tw => {
-    const list = [];
-    (tw.m || []).forEach((src, i) => {
-      const item = { src: src, tw: tw, idx: i, flat: twFlat.length };
-      list.push(item);
-      twFlat.push(item);
-    });
-    if (list.length) {
-      twItemsById.set(tw.id, list);
-      tlPhotos.set(tw.d, (tlPhotos.get(tw.d) || []).concat(list));
-      tlPhotoDates.add(tw.d);
-      tlAllKeys.add(tw.d);
-    }
-  });
-
   const tlTwVideos = new Map(); // dateKey -> [{entry, vid}]
-  TW_VID_DATA.forEach(entry => {
-    (entry.videos || []).forEach(vid => {
-      const k = entry.d;
-      if (!tlTwVideos.has(k)) tlTwVideos.set(k, []);
-      tlTwVideos.get(k).push({ entry: entry, vid: vid });
+
+  // 달력 날짜 키(YYYYMMDD): 관리자 모드에서 📅 날짜를 지정했으면 그 날짜, 아니면 원래 날짜
+  function twCalKey(tw) {
+    const ov = tw && typeof tw.calDate === "string" ? tw.calDate.replace(/-/g, "") : "";
+    if (/^\d{8}$/.test(ov)) return ov;
+    return tw && tw.d ? String(tw.d) : "";
+  }
+
+  function rebuildTimelineMaps() {
+    tlPhotos.clear();
+    tlVideos.clear();
+    tlPhotoDates.clear();
+    tlAllKeys.clear();
+    twFlat.length = 0;
+    twItemsById.clear();
+    tlTwVideos.clear();
+
+    TW_DATA.forEach(tw => {
+      const key = twCalKey(tw);
+      if (!key) return;
+      const list = [];
+      (tw.m || []).forEach((src, i) => {
+        const item = { src: src, tw: tw, idx: i, flat: twFlat.length };
+        list.push(item);
+        twFlat.push(item);
+      });
+      if (list.length) {
+        twItemsById.set(tw.id, list);
+        tlPhotos.set(key, (tlPhotos.get(key) || []).concat(list));
+        tlPhotoDates.add(key);
+        tlAllKeys.add(key);
+      }
+    });
+
+    TW_VID_DATA.forEach(entry => {
+      (entry.videos || []).forEach(vid => {
+        const k = twCalKey(entry);
+        if (!k) return;
+        if (!tlTwVideos.has(k)) tlTwVideos.set(k, []);
+        tlTwVideos.get(k).push({ entry: entry, vid: vid });
+        tlAllKeys.add(k);
+      });
+    });
+
+    allVidCards.forEach(card => {
+      const kNum = vidDateKey(card);
+      if (!kNum) return;
+      const k = String(kNum);
+      if (!tlVideos.has(k)) tlVideos.set(k, []);
+      tlVideos.get(k).push(card);
       tlAllKeys.add(k);
     });
-  });
-
-  allVidCards.forEach(card => {
-    const kNum = vidDateKey(card);
-    if (!kNum) return;
-    const k = String(kNum);
-    if (!tlVideos.has(k)) tlVideos.set(k, []);
-    tlVideos.get(k).push(card);
-    tlAllKeys.add(k);
-  });
+  }
+  rebuildTimelineMaps();
 
   function tlBuildTweetEl(tw, items, date) {
     const twCats = twGetCats(tw);
@@ -6487,6 +6880,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       b.textContent = c;
       txt.appendChild(b);
     });
+    if (hasDateOverride(tw)) {
+      const ovb = document.createElement("span");
+      ovb.className = "tl-post-tag tl-date-ov";
+      ovb.textContent = "📅 " + tlFormatDate(twCalKey(tw)).slice(2);
+      txt.appendChild(ovb);
+    }
     txt.appendChild(document.createTextNode(tw.t || date));
     const lnk = document.createElement("a");
     lnk.className = "tl-tweet-link";
@@ -6604,6 +7003,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
     twEl.appendChild(tHead);
     twEl.appendChild(grid);
+    attachAdminBar(twEl, tw, "photo");
     return twEl;
   }
 
@@ -7338,6 +7738,86 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   renderCalSelectedDay();
   renderTimelineCalendar();
 
+  // ---- 달력 딥링크: ?tab=calendar&date=YYYY-MM-DD ----
+  // 연·월 달력/필터를 맞추고 그 날짜의 .tl-day 카드를 펼쳐 화면에 스크롤·잠깐 하이라이트한다.
+  let deepLinkFlashKey = "";
+  let deepLinkFlashTimer = null;
+
+  function parseDateKeyParam(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || "").trim());
+    if (!m) return "";
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 2000 || mo < 1 || mo > 12 || d < 1) return "";
+    if (new Date(y, mo, 0).getDate() < d) return "";
+    return m[1] + m[2] + m[3];
+  }
+
+  function flashDayCard(key, scroll) {
+    if (!key || !calDayBox) return;
+    deepLinkFlashKey = key;
+    const mark = () => {
+      const dayEl = calDayBox.querySelector('.tl-day[data-date="' + key + '"]');
+      const target = dayEl || calDayBox.querySelector(".tl-day");
+      if (!target) return false;
+      target.classList.add("is-open");
+      target.classList.remove("tl-day-flash");
+      void target.offsetWidth;
+      target.classList.add("tl-day-flash");
+      if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return true;
+    };
+    requestAnimationFrame(() => {
+      if (!mark() && scroll) calDayBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    clearTimeout(deepLinkFlashTimer);
+    deepLinkFlashTimer = setTimeout(() => {
+      deepLinkFlashKey = "";
+      if (calDayBox) calDayBox.querySelectorAll(".tl-day-flash").forEach(el => el.classList.remove("tl-day-flash"));
+    }, 2400);
+  }
+
+  function openCalendarDate(key, scroll) {
+    if (!key || !/^\d{8}$/.test(key)) return;
+    const y = Number(key.slice(0, 4)), m = Number(key.slice(4, 6));
+    tlCalState.y = y;
+    tlCalState.m = m;
+    tlPickYear = y;
+    // 사진 탭의 연·월 필터도 같이 맞춰 둔다.
+    tlFilter = String(y);
+    tlMonth = pad2(m);
+    document.querySelectorAll("[data-tlfilter]").forEach(b => b.classList.toggle("active", b.dataset.tlfilter === tlFilter));
+    renderTimelineMonthChips();
+    renderTimeline();
+    setTab("timeline");
+    if (tlAllKeys.has(key)) {
+      tlSelectedKey = key;
+      renderTimelineCalendar();
+      renderCalSelectedDay();
+    } else {
+      tlSelectedKey = "";
+      renderTimelineCalendar();
+      if (calDayBox) {
+        calDayBox.innerHTML = "";
+        calDayBox.appendChild(tlBuildDay(key, { showVideos: true, ignoreCat: true, ignoreQuery: true, chrono: true }));
+      }
+    }
+    if (scroll !== false) flashDayCard(key, true);
+  }
+
+  (function applyCalendarDeepLink() {
+    let params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) {}
+    if (!params) return;
+    const tab = (params.get("tab") || "").toLowerCase();
+    const dateKey = parseDateKeyParam(params.get("date"));
+    if (tab === "calendar" || tab === "timeline") {
+      if (dateKey) openCalendarDate(dateKey);
+      else setTab("timeline");
+    } else if (dateKey && !tab) {
+      openCalendarDate(dateKey);
+    }
+  })();
+
   // ---- Home: N년 전 오늘의 민희 (정확히 같은 월·일 기록이 있는 과거 연도만) ----
   const homeOtdSec = document.getElementById("home-otd");
   const homeOtdTitle = document.getElementById("home-otd-title");
@@ -7947,6 +8427,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (nf) applyNoticeFilter(nf);
     if (tabName === "videos") {
       applyVideoTab("youtube");
+      clearVidSearch();
       if (vf === "popular") {
         vSort = "popular";
         syncVidSortChips();
@@ -8262,6 +8743,399 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     });
   }
+
+  /* ---------- live overrides & admin mode (?admin=1) ---------- */
+  function normalizeOverrideState(data) {
+    const date = {};
+    if (data && data.date && typeof data.date === "object" && !Array.isArray(data.date)) {
+      Object.keys(data.date).forEach(id => {
+        const v = data.date[id];
+        if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) date[id] = v;
+      });
+    }
+    const move = {};
+    if (data && data.move && typeof data.move === "object" && !Array.isArray(data.move)) {
+      Object.keys(data.move).forEach(id => {
+        const v = data.move[id];
+        if (typeof v === "string" && v.trim()) move[id] = v.trim();
+      });
+    }
+    return {
+      del: (data && Array.isArray(data.del)) ? data.del.filter(x => typeof x === "string") : [],
+      move: move,
+      date: date
+    };
+  }
+
+  function hasDateOverride(item) {
+    const id = item && item.id != null ? String(item.id) : "";
+    const v = id ? overrides.date[id] : "";
+    return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  }
+
+  function calIsoFromKey(key) {
+    const s = String(key || "");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    if (/^\d{8}$/.test(s)) return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8);
+    return "";
+  }
+
+  function applyOverrides() {
+    overrides = normalizeOverrideState(overrides);
+    const delSet = new Set(overrides.del);
+    const moves = overrides.move;
+    const dates = overrides.date;
+
+    const nextTw = [];
+    RAW_TW_DATA.forEach(raw => {
+      if (!raw || !raw.id) return;
+      if (delSet.has(raw.id)) return;
+      const tw = {};
+      for (const k in raw) {
+        if (Object.prototype.hasOwnProperty.call(raw, k)) tw[k] = raw[k];
+      }
+      if (Object.prototype.hasOwnProperty.call(moves, raw.id) && moves[raw.id]) {
+        tw.cat = moves[raw.id];
+        tw.cats = [moves[raw.id]];
+      }
+      tw.calDate = Object.prototype.hasOwnProperty.call(dates, raw.id) ? dates[raw.id] : "";
+      nextTw.push(tw);
+    });
+    TW_DATA = nextTw;
+
+    const nextVid = [];
+    RAW_TW_VID_DATA.forEach(raw => {
+      if (!raw || !raw.id) return;
+      if (delSet.has(raw.id)) return;
+      const entry = {};
+      for (const k in raw) {
+        if (Object.prototype.hasOwnProperty.call(raw, k)) entry[k] = raw[k];
+      }
+      if (Object.prototype.hasOwnProperty.call(moves, raw.id) && moves[raw.id]) {
+        entry.cat = moves[raw.id];
+      }
+      entry.calDate = Object.prototype.hasOwnProperty.call(dates, raw.id) ? dates[raw.id] : "";
+      nextVid.push(entry);
+    });
+    TW_VID_DATA = nextVid;
+    TWVID_ALL = buildTwvidAll();
+
+    rebuildTimelineMaps();
+    renderTimelineMonthChips();
+    renderTimeline();
+    renderCalSelectedDay();
+    renderTimelineCalendar();
+    renderTwVideos();
+    renderHomeOnThisDay();
+    if (deepLinkFlashKey && calDayBox) {
+      const fl = calDayBox.querySelector('.tl-day[data-date="' + deepLinkFlashKey + '"]');
+      if (fl) fl.classList.add("tl-day-flash");
+    }
+  }
+
+  function fetchOverrides() {
+    return fetch(ADMIN_API + "/glitter/overrides", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        overrides = normalizeOverrideState(data);
+        applyOverrides();
+      })
+      .catch(() => {});
+  }
+
+  function attachAdminBar(card, item, kind) {
+    if (!(adminMode && adminAuthed) || !card || !item) return;
+    const id = String(item.id || "");
+    if (!/^\d{5,30}$/.test(id)) return;
+    const bar = document.createElement("div");
+    bar.className = "tw-admin-bar";
+    const rowTop = document.createElement("div");
+    rowTop.className = "tw-admin-row tw-admin-row-top";
+    const rowBot = document.createElement("div");
+    rowBot.className = "tw-admin-row tw-admin-row-bottom";
+    const curCats = kind === "video"
+      ? (item.cat ? [normTag(item.cat)] : [])
+      : twGetCats(item);
+    const del = overrides.del.indexOf(id) !== -1;
+    GLITTER_ADMIN_TAGS.forEach(tag => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const isOn = curCats.indexOf(tag) !== -1;
+      b.className = "tw-admin-cat" + (isOn ? " active" : "");
+      b.dataset.tag = tag;
+      b.textContent = tag;
+      b.setAttribute("aria-label", "태그: " + tag);
+      b.setAttribute("aria-pressed", isOn ? "true" : "false");
+      rowTop.appendChild(b);
+    });
+    const ovIso = hasDateOverride(item) ? overrides.date[id] : "";
+    const dateWrap = document.createElement("div");
+    dateWrap.className = "tw-admin-date-wrap";
+    const dateBtn = document.createElement("button");
+    dateBtn.type = "button";
+    dateBtn.className = "tw-admin-date" + (ovIso ? " overridden" : "");
+    dateBtn.textContent = ovIso ? ("📅 " + tlFormatDate(ovIso.replace(/-/g, "")).slice(2)) : "📅 날짜";
+    dateBtn.setAttribute("aria-label", ovIso ? ("달력 날짜 " + ovIso + " 수정하기") : "달력 날짜 수정하기");
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.className = "tw-admin-date-input";
+    dateInput.setAttribute("aria-label", "달력에 표시할 날짜");
+    dateInput.value = ovIso || calIsoFromKey(twCalKey(item));
+    dateInput.addEventListener("click", e => e.stopPropagation());
+    dateInput.addEventListener("change", e => {
+      e.stopPropagation();
+      runAdminMutation({ op: "date", id: id, date: dateInput.value }, dateBtn);
+    });
+    dateBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      dateInput.value = ovIso || calIsoFromKey(twCalKey(item));
+      try {
+        if (typeof dateInput.showPicker === "function") dateInput.showPicker();
+        else dateInput.click();
+      } catch (err) {
+        try { dateInput.click(); } catch (_) {}
+      }
+    });
+    dateWrap.appendChild(dateBtn);
+    dateWrap.appendChild(dateInput);
+    rowBot.appendChild(dateWrap);
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "tw-admin-del " + (del ? "restore" : "delete");
+    delBtn.textContent = del ? "복구" : "삭제";
+    delBtn.setAttribute("aria-label", del ? "삭제 취소하고 복구" : "삭제하기");
+    rowBot.appendChild(delBtn);
+    bar.appendChild(rowTop);
+    bar.appendChild(rowBot);
+    bar.addEventListener("click", e => {
+      const btn = e.target.closest ? e.target.closest("button") : null;
+      if (!btn) return;
+      e.stopPropagation();
+      e.preventDefault();
+      if (btn.classList.contains("tw-admin-cat")) {
+        const tag = btn.dataset.tag;
+        runAdminMutation({ op: "move", id: id, cat: tag }, btn);
+      } else if (btn.classList.contains("tw-admin-del")) {
+        runAdminMutation({ op: del ? "restore" : "delete", id: id }, btn);
+      }
+    });
+    card.appendChild(bar);
+  }
+
+  let adminToastEl = null;
+  let adminToastTimer = null;
+  function showAdminToast(msg) {
+    if (!adminMode) return;
+    if (!adminToastEl) {
+      adminToastEl = document.createElement("div");
+      adminToastEl.className = "admin-toast";
+      adminToastEl.setAttribute("role", "status");
+      adminToastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(adminToastEl);
+    }
+    adminToastEl.textContent = msg;
+    adminToastEl.classList.add("show");
+    clearTimeout(adminToastTimer);
+    adminToastTimer = setTimeout(() => { if (adminToastEl) adminToastEl.classList.remove("show"); }, 1600);
+  }
+
+  async function runAdminMutation(payload, btn) {
+    if (btn && btn.disabled) return;
+    if (!adminPass) { showAdminPassModal(); return; }
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch(ADMIN_API + "/glitter/mutate", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json", "X-Admin-Pass": adminPass },
+        body: JSON.stringify(payload)
+      });
+      if (r.status === 401) {
+        adminAuthed = false;
+        adminPass = "";
+        try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+        applyOverrides();
+        showAdminPassModal("비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+        return;
+      }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (!data || !data.ok) throw new Error("bad response");
+      overrides = normalizeOverrideState(data);
+      applyOverrides();
+      showAdminToast("저장됐어요!");
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      showAdminToast("저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    }
+  }
+
+  let adminModalEl = null;
+  let adminBarEl = null;
+
+  async function verifyAdminPass(pass) {
+    if (!pass) return false;
+    try {
+      const r = await fetch(ADMIN_API + "/glitter/auth", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "X-Admin-Pass": pass }
+      });
+      return r.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function buildAdminPassModal() {
+    const back = document.createElement("div");
+    back.id = "admin-pass-modal";
+    back.className = "admin-modal-backdrop";
+    const box = document.createElement("div");
+    box.className = "admin-modal";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "admin-modal-title");
+    const title = document.createElement("h3");
+    title.id = "admin-modal-title";
+    title.className = "admin-modal-title";
+    title.textContent = "🔐 관리자 비밀번호";
+    const input = document.createElement("input");
+    input.id = "admin-pass-input";
+    input.className = "admin-pass-input";
+    input.type = "password";
+    input.autocomplete = "current-password";
+    input.placeholder = "비밀번호";
+    input.setAttribute("aria-label", "관리자 비밀번호");
+    const err = document.createElement("p");
+    err.id = "admin-pass-err";
+    err.className = "admin-pass-err";
+    err.hidden = true;
+    const btn = document.createElement("button");
+    btn.id = "admin-pass-submit";
+    btn.className = "admin-pass-submit";
+    btn.type = "button";
+    btn.textContent = "확인";
+    btn.addEventListener("click", submitAdminPass);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitAdminPass(); } });
+    box.appendChild(title);
+    box.appendChild(input);
+    box.appendChild(err);
+    box.appendChild(btn);
+    back.appendChild(box);
+    return back;
+  }
+
+  function showAdminPassModal(errMsg) {
+    if (!adminModalEl) {
+      adminModalEl = buildAdminPassModal();
+      document.body.appendChild(adminModalEl);
+    }
+    const err = adminModalEl.querySelector("#admin-pass-err");
+    if (err) {
+      err.textContent = errMsg || "";
+      err.hidden = !errMsg;
+    }
+    adminModalEl.hidden = false;
+    setTimeout(() => {
+      if (!adminModalEl) return;
+      const inp = adminModalEl.querySelector("#admin-pass-input");
+      if (inp) { try { inp.focus(); } catch (e) {} }
+    }, 40);
+  }
+
+  async function submitAdminPass() {
+    if (!adminModalEl) return;
+    const input = adminModalEl.querySelector("#admin-pass-input");
+    const btn = adminModalEl.querySelector("#admin-pass-submit");
+    const err = adminModalEl.querySelector("#admin-pass-err");
+    const pass = input ? input.value : "";
+    if (!pass) {
+      if (err) { err.textContent = "비밀번호를 입력해 주세요."; err.hidden = false; }
+      if (input) { try { input.focus(); } catch (e) {} }
+      return;
+    }
+    if (btn) btn.disabled = true;
+    const ok = await verifyAdminPass(pass);
+    if (btn) btn.disabled = false;
+    if (!ok) {
+      if (err) { err.textContent = "비밀번호가 맞지 않아요. 다시 입력해 주세요."; err.hidden = false; }
+      if (input) { input.select(); try { input.focus(); } catch (e) {} }
+      return;
+    }
+    adminPass = pass;
+    adminAuthed = true;
+    try { localStorage.setItem(ADMIN_PASS_KEY, pass); } catch (e) {}
+    if (input) input.value = "";
+    if (err) err.hidden = true;
+    if (adminModalEl) adminModalEl.hidden = true;
+    onAdminAuthed();
+  }
+
+  function ensureAdminBar() {
+    if (adminBarEl) return;
+    const bar = document.createElement("div");
+    bar.id = "admin-bar";
+    bar.className = "admin-bar";
+    const label = document.createElement("span");
+    label.className = "admin-bar-label";
+    label.textContent = "🔐 관리자 모드";
+    const exit = document.createElement("button");
+    exit.id = "admin-bar-exit";
+    exit.className = "admin-bar-exit";
+    exit.type = "button";
+    exit.textContent = "나가기";
+    exit.addEventListener("click", exitAdminMode);
+    bar.appendChild(label);
+    bar.appendChild(exit);
+    document.body.appendChild(bar);
+    adminBarEl = bar;
+  }
+
+  function onAdminAuthed() {
+    ensureAdminBar();
+    document.body.classList.add("admin-on");
+    applyOverrides();
+  }
+
+  function exitAdminMode() {
+    adminMode = false;
+    adminAuthed = false;
+    adminPass = "";
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+    try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+    if (adminBarEl && adminBarEl.parentNode) adminBarEl.parentNode.removeChild(adminBarEl);
+    adminBarEl = null;
+    if (adminModalEl && adminModalEl.parentNode) adminModalEl.parentNode.removeChild(adminModalEl);
+    adminModalEl = null;
+    if (adminToastEl && adminToastEl.parentNode) adminToastEl.parentNode.removeChild(adminToastEl);
+    adminToastEl = null;
+    document.body.classList.remove("admin-on");
+    applyOverrides();
+  }
+
+  function initAdminFlow() {
+    if (!adminMode) return;
+    let saved = "";
+    try { saved = localStorage.getItem(ADMIN_PASS_KEY) || ""; } catch (e) {}
+    if (!saved) { showAdminPassModal(); return; }
+    verifyAdminPass(saved).then(ok => {
+      if (ok) {
+        adminPass = saved;
+        adminAuthed = true;
+        onAdminAuthed();
+        return;
+      }
+      try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+      showAdminPassModal();
+    });
+  }
+
+  /* ---------- live overrides / admin init ---------- */
+  applyOverrides();
+  fetchOverrides();
+  initAdminFlow();
 })();
 </script>
 </body>

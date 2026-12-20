@@ -2355,6 +2355,14 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
 .admin-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* 달력 딥링크 하이라이트 */
+@keyframes tlDayFlash {
+  0%, 45% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px var(--accent-soft), var(--shadow); }
+  100% { box-shadow: var(--shadow); }
+}
+.tl-day.tl-day-flash { animation: tlDayFlash 2.2s ease-out; }
+.tl-day.is-open { display: block; }
+
 </style>
 </head>
 
@@ -3605,12 +3613,14 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         glLoading = false;
         renderTimelineCalendar();
         renderCalSelectedDay();
+        reflashDeepLinkDay();
       })
       .catch(() => {
         glLoading = false;
         glError = true;
         renderTimelineCalendar();
         renderCalSelectedDay();
+        reflashDeepLinkDay();
       });
   }
 
@@ -4343,6 +4353,98 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     }
   }
 
+  // ---- 달력 딥링크: ?tab=calendar&date=YYYY-MM-DD ----
+  // 연·월 달력/필터를 맞추고 그 날짜의 .tl-day 카드를 펼쳐 화면에 스크롤·잠깍 하이라이트한다.
+  let deepLinkFlashKey = "";
+  let deepLinkFlashTimer = null;
+
+  function parseDateKeyParam(v) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || "").trim());
+    if (!m) return "";
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 2000 || mo < 1 || mo > 12 || d < 1) return "";
+    if (new Date(y, mo, 0).getDate() < d) return "";
+    return m[1] + m[2] + m[3];
+  }
+
+  function reflashDeepLinkDay() {
+    if (!deepLinkFlashKey || !calDayBox) return;
+    const dayEl = calDayBox.querySelector('.tl-day[data-date="' + deepLinkFlashKey + '"]');
+    if (!dayEl) return;
+    dayEl.classList.add("is-open");
+    dayEl.classList.remove("tl-day-flash");
+    void dayEl.offsetWidth;
+    dayEl.classList.add("tl-day-flash");
+  }
+
+  function flashDayCard(key, scroll) {
+    if (!key || !calDayBox) return;
+    deepLinkFlashKey = key;
+    requestAnimationFrame(() => {
+      const dayEl = calDayBox.querySelector('.tl-day[data-date="' + key + '"]');
+      const target = dayEl || calDayBox.querySelector(".tl-day");
+      if (target) {
+        target.classList.add("is-open");
+        target.classList.remove("tl-day-flash");
+        void target.offsetWidth;
+        target.classList.add("tl-day-flash");
+        if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (scroll) {
+        calDayBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    clearTimeout(deepLinkFlashTimer);
+    deepLinkFlashTimer = setTimeout(() => {
+      deepLinkFlashKey = "";
+      if (calDayBox) calDayBox.querySelectorAll(".tl-day-flash").forEach(el => el.classList.remove("tl-day-flash"));
+    }, 2400);
+  }
+
+  function openCalendarDate(key, scroll) {
+    if (!key || !/^\d{8}$/.test(key)) return;
+    const y = key.slice(0, 4), m = Number(key.slice(4, 6));
+    tlCalState.y = Number(y);
+    tlCalState.m = m;
+    tlPickYear = Number(y);
+    // 트위터 탭 연도 칩도 맞춰 둔다.
+    twYear = y;
+    $$("[data-twy]").forEach(b => {
+      const on = b.dataset.twy === twYear;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    twLimit = TW_PAGE_SIZE;
+    renderTwitter();
+    setTab("timeline");
+    if (hasPuppyOn(key) || glHasDay(key)) {
+      tlSelectedKey = key;
+      renderTimelineCalendar();
+      renderCalSelectedDay();
+    } else {
+      tlSelectedKey = "";
+      renderTimelineCalendar();
+      if (calDayBox) {
+        calDayBox.innerHTML = "";
+        calDayBox.appendChild(buildDayCard(key));
+      }
+    }
+    if (scroll !== false) flashDayCard(key, true);
+  }
+
+  function applyCalendarDeepLink() {
+    let params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) {}
+    if (!params) return;
+    const tab = (params.get("tab") || "").toLowerCase();
+    const dateKey = parseDateKeyParam(params.get("date"));
+    if (tab === "calendar" || tab === "timeline") {
+      if (dateKey) openCalendarDate(dateKey);
+      else setTab("timeline");
+    } else if (dateKey && !tab) {
+      openCalendarDate(dateKey);
+    }
+  }
+
   function renderHomeOnThisDay(kstNow) {
     if (!homeOtdSec || !homeOtdList) return;
     const base = kstNow instanceof Date ? kstNow : new Date(Date.now() + 9 * 3600 * 1000);
@@ -4699,6 +4801,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     renderHomeOnThisDay();
     renderTimelineCalendar();
     renderCalSelectedDay();
+    reflashDeepLinkDay();
   }
 
   function syncTwSubtabLabels() {
@@ -5023,6 +5126,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   renderVideos();
   applyOverrides();
   setTab(savedTab);
+  applyCalendarDeepLink();
   fetchOverrides();
   initAdminFlow();
 })();
