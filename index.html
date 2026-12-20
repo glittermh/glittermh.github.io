@@ -6033,9 +6033,9 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 (function() {
   // ★★★ 관리자 모드(?admin=1) 트위터 사진·영상 태그 목록 — 여기만 바꾸면 태그 칩·필터가 바뀝니다 ★★★
   // (태그 이름을 바꾸면 아래 TL_TAG_RULES 자동 매칭 키워드도 함께 손보면 좋아요.)
-  const GLITTER_ADMIN_TAGS = ["공방", "팬싸", "콘서트", "행사", "공항", "기타"];
+  const GLITTER_ADMIN_TAGS = ["출퇴", "팬싸", "콘서트", "행사", "공항"];
   // 예전 분류 이름이 남아 있으면 새 태그로 이어 준다.
-  const GLITTER_TAG_ALIAS = { "출퇴": "공방" };
+  const GLITTER_TAG_ALIAS = { "공방": "행사" };
 
   /* ---------- 관리자 모드(?admin=1) 상태 ---------- */
   const ADMIN_API = "https://glitter-likes.glittermh.workers.dev";
@@ -6748,14 +6748,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     ["공항", ["출국", "입국", "공항", "인천", "김포", "하네다", "나리타", "간사이"]],
     ["팬싸", ["팬싸", "사인회", "대면"]],
     ["콘서트", ["콘서트", "팬콘", "막콘", "사첵", "사운드체크", "투어", "beyond your memories", "luvity games", "viti festa", "date to crave", "sonorous", "masterpiece"]],
-    ["행사", ["행사", "페스티벌", "드림콘서트", "kcon", "케이콘", "쇼케이스", "시상식", "가요대제전", "가요대전", "가요대축제", "뮤직뱅크 글로벌", "아육대", "팬파티", "축제", "워터밤"]],
-    ["공방", ["출근", "퇴근", "출퇴", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔", "음방", "방송", "공방", "시구"]]
+    ["행사", ["행사", "페스티벌", "드림콘서트", "kcon", "케이콘", "쇼케이스", "시상식", "가요대제전", "가요대전", "가요대축제", "뮤직뱅크 글로벌", "아육대", "팬파티", "축제", "워터밤", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔", "음방", "방송", "공방", "시구"]],
+    ["출퇴", ["출근", "퇴근", "출퇴"]]
   ];
   function txtMatchCats(txt) {
     if (!txt) return [];
     const low = txt.toLowerCase();
     if (["공항", "출국", "입국", "귀국"].some(kw => low.indexOf(kw) !== -1)) return ["공항"];
-    if (["출근", "퇴근", "출퇴"].some(kw => low.indexOf(kw) !== -1)) return ["공방"];
+    if (["출근", "퇴근", "출퇴"].some(kw => low.indexOf(kw) !== -1)) return ["출퇴"];
     for (let i = 0; i < TL_TAG_RULES.length; i++) {
       const pair = TL_TAG_RULES[i];
       if (pair[1].some(kw => low.indexOf(kw) !== -1)) return [pair[0]];
@@ -6802,6 +6802,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       b.textContent = tag;
       wrap.appendChild(b);
     });
+    const noneBtn = document.createElement("button");
+    noneBtn.type = "button";
+    noneBtn.className = "chip";
+    noneBtn.dataset.tlcat = "none";
+    noneBtn.textContent = "태그없음";
+    wrap.appendChild(noneBtn);
   })();
   const tlSearchInput = document.getElementById("tl-search");
   const tlSearchClear = document.getElementById("tl-search-clear");
@@ -7105,8 +7111,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       entries.forEach(entry => {
         const tw = entry.tw;
         const twCats = twGetCats(tw);
-        if (!ignoreCat && tlCat !== "all" && twCats.indexOf(tlCat) === -1 && !(Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1)) {
-          return;
+        if (!ignoreCat && tlCat !== "all") {
+          const hit = tlCat === "none"
+            ? twCats.length === 0
+            : (twCats.indexOf(tlCat) !== -1 || (Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1));
+          if (!hit) return;
         }
         const twEl = tlBuildTweetEl(tw, entry.items, date);
         twEl.dataset.n = String(entry.items.length);
@@ -7289,7 +7298,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       .filter(tw => tw && tw.m && tw.m.length)
       .filter(tw => tlFilter === "all" || String(tw.d || "").slice(0, 4) === tlFilter)
       .filter(tw => q || tlMonth === "all" || String(tw.d || "").slice(4, 6) === tlMonth)
-      .filter(tw => tlCat === "all" || twGetCats(tw).indexOf(tlCat) !== -1)
+      .filter(tw => tlCat === "all" || (tlCat === "none" ? twGetCats(tw).length === 0 : twGetCats(tw).indexOf(tlCat) !== -1))
       .filter(tw => tlTweetMatchesQuery(tw, q))
       .sort((a, b) => tlHotScore(b) - tlHotScore(a)
         || String(b.d || "").localeCompare(String(a.d || ""))
@@ -7371,7 +7380,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         if (tlFilter !== "all" && k.slice(0, 4) !== tlFilter) return false;
         if (tlFilter !== "all" && tlMonth !== "all" && k.slice(4, 6) !== tlMonth) return false;
         if (tlCat !== "all") {
-          const hasMatchingTweet = (tlPhotos.get(k) || []).some(p => p.tw && twGetCats(p.tw).indexOf(tlCat) !== -1);
+          const hasMatchingTweet = (tlPhotos.get(k) || []).some(p => p.tw && (tlCat === "none" ? twGetCats(p.tw).length === 0 : twGetCats(p.tw).indexOf(tlCat) !== -1));
           if (!hasMatchingTweet) return false;
         }
         return true;
