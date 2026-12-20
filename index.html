@@ -3252,6 +3252,8 @@ body:not(.edit-mode) .edit-only {
   flex-shrink: 0;
 }
 .vid-meta .twvid-meta-right { margin-left: auto; }
+.cafe-head .like-sm,
+.goods-meta .like-sm { margin-left: auto; flex-shrink: 0; }
 .vid-meta .like-sm {
   min-height: 20px;
   padding: 1px 6px;
@@ -5844,10 +5846,45 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     likeTap(btn);
   }, true);
   (function initHomeLike() {
-    const homeBtn = document.getElementById("home-like-btn");
-    if (!homeBtn) return;
-    likeRender(homeBtn);
-    likeFetchCounts(["home", "p:pb_2026", "p:pb_2025", "p:pb_2024", "p:sg2026", "p:sg2025", "p:sg2024"]);
+    const keys = ["home", "p:pb_2026", "p:pb_2025", "p:pb_2024", "p:sg2026", "p:sg2025", "p:sg2024"];
+    function makeLikePill(key, label) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "like-pill like-sm";
+      b.dataset.likeKey = key;
+      b.setAttribute("aria-label", label);
+      b.innerHTML = '<span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span>';
+      return b;
+    }
+    document.querySelectorAll("#sg-grid .cafe-card").forEach(card => {
+      const yr = card.dataset.year || "";
+      const head = card.querySelector(".cafe-head");
+      if (!yr || !head || head.querySelector(".like-pill")) return;
+      const key = "p:proj_sg_" + yr;
+      head.appendChild(makeLikePill(key, yr + " 시즌그리팅에 하트 보내기"));
+      keys.push(key);
+    });
+    document.querySelectorAll("#cafe-grid .cafe-card").forEach(card => {
+      const yr = card.dataset.year || "";
+      const head = card.querySelector(".cafe-head");
+      if (!yr || !head || head.querySelector(".like-pill")) return;
+      const key = "p:proj_cafe_" + yr;
+      head.appendChild(makeLikePill(key, yr + " 생일카페에 하트 보내기"));
+      keys.push(key);
+    });
+    document.querySelectorAll("#goods-grid .goods-card").forEach(card => {
+      const img = card.querySelector(".goods-frame img");
+      const meta = card.querySelector(".goods-meta");
+      if (!img || !meta || meta.querySelector(".like-pill")) return;
+      const src = img.getAttribute("src") || "";
+      const stem = src.split("/").pop().replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_.-]/g, "_");
+      if (!stem) return;
+      const key = "p:g_" + stem.slice(0, 56);
+      meta.appendChild(makeLikePill(key, (card.dataset.name || "굿즈") + "에 하트 보내기"));
+      keys.push(key);
+    });
+    document.querySelectorAll(".like-pill[data-like-key]").forEach(likeRender);
+    likeFetchCounts(keys);
   })();
 
   // GoatCounter click events (safe no-op if the counter script is unavailable)
