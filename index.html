@@ -6707,6 +6707,79 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     }
   }
+
+  // Android / Samsung navigation Back button support for overlays & tabs
+  (function setupBackHistory() {
+    if (!window.history || !history.pushState) return;
+    let isPopping = false;
+    let skipNextPop = false;
+    const overlays = [
+      { id: "pb-zoom", isOpen: el => !el.hidden, close: () => document.getElementById("pb-zoom-close")?.click() },
+      { id: "pb-viewer", isOpen: el => !el.hidden, close: () => document.getElementById("pb-close")?.click() },
+      { id: "tw-viewer", isOpen: el => !el.hidden, close: () => document.getElementById("tw-viewer-close")?.click() },
+      { id: "accounts-modal", isOpen: el => el.classList.contains("open"), close: () => document.getElementById("btn-accounts-close")?.click() },
+      { id: "lightbox-modal", isOpen: el => el.classList.contains("open"), close: () => document.getElementById("btn-close-lb")?.click() },
+    ];
+    const openState = new Map();
+    overlays.forEach(o => {
+      const el = document.getElementById(o.id);
+      if (!el) return;
+      openState.set(o.id, o.isOpen(el));
+      new MutationObserver(() => {
+        const now = o.isOpen(el);
+        const prev = openState.get(o.id);
+        openState.set(o.id, now);
+        if (now && !prev && !isPopping) {
+          history.pushState({ glOverlay: o.id }, "");
+        } else if (!now && prev && !isPopping && history.state && history.state.glOverlay === o.id) {
+          skipNextPop = true;
+          history.back();
+        }
+      }).observe(el, { attributes: true, attributeFilter: ["hidden", "class"] });
+    });
+
+    let lastTab = document.querySelector(".tab-btn.active")?.dataset.tab || "home";
+    try {
+      if (!history.state || (!history.state.glTab && !history.state.glOverlay)) {
+        history.replaceState({ glTab: lastTab }, "");
+      }
+    } catch (e) {}
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.tab;
+        if (!isPopping && nextTab && nextTab !== lastTab) {
+          lastTab = nextTab;
+          history.pushState({ glTab: nextTab }, "");
+        } else if (nextTab) {
+          lastTab = nextTab;
+        }
+      });
+    });
+
+    window.addEventListener("popstate", e => {
+      if (skipNextPop) { skipNextPop = false; return; }
+      for (const o of overlays) {
+        const el = document.getElementById(o.id);
+        if (el && o.isOpen(el)) {
+          isPopping = true;
+          o.close();
+          setTimeout(() => { isPopping = false; }, 0);
+          return;
+        }
+      }
+      const targetTab = (e.state && e.state.glTab) || "home";
+      const curTab = document.querySelector(".tab-btn.active")?.dataset.tab;
+      if (targetTab && targetTab !== curTab) {
+        const btn = document.querySelector('.tab-btn[data-tab="' + targetTab + '"]');
+        if (btn) {
+          isPopping = true;
+          btn.click();
+          setTimeout(() => { isPopping = false; }, 0);
+        }
+      }
+    });
+  })();
 })();
 </script>
 </body>
