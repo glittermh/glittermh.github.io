@@ -3031,7 +3031,7 @@ body:not(.edit-mode) .edit-only {
       </div>
       <div class="home-stats">
         <button class="home-visual-card" type="button" data-home-go="photos">
-          <img src="photobook/2026/front.jpg" loading="lazy" alt="사진 · 포토북 · 시그 캘린더">
+          <img src="photobook/2026/002.jpg" loading="lazy" alt="사진 · 포토북 · 시그 캘린더">
           <div class="home-visual-meta">
             <div>
               <div class="home-visual-title">사진 · 포토북 · 시그</div>
@@ -6587,8 +6587,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.remove("active"));
         chip.classList.add("active");
         vFilter = chip.dataset.vfilter;
-        vPage = 1;
-        renderVideos(false);
+        vLimit = VID_PAGE_SIZE;
+        renderVideos();
       }
     }
     setTab(tabName);
@@ -6604,8 +6604,22 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (!imgs.length) return null;
     return imgs[Math.floor(Math.random() * imgs.length)];
   }
+  const interiorPools = [
+    { dir: "photobook/2024", min: 2, max: 216 },
+    { dir: "photobook/2025", min: 2, max: 152 },
+    { dir: "photobook/2026", min: 2, max: 120 },
+    { dir: "sg-cal/2024", min: 2, max: 27 },
+    { dir: "sg-cal/2025", min: 2, max: 29 },
+    { dir: "sg-cal/2026", min: 2, max: 29 },
+  ];
+  const photoCardImg = document.querySelector("[data-home-go='photos'] img");
+  if (photoCardImg) {
+    const p = interiorPools[Math.floor(Math.random() * interiorPools.length)];
+    const n = p.min + Math.floor(Math.random() * (p.max - p.min + 1));
+    photoCardImg.src = p.dir + "/" + String(n).padStart(3, "0") + ".jpg";
+  }
+
   const coverPools = [
-    ["[data-home-go='photos'] img", "#tab-photos .pb-book3d-front img, #sgc-library .sgc-cover img"],
     ["[data-home-filter='sg'] img", "#sg-grid img[alt*='메인 포스터']"],
     ["[data-home-filter='goods'] img", "#goods-grid img"],
     ["[data-home-filter='cafe'] img", "#cafe-grid img[alt*='메인 포스터']"],
