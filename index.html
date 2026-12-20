@@ -2019,10 +2019,11 @@ body:not(.edit-mode) .edit-only {
 
 .pb-page-wrap {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
   min-width: 0;
@@ -2170,7 +2171,8 @@ body:not(.edit-mode) .edit-only {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 100%;
+  max-height: calc(100vh - 196px);
+  max-height: calc(100dvh - 196px);
   object-fit: contain;
   border-radius: 3px;
   background: #fff;
