@@ -1731,6 +1731,217 @@ html, body {
   line-height: 1;
 }
 
+/* ===== Admin mode (🔐 only with ?admin=1 session) ===== */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(29, 42, 58, 0.3);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.admin-modal-backdrop[hidden] { display: none; }
+
+.admin-modal {
+  width: 100%;
+  max-width: 320px;
+  padding: 22px 20px 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-elev);
+  box-shadow: 0 16px 44px rgba(85, 158, 232, 0.28);
+}
+
+.admin-modal-title {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.admin-pass-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-pass-input:focus {
+  border-color: var(--accent);
+  background: var(--bg-elev);
+}
+
+.admin-pass-err {
+  margin: 8px 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gl-pink-strong);
+}
+
+.admin-pass-err[hidden] { display: none; }
+
+.admin-pass-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent-strong);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.admin-pass-submit:active { transform: scale(0.98); }
+.admin-pass-submit:disabled { opacity: 0.6; }
+
+.admin-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.admin-bar[hidden] { display: none; }
+
+.admin-bar-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+}
+
+.admin-bar-exit {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-bar-exit:active { transform: scale(0.96); }
+
+body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+
+.tw-admin-bar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 5px 8px;
+  border-top: 1px dashed var(--border);
+  background: var(--bg-soft);
+}
+
+.tw-admin-cat,
+.tw-admin-del {
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: inherit;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tw-admin-cat {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  font-size: 12px;
+}
+
+.tw-admin-cat.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(110, 181, 247, 0.35);
+}
+
+.tw-admin-del {
+  flex: 0 0 auto;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-admin-del.delete {
+  color: var(--gl-pink-strong);
+  border-color: var(--gl-pink-border);
+  background: var(--gl-pink-soft);
+}
+
+.tw-admin-del.restore {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tw-admin-cat:active,
+.tw-admin-del:active { transform: scale(0.95); }
+.tw-admin-cat:disabled,
+.tw-admin-del:disabled { opacity: 0.5; }
+
+.tw-card.is-deleted { border-color: var(--gl-pink-border); }
+.tw-card.is-deleted > :not(.tw-admin-bar) {
+  opacity: 0.42;
+  filter: grayscale(0.35);
+}
+
+.admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  z-index: 1150;
+  transform: translate(-50%, 8px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(29, 42, 58, 0.88);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.admin-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 </style>
 </head>
 
@@ -2230,12 +2441,43 @@ html, body {
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
-  const TW_DATA = (function() { try { return JSON.parse($("#tw-data").textContent || "[]"); } catch (e) { return []; } })();
+  const RAW_TW_DATA = (function() { try { return JSON.parse($("#tw-data").textContent || "[]"); } catch (e) { return []; } })();
+  let TW_DATA = [];
+  const twMap = new Map();
+  let overrides = { del: [], move: {} };
   /* ---------- 4-emoji category ---------- */
   const CATS = ["🎞", "💖", "🐶", "🗑"];
   const CAT_NAMES = { "🎞": "폰카", "💖": "후기", "🐶": "컷", "🗑": "기타" };
   const CAL_CATS = ["🎞", "💖"];
   const tweetCat = tw => (tw && tw.c) || "";
+
+  /* ---------- admin mode (?admin=1) + live overrides ---------- */
+  const ADMIN_API = "https://glitter-likes.glittermh.workers.dev";
+  const ADMIN_SESSION_KEY = "puppy_admin_session";
+  const ADMIN_PASS_KEY = "puppy_admin_pass_v1";
+  let adminMode = false;
+  let adminAuthed = false;
+  let adminPass = "";
+  (function initAdminParam() {
+    let params = null;
+    try { params = new URLSearchParams(location.search); } catch (e) {}
+    if (!params) return;
+    const a = params.get("admin");
+    if (a === "1") {
+      try { sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); } catch (e) {}
+      try { sessionStorage.setItem("puppy_tab", "twitter"); } catch (e) {}
+      adminMode = true;
+    } else if (a === "0") {
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+      try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+      adminMode = false;
+    } else {
+      try { adminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (e) {}
+    }
+    if (a === "1" || a === "0") {
+      try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {}
+    }
+  })();
   const TW_BASE = "https://pub-4124d245d79b455bb1aae1919f545545.r2.dev/";
   const WMSG = "";
   const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -2491,9 +2733,14 @@ html, body {
 
   const twCatChips = $$("[data-twcat]");
   function syncTwCatChips() {
-    const counts = { all: TW_DATA.length };
+    const counts = { all: 0 };
     CATS.forEach(c => { counts[c] = 0; });
-    TW_DATA.forEach(tw => { const c = tweetCat(tw); if (c in counts) counts[c]++; });
+    TW_DATA.forEach(tw => {
+      if (tw.isDeleted) return;
+      counts.all++;
+      const c = tweetCat(tw);
+      if (c in counts) counts[c]++;
+    });
     twCatChips.forEach(b => {
       const v = b.dataset.twcat;
       const on = v === twCat;
@@ -2529,7 +2776,13 @@ html, body {
       return;
     }
     const shown = Math.min(filtered.length, twLimit);
-    for (let i = 0; i < shown; i++) twGrid.appendChild(buildTwCard(filtered[i], twTabFlat));
+    for (let i = 0; i < shown; i++) {
+      const tw = filtered[i];
+      const card = buildTwCard(tw, twTabFlat);
+      if (tw.isDeleted) card.classList.add("is-deleted");
+      attachAdminBar(card, tw);
+      twGrid.appendChild(card);
+    }
     if (filtered.length > shown) {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -2578,6 +2831,7 @@ html, body {
     TW_BY_DATE.clear();
     TW_DATA.forEach(tw => {
       if (!tw || !tw.d) return;
+      if (tw.isDeleted) return;
       if (CAL_CATS.indexOf(tweetCat(tw)) < 0) return;
       if (!TW_BY_DATE.has(tw.d)) TW_BY_DATE.set(tw.d, []);
       TW_BY_DATE.get(tw.d).push(tw);
@@ -3271,7 +3525,7 @@ html, body {
     if (!homeTwGrid) return;
     homeFlat.length = 0;
     homeTwGrid.innerHTML = "";
-    TW_DATA.filter(tw => tweetHasPhoto(tw) || tweetHasVideo(tw)).slice(0, 6)
+    TW_DATA.filter(tw => !tw.isDeleted && (tweetHasPhoto(tw) || tweetHasVideo(tw))).slice(0, 6)
       .forEach(tw => homeTwGrid.appendChild(buildTwCard(tw, homeFlat)));
   }
   function homeGo(tabName, opts) {
@@ -3465,14 +3719,324 @@ html, body {
     });
   }
 
+  /* ---------- live overrides & admin mode ---------- */
+  function normalizeOverrideState(data) {
+    return {
+      del: (data && Array.isArray(data.del)) ? data.del.filter(x => typeof x === "string") : [],
+      move: (data && data.move && typeof data.move === "object" && !Array.isArray(data.move)) ? data.move : {}
+    };
+  }
+
+  function applyOverrides() {
+    overrides = normalizeOverrideState(overrides);
+    const delSet = new Set(overrides.del);
+    const moves = overrides.move;
+    const showDeleted = adminMode && adminAuthed;
+    const next = [];
+    RAW_TW_DATA.forEach(raw => {
+      if (!raw || !raw.id) return;
+      const isDel = delSet.has(raw.id);
+      if (isDel && !showDeleted) return;
+      const tw = {};
+      for (const k in raw) {
+        if (Object.prototype.hasOwnProperty.call(raw, k)) tw[k] = raw[k];
+      }
+      if (Object.prototype.hasOwnProperty.call(moves, raw.id) && moves[raw.id]) tw.c = moves[raw.id];
+      if (isDel) tw.isDeleted = true;
+      next.push(tw);
+    });
+    TW_DATA = next;
+    twMap.clear();
+    TW_DATA.forEach(tw => { twMap.set(String(tw.id), tw); });
+    recomputeTwByDate();
+    syncTwSubtabLabels();
+    syncTwCatChips();
+    renderTwitter();
+    renderHomeTweets();
+    renderTimelineCalendar();
+    renderCalSelectedDay();
+  }
+
+  function syncTwSubtabLabels() {
+    let total = 0, photo = 0, video = 0;
+    TW_DATA.forEach(tw => {
+      if (tw.isDeleted) return;
+      total++;
+      if (tweetHasPhoto(tw)) photo++;
+      if (tweetHasVideo(tw)) video++;
+    });
+    $$("[data-twkind]").forEach(b => {
+      const k = b.dataset.twkind;
+      if (k === "all") b.textContent = "전체 (" + total + ")";
+      else if (k === "photo") b.textContent = "사진 (" + photo + ")";
+      else if (k === "video") b.textContent = "영상 (" + video + ")";
+    });
+  }
+
+  function fetchOverrides() {
+    return fetch(ADMIN_API + "/puppy/overrides", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        overrides = normalizeOverrideState(data);
+        applyOverrides();
+      })
+      .catch(() => {});
+  }
+
+  function attachAdminBar(card, tw) {
+    if (!(adminMode && adminAuthed)) return;
+    const bar = document.createElement("div");
+    bar.className = "tw-admin-bar";
+    const cur = tweetCat(tw);
+    const del = !!tw.isDeleted;
+    CATS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tw-admin-cat" + (c === cur ? " active" : "");
+      b.dataset.cat = c;
+      b.textContent = (c === "🎞" || c === "🗑") ? (c + "\uFE0F") : c;
+      b.setAttribute("aria-label", CAT_NAMES[c] + "로 이동");
+      b.setAttribute("aria-pressed", c === cur ? "true" : "false");
+      bar.appendChild(b);
+    });
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "tw-admin-del " + (del ? "restore" : "delete");
+    delBtn.textContent = del ? "복구" : "삭제";
+    delBtn.setAttribute("aria-label", del ? "삭제 취소하고 복구" : "삭제하기");
+    bar.appendChild(delBtn);
+    bar.addEventListener("click", e => {
+      const btn = e.target.closest ? e.target.closest("button") : null;
+      if (!btn) return;
+      e.stopPropagation();
+      if (btn.classList.contains("tw-admin-cat")) {
+        const cat = btn.dataset.cat;
+        if (!del && cat === cur) return;
+        runAdminMutation({ op: "move", id: tw.id, cat: cat }, btn);
+      } else if (btn.classList.contains("tw-admin-del")) {
+        runAdminMutation({ op: del ? "restore" : "delete", id: tw.id }, btn);
+      }
+    });
+    card.appendChild(bar);
+  }
+
+  let adminToastEl = null;
+  let adminToastTimer = null;
+  function showAdminToast(msg) {
+    if (!adminMode) return;
+    if (!adminToastEl) {
+      adminToastEl = document.createElement("div");
+      adminToastEl.className = "admin-toast";
+      adminToastEl.setAttribute("role", "status");
+      adminToastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(adminToastEl);
+    }
+    adminToastEl.textContent = msg;
+    adminToastEl.classList.add("show");
+    clearTimeout(adminToastTimer);
+    adminToastTimer = setTimeout(() => { if (adminToastEl) adminToastEl.classList.remove("show"); }, 1600);
+  }
+
+  async function runAdminMutation(payload, btn) {
+    if (btn && btn.disabled) return;
+    if (!adminPass) { showAdminPassModal(); return; }
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch(ADMIN_API + "/puppy/mutate", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json", "X-Admin-Pass": adminPass },
+        body: JSON.stringify(payload)
+      });
+      if (r.status === 401) {
+        adminAuthed = false;
+        adminPass = "";
+        try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+        applyOverrides();
+        showAdminPassModal("비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+        return;
+      }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (!data || !data.ok) throw new Error("bad response");
+      overrides = normalizeOverrideState(data);
+      applyOverrides();
+      showAdminToast("저장됐어요!");
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      showAdminToast("저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
+    }
+  }
+
+  let adminModalEl = null;
+  let adminBarEl = null;
+
+  async function verifyAdminPass(pass) {
+    if (!pass) return false;
+    try {
+      const r = await fetch(ADMIN_API + "/puppy/auth", {
+        method: "POST",
+        cache: "no-store",
+        headers: { "X-Admin-Pass": pass }
+      });
+      return r.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function buildAdminPassModal() {
+    const back = document.createElement("div");
+    back.id = "admin-pass-modal";
+    back.className = "admin-modal-backdrop";
+    const box = document.createElement("div");
+    box.className = "admin-modal";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "admin-modal-title");
+    const title = document.createElement("h3");
+    title.id = "admin-modal-title";
+    title.className = "admin-modal-title";
+    title.textContent = "🔐 관리자 비밀번호";
+    const input = document.createElement("input");
+    input.id = "admin-pass-input";
+    input.className = "admin-pass-input";
+    input.type = "password";
+    input.autocomplete = "current-password";
+    input.placeholder = "비밀번호";
+    input.setAttribute("aria-label", "관리자 비밀번호");
+    const err = document.createElement("p");
+    err.id = "admin-pass-err";
+    err.className = "admin-pass-err";
+    err.hidden = true;
+    const btn = document.createElement("button");
+    btn.id = "admin-pass-submit";
+    btn.className = "admin-pass-submit";
+    btn.type = "button";
+    btn.textContent = "확인";
+    btn.addEventListener("click", submitAdminPass);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitAdminPass(); } });
+    box.appendChild(title);
+    box.appendChild(input);
+    box.appendChild(err);
+    box.appendChild(btn);
+    back.appendChild(box);
+    return back;
+  }
+
+  function showAdminPassModal(errMsg) {
+    if (!adminModalEl) {
+      adminModalEl = buildAdminPassModal();
+      document.body.appendChild(adminModalEl);
+    }
+    const err = adminModalEl.querySelector("#admin-pass-err");
+    if (err) {
+      err.textContent = errMsg || "";
+      err.hidden = !errMsg;
+    }
+    adminModalEl.hidden = false;
+    setTimeout(() => {
+      if (!adminModalEl) return;
+      const inp = adminModalEl.querySelector("#admin-pass-input");
+      if (inp) { try { inp.focus(); } catch (e) {} }
+    }, 40);
+  }
+
+  async function submitAdminPass() {
+    if (!adminModalEl) return;
+    const input = adminModalEl.querySelector("#admin-pass-input");
+    const btn = adminModalEl.querySelector("#admin-pass-submit");
+    const err = adminModalEl.querySelector("#admin-pass-err");
+    const pass = input ? input.value : "";
+    if (!pass) {
+      if (err) { err.textContent = "비밀번호를 입력해 주세요."; err.hidden = false; }
+      if (input) { try { input.focus(); } catch (e) {} }
+      return;
+    }
+    if (btn) btn.disabled = true;
+    const ok = await verifyAdminPass(pass);
+    if (btn) btn.disabled = false;
+    if (!ok) {
+      if (err) { err.textContent = "비밀번호가 맞지 않아요. 다시 입력해 주세요."; err.hidden = false; }
+      if (input) { input.select(); try { input.focus(); } catch (e) {} }
+      return;
+    }
+    adminPass = pass;
+    adminAuthed = true;
+    try { localStorage.setItem(ADMIN_PASS_KEY, pass); } catch (e) {}
+    if (input) input.value = "";
+    if (err) err.hidden = true;
+    if (adminModalEl) adminModalEl.hidden = true;
+    onAdminAuthed();
+  }
+
+  function ensureAdminBar() {
+    if (adminBarEl) return;
+    const bar = document.createElement("div");
+    bar.id = "admin-bar";
+    bar.className = "admin-bar";
+    const label = document.createElement("span");
+    label.className = "admin-bar-label";
+    label.textContent = "🔐 관리자 모드";
+    const exit = document.createElement("button");
+    exit.id = "admin-bar-exit";
+    exit.className = "admin-bar-exit";
+    exit.type = "button";
+    exit.textContent = "나가기";
+    exit.addEventListener("click", exitAdminMode);
+    bar.appendChild(label);
+    bar.appendChild(exit);
+    document.body.appendChild(bar);
+    adminBarEl = bar;
+  }
+
+  function onAdminAuthed() {
+    ensureAdminBar();
+    document.body.classList.add("admin-on");
+    applyOverrides();
+  }
+
+  function exitAdminMode() {
+    adminMode = false;
+    adminAuthed = false;
+    adminPass = "";
+    try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+    try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+    if (adminBarEl && adminBarEl.parentNode) adminBarEl.parentNode.removeChild(adminBarEl);
+    adminBarEl = null;
+    if (adminModalEl && adminModalEl.parentNode) adminModalEl.parentNode.removeChild(adminModalEl);
+    adminModalEl = null;
+    if (adminToastEl && adminToastEl.parentNode) adminToastEl.parentNode.removeChild(adminToastEl);
+    adminToastEl = null;
+    document.body.classList.remove("admin-on");
+    applyOverrides();
+  }
+
+  function initAdminFlow() {
+    if (!adminMode) return;
+    let saved = "";
+    try { saved = localStorage.getItem(ADMIN_PASS_KEY) || ""; } catch (e) {}
+    if (!saved) { showAdminPassModal(); return; }
+    verifyAdminPass(saved).then(ok => {
+      if (ok) {
+        adminPass = saved;
+        adminAuthed = true;
+        onAdminAuthed();
+        return;
+      }
+      try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+      showAdminPassModal();
+    });
+  }
+
   /* ---------- init ---------- */
   syncGlToggle();
-  syncTwCatChips();
   renderVideos();
-  renderTwitter();
-  renderTimelineCalendar();
-  renderCalSelectedDay();
+  applyOverrides();
   setTab(savedTab);
+  fetchOverrides();
+  initAdminFlow();
 })();
 </script>
 </body>
