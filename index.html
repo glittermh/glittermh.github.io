@@ -6496,6 +6496,30 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   let twvidSort = "latest";
   let twvidLimit = TWVID_PAGE_SIZE;
 
+  const tlTagsRaw = (() => {
+    const el = document.getElementById("tl-tags");
+    if (!el) return {};
+    try { return JSON.parse(el.textContent || "{}"); } catch (_) { return {}; }
+  })();
+  const TL_TAG_RULES = [
+    ["공항", ["출국", "입국", "공항", "인천", "김포", "하네다", "나리타", "간사이"]],
+    ["팬싸", ["팬싸", "사인회", "대면"]],
+    ["콘서트", ["콘서트", "팬콘", "막콘", "사첵", "사운드체크", "투어", "beyond your memories", "luvity games", "viti festa", "date to crave", "sonorous", "masterpiece"]],
+    ["행사", ["행사", "페스티벌", "드림콘서트", "kcon", "케이콘", "쇼케이스", "시상식", "가요대제전", "가요대전", "가요대축제", "뮤직뱅크 글로벌", "아육대", "팬파티", "축제", "워터밤", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔", "음방", "방송", "공방", "시구"]],
+    ["출퇴", ["출근", "퇴근", "출퇴"]]
+  ];
+  function txtMatchCats(txt) {
+    if (!txt) return [];
+    const low = txt.toLowerCase();
+    if (["공항", "출국", "입국", "귀국"].some(kw => low.indexOf(kw) !== -1)) return ["공항"];
+    if (["출근", "퇴근", "출퇴"].some(kw => low.indexOf(kw) !== -1)) return ["출퇴"];
+    for (let i = 0; i < TL_TAG_RULES.length; i++) {
+      const pair = TL_TAG_RULES[i];
+      if (pair[1].some(kw => low.indexOf(kw) !== -1)) return [pair[0]];
+    }
+    return [];
+  }
+  function normTag(c) { return (c && GLITTER_TAG_ALIAS[c]) ? GLITTER_TAG_ALIAS[c] : c; }
   function twvidGetCats(entry) {
     if (!entry) return [];
     if (Array.isArray(entry.cats) && entry.cats.length) return entry.cats.map(normTag);
@@ -6803,30 +6827,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   let tlCat = "all";
   let tlQuery = "";
   let tlSort = "latest";
-  const tlTagsRaw = (() => {
-    const el = document.getElementById("tl-tags");
-    if (!el) return {};
-    try { return JSON.parse(el.textContent || "{}"); } catch (_) { return {}; }
-  })();
-  const TL_TAG_RULES = [
-    ["공항", ["출국", "입국", "공항", "인천", "김포", "하네다", "나리타", "간사이"]],
-    ["팬싸", ["팬싸", "사인회", "대면"]],
-    ["콘서트", ["콘서트", "팬콘", "막콘", "사첵", "사운드체크", "투어", "beyond your memories", "luvity games", "viti festa", "date to crave", "sonorous", "masterpiece"]],
-    ["행사", ["행사", "페스티벌", "드림콘서트", "kcon", "케이콘", "쇼케이스", "시상식", "가요대제전", "가요대전", "가요대축제", "뮤직뱅크 글로벌", "아육대", "팬파티", "축제", "워터밤", "뮤뱅", "음중", "인가", "엠카", "더쇼", "쇼챔", "음방", "방송", "공방", "시구"]],
-    ["출퇴", ["출근", "퇴근", "출퇴"]]
-  ];
-  function txtMatchCats(txt) {
-    if (!txt) return [];
-    const low = txt.toLowerCase();
-    if (["공항", "출국", "입국", "귀국"].some(kw => low.indexOf(kw) !== -1)) return ["공항"];
-    if (["출근", "퇴근", "출퇴"].some(kw => low.indexOf(kw) !== -1)) return ["출퇴"];
-    for (let i = 0; i < TL_TAG_RULES.length; i++) {
-      const pair = TL_TAG_RULES[i];
-      if (pair[1].some(kw => low.indexOf(kw) !== -1)) return [pair[0]];
-    }
-    return [];
-  }
-  function normTag(c) { return (c && GLITTER_TAG_ALIAS[c]) ? GLITTER_TAG_ALIAS[c] : c; }
+
   function twGetCats(tw) {
     if (Array.isArray(tw.cats) && tw.cats.length) return tw.cats.map(normTag);
     if (tw.cat) return [normTag(tw.cat)];
