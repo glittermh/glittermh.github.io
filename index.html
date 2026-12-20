@@ -3014,10 +3014,10 @@ body:not(.edit-mode) .edit-only {
       </div>
     </article>
 
-    <!-- 2. 최신 직캠 -->
+    <!-- 2. 추천 직캠 (접속마다 랜덤 4개) -->
     <div class="home-sec">
       <div class="home-sec-head">
-        <h2 class="home-sec-title">최신 직캠</h2>
+        <h2 class="home-sec-title">추천 직캠</h2>
         <button class="home-more-btn" id="home-more-videos" type="button">전체 보기 →</button>
       </div>
       <div id="home-vid-grid" class="vid-grid home-vid-grid"></div>
@@ -6544,14 +6544,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   });
 
 
-  // Home tab: latest fancams (latest 4 uploads by data-new) + archive summary
+  // Home tab: random 4 fancams from all 110 on each load
   const homeVidGrid = document.getElementById("home-vid-grid");
   if (homeVidGrid) {
-    allVidCards
-      .filter(card => card.dataset.new)
-      .sort((a, b) => Number(a.dataset.new) - Number(b.dataset.new))
-      .slice(0, 4)
-      .forEach(card => {
+    const pool = allVidCards.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    pool.slice(0, 4).forEach(card => {
       const clone = card.cloneNode(true);
       clone.removeAttribute("data-pop");
       clone.style.display = "";
