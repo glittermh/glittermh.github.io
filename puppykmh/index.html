@@ -332,15 +332,105 @@ html, body {
 
 .home-more-btn:active { opacity: 0.7; }
 
-.vid-grid.home-vid-grid {
-  margin-bottom: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Home · N년 전 오늘의 강바 */
+.home-otd[hidden] {
+  display: none !important;
 }
 
-@media (min-width: 700px) {
-  .vid-grid.home-vid-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.home-otd-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.home-otd-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background-color: var(--bg-elev);
+  background-image: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+  box-shadow: var(--shadow);
+  font-family: inherit;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.home-otd-card:active {
+  transform: scale(0.98);
+}
+
+.home-otd-thumb {
+  flex: 0 0 auto;
+  display: block;
+  width: 76px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.home-otd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-otd-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-otd-badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.home-otd-date {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.home-otd-counts {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.home-otd-snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.home-otd-arrow {
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1;
 }
 
 .home-stats {
@@ -2079,12 +2169,12 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
   <!-- 홈 -->
   <section id="tab-home" class="panel active">
-    <div class="home-sec">
+    <!-- N년 전 오늘의 강바 (정확히 같은 월·일 기록이 있는 과거 연도만) -->
+    <div class="home-sec home-otd" id="home-otd" hidden>
       <div class="home-sec-head">
-        <h2 class="home-sec-title">최신 영상</h2>
-        <button class="home-more-btn" id="home-more-videos" type="button">전체 보기 →</button>
+        <h2 class="home-sec-title" id="home-otd-title">🕰️ 오늘의 강바</h2>
       </div>
-      <div id="home-vid-grid" class="vid-grid home-vid-grid"></div>
+      <div class="home-otd-list" id="home-otd-list"></div>
     </div>
 
     <div class="home-sec">
@@ -3653,6 +3743,134 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     TW_DATA.filter(tw => !tw.isDeleted && (tweetHasPhoto(tw) || tweetHasVideo(tw))).slice(0, 6)
       .forEach(tw => homeTwGrid.appendChild(buildTwCard(tw, homeFlat)));
   }
+
+  /* ---------- Home: N년 전 오늘의 강바 (정확히 같은 월·일 기록이 있는 과거 연도만) ---------- */
+  const homeOtdSec = $("#home-otd");
+  const homeOtdTitle = $("#home-otd-title");
+  const homeOtdList = $("#home-otd-list");
+
+  function homeOtdOpen(key) {
+    tlCalState.y = Number(key.slice(0, 4));
+    tlCalState.m = Number(key.slice(4, 6));
+    tlSelectedKey = key;
+    setTab("timeline");
+    renderTimelineCalendar();
+    renderCalSelectedDay();
+    if (calDayBox) {
+      requestAnimationFrame(() => {
+        calDayBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  function renderHomeOnThisDay(kstNow) {
+    if (!homeOtdSec || !homeOtdList) return;
+    const base = kstNow instanceof Date ? kstNow : new Date(Date.now() + 9 * 3600 * 1000);
+    const curYear = base.getUTCFullYear();
+    const mmdd = pad2(base.getUTCMonth() + 1) + pad2(base.getUTCDate());
+    const yearSet = new Set();
+    TW_BY_DATE.forEach((_, k) => {
+      if (Number(k.slice(0, 4)) < curYear && k.slice(4, 8) === mmdd) yearSet.add(k.slice(0, 4));
+    });
+    YT_BY_DATE.forEach((_, k) => {
+      if (Number(k.slice(0, 4)) < curYear && k.slice(4, 8) === mmdd) yearSet.add(k.slice(0, 4));
+    });
+    const yearList = Array.from(yearSet).sort((a, b) => Number(b) - Number(a));
+    homeOtdList.innerHTML = "";
+    if (!yearList.length) {
+      homeOtdSec.hidden = true;
+      return;
+    }
+    const years = [];
+    yearList.forEach(yStr => {
+      const key = yStr + mmdd;
+      const tws = TW_BY_DATE.get(key) || [];
+      const ytv = YT_BY_DATE.get(key) || [];
+      if (!tws.length && !ytv.length) return;
+      const ago = curYear - Number(yStr);
+      if (years.indexOf(ago) === -1) years.push(ago);
+
+      let thumb = "";
+      let snippet = "";
+      for (let i = 0; i < tws.length; i++) {
+        const photos = tws[i].m || [];
+        if (photos.length) { thumb = photos[0]; break; }
+      }
+      if (!thumb) {
+        for (let i = 0; i < tws.length; i++) {
+          const vids = tws[i].v || [];
+          if (vids.length) { thumb = vids[0].e ? vids[0].p : TW_BASE + vids[0].p; break; }
+        }
+      }
+      if (!thumb && ytv.length) {
+        const im = ytv[0].querySelector("img");
+        if (im) thumb = im.getAttribute("src") || "";
+      }
+      for (let i = 0; i < tws.length; i++) {
+        if (tws[i].t) { snippet = String(tws[i].t).replace(/\s+/g, " ").trim(); break; }
+      }
+      if (!snippet && ytv.length) {
+        const titleEl = ytv[0].querySelector(".vid-title");
+        const subEl = ytv[0].querySelector(".vid-sub");
+        snippet = [titleEl ? titleEl.textContent.trim() : "", subEl ? subEl.textContent.trim() : ""].filter(Boolean).join(" · ");
+      }
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "home-otd-card";
+      card.setAttribute("aria-label", ago + "년 전 오늘 " + fmtDate(key) + " 달력에서 보기");
+
+      const th = document.createElement("span");
+      th.className = "home-otd-thumb";
+      if (thumb) {
+        const img = document.createElement("img");
+        img.src = thumb;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.alt = ago + "년 전 오늘 " + fmtDate(key) + " 강바";
+        th.appendChild(img);
+      }
+      card.appendChild(th);
+
+      const body = document.createElement("span");
+      body.className = "home-otd-body";
+      const badge = document.createElement("span");
+      badge.className = "home-otd-badge";
+      badge.textContent = ago + "년 전 오늘";
+      body.appendChild(badge);
+      const dateEl = document.createElement("span");
+      dateEl.className = "home-otd-date";
+      dateEl.textContent = fmtDate(key);
+      body.appendChild(dateEl);
+      if (snippet) {
+        const snEl = document.createElement("span");
+        snEl.className = "home-otd-counts home-otd-snippet";
+        snEl.textContent = snippet;
+        body.appendChild(snEl);
+      }
+      card.appendChild(body);
+
+      const arrow = document.createElement("span");
+      arrow.className = "home-otd-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "→";
+      card.appendChild(arrow);
+
+      card.addEventListener("click", () => homeOtdOpen(key));
+      homeOtdList.appendChild(card);
+    });
+    if (!homeOtdList.children.length) {
+      homeOtdSec.hidden = true;
+      return;
+    }
+    years.sort((a, b) => a - b);
+    if (homeOtdTitle) {
+      homeOtdTitle.textContent = "🕰️ " + (years.length === 1 ? years[0] : years.join("·")) + "년 전 오늘의 강바";
+    }
+    homeOtdSec.hidden = false;
+  }
+  window.__puppyOtdRender = renderHomeOnThisDay;
+
   function homeGo(tabName, opts) {
     opts = opts || {};
     if (tabName === "videos" && opts.vfilter) {
@@ -3672,19 +3890,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   (function initHome() {
-    const homeVidGrid = $("#home-vid-grid");
-    if (homeVidGrid) {
-      allVidCards
-        .slice()
-        .sort((a, b) => String(b.dataset.upload || "").localeCompare(String(a.dataset.upload || "")))
-        .slice(0, 4)
-        .forEach(card => {
-          const c = card.cloneNode(true);
-          c.style.display = "";
-          c.querySelectorAll("img").forEach(im => { im.loading = "lazy"; });
-          homeVidGrid.appendChild(c);
-        });
-    }
     const homeTwGrid = $("#home-tw-grid");
     if (homeTwGrid) {
       renderHomeTweets();
@@ -3693,8 +3898,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         if (btn) openViewer(homeFlat, Number(btn.dataset.flat));
       });
     }
-    const homeMoreVideos = $("#home-more-videos");
-    if (homeMoreVideos) homeMoreVideos.addEventListener("click", () => homeGo("videos"));
     const homeMoreTwitter = $("#home-more-twitter");
     if (homeMoreTwitter) homeMoreTwitter.addEventListener("click", () => homeGo("twitter"));
     $$("[data-home-go]").forEach(btn => btn.addEventListener("click", () => {
@@ -3886,6 +4089,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     syncTwCatChips();
     renderTwitter();
     renderHomeTweets();
+    renderHomeOnThisDay();
     renderTimelineCalendar();
     renderCalSelectedDay();
   }
