@@ -6612,11 +6612,18 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           return ia.localeCompare(ib);
         });
       }
-      orderedTwVids.forEach(o => vg.appendChild(buildTwVidCard(o.entry, o.vid)));
+      orderedTwVids.forEach(o => vg.appendChild(buildTwVidCard(o.entry, o.vid, { withLike: true })));
       wrap.appendChild(lab);
       wrap.appendChild(vg);
       art.appendChild(wrap);
     }
+    const dayLikeKeys = [];
+    art.querySelectorAll(".vid-card").forEach(vc => { ensureYtLike(vc); });
+    art.querySelectorAll(".like-pill[data-like-key]").forEach(btn => {
+      likeRender(btn);
+      dayLikeKeys.push(btn.dataset.likeKey);
+    });
+    if (dayLikeKeys.length) likeFetchCounts(dayLikeKeys);
     return art;
   }
 
