@@ -426,6 +426,36 @@ html, body {
   border-color: transparent;
 }
 
+.tw-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.tw-sort-btn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tw-sort-btn:active { transform: scale(0.97); }
+
+.tw-sort-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
 .btn-add {
   min-height: 44px;
   padding: 0 16px;
@@ -4928,11 +4958,14 @@ body:not(.edit-mode) .edit-only {
       <div class="toolbar">
         <div class="chips" role="group" aria-label="트위터 영상 분류">
           <button class="chip active" data-twvfilter="all" type="button">전체 (294)</button>
-          <button class="chip" data-twvfilter="hot" type="button">Hot</button>
           <button class="chip" data-twvfilter="2026" type="button">2026</button>
           <button class="chip" data-twvfilter="2025" type="button">2025</button>
           <button class="chip" data-twvfilter="2024" type="button">2024</button>
           <button class="chip" data-twvfilter="2023" type="button">2023</button>
+        </div>
+        <div class="tw-sort-wrap" role="group" aria-label="정렬">
+          <button class="tw-sort-btn active" data-twvsort="latest" type="button" aria-pressed="true">최신순</button>
+          <button class="tw-sort-btn" data-twvsort="popular" type="button" aria-pressed="false">인기순</button>
         </div>
       </div>
       <div id="twvid-grid" class="twvid-grid"></div>
@@ -4956,11 +4989,14 @@ body:not(.edit-mode) .edit-only {
     <div class="toolbar">
       <div class="chips" role="group" aria-label="연도 선택">
         <button class="chip active" data-tlfilter="all" type="button">전체</button>
-        <button class="chip" data-tlfilter="hot" type="button">Hot</button>
         <button class="chip" data-tlfilter="2026" type="button">2026</button>
         <button class="chip" data-tlfilter="2025" type="button">2025</button>
         <button class="chip" data-tlfilter="2024" type="button">2024</button>
         <button class="chip" data-tlfilter="2023" type="button">2023</button>
+      </div>
+      <div class="tw-sort-wrap" role="group" aria-label="정렬">
+        <button class="tw-sort-btn active" data-tlsort="latest" type="button" aria-pressed="true">최신순</button>
+        <button class="tw-sort-btn" data-tlsort="popular" type="button" aria-pressed="false">인기순</button>
       </div>
     </div>
     <div id="tl-month-chips" class="tl-month-chips" role="group" aria-label="월 선택"></div>
@@ -6058,6 +6094,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const TW_VID_BASE = "https://pub-4124d245d79b455bb1aae1919f545545.r2.dev/";
   const TWVID_PAGE_SIZE = 20;
   let twvidFilter = "all";
+  let twvidSort = "latest";
   let twvidLimit = TWVID_PAGE_SIZE;
   const twvidGrid = document.getElementById("twvid-grid");
   const twvidPager = document.getElementById("twvid-pager");
@@ -6182,16 +6219,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function renderTwVideos() {
     if (!twvidGrid) return;
-    let list;
-    if (twvidFilter === "hot") {
-      list = TWVID_ALL.slice().sort((a, b) =>
-        ((b.entry.rt + b.entry.fav) - (a.entry.rt + a.entry.fav)) ||
+    let list = twvidFilter === "all"
+      ? TWVID_ALL.slice()
+      : TWVID_ALL.filter(x => String(x.entry.d || "").slice(0, 4) === twvidFilter);
+    if (twvidSort === "popular") {
+      list.sort((a, b) =>
+        (((Number(b.entry.rt) || 0) + (Number(b.entry.fav) || 0)) -
+         ((Number(a.entry.rt) || 0) + (Number(a.entry.fav) || 0))) ||
         String(b.entry.ts || "").localeCompare(String(a.entry.ts || ""))
       );
-    } else if (twvidFilter === "all") {
-      list = TWVID_ALL;
-    } else {
-      list = TWVID_ALL.filter(x => String(x.entry.d || "").slice(0, 4) === twvidFilter);
     }
     twvidGrid.innerHTML = "";
     twvidPager.innerHTML = "";
@@ -6237,6 +6273,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   });
 
+  document.querySelectorAll("[data-twvsort]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      twvidSort = btn.dataset.twvsort === "popular" ? "popular" : "latest";
+      document.querySelectorAll("[data-twvsort]").forEach(b => {
+        const on = b.dataset.twvsort === twvidSort;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      twvidLimit = TWVID_PAGE_SIZE;
+      renderTwVideos();
+      trackEvent("click/twvideo/sort/" + twvidSort);
+    });
+  });
+
   function applyVideoTab(vt) {
     const target = vt === "twitter" ? "twitter" : "youtube";
     document.querySelectorAll("[data-vtabfilter]").forEach(b => {
@@ -6278,6 +6328,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   let tlMonth = "all";
   let tlCat = "all";
   let tlQuery = "";
+  let tlSort = "latest";
   const tlTagsRaw = (() => {
     const el = document.getElementById("tl-tags");
     if (!el) return {};
@@ -6702,7 +6753,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function renderTimelineMonthChips() {
     if (!tlMonthChips) return;
-    if (tlQuery.trim() || tlFilter === "all" || tlFilter === "hot") {
+    if (tlQuery.trim() || tlFilter === "all") {
       tlMonthChips.hidden = true;
       tlMonthChips.innerHTML = "";
       return;
@@ -6766,17 +6817,18 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return twGetCats(tw).some(c => c.toLowerCase().indexOf(q) !== -1);
   }
 
-  function renderHotTimeline() {
+  function renderPopularTimeline() {
     const q = tlQuery.trim().toLowerCase();
     const ranked = TW_DATA
       .filter(tw => tw && tw.m && tw.m.length)
+      .filter(tw => tlFilter === "all" || String(tw.d || "").slice(0, 4) === tlFilter)
+      .filter(tw => tlMonth === "all" || String(tw.d || "").slice(4, 6) === tlMonth)
       .filter(tw => tlCat === "all" || twGetCats(tw).indexOf(tlCat) !== -1)
       .filter(tw => tlTweetMatchesQuery(tw, q))
       .sort((a, b) => tlHotScore(b) - tlHotScore(a)
         || String(b.d || "").localeCompare(String(a.d || ""))
         || String(b.ts || "").localeCompare(String(a.ts || "")));
-    const top = ranked.slice(0, 20);
-    if (!top.length) {
+    if (!ranked.length) {
       const emp = document.createElement("div");
       emp.className = "empty-box";
       const pe = document.createElement("p");
@@ -6785,7 +6837,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       tlList.appendChild(emp);
       return;
     }
-    top.forEach((tw, i) => {
+    const shown = Math.min(ranked.length, tlLimit);
+    ranked.slice(0, shown).forEach((tw, i) => {
       const date = tlFormatDate(tw.d);
       const y = Number(tw.d.slice(0, 4)), m = Number(tw.d.slice(4, 6)), d = Number(tw.d.slice(6, 8));
       const dow = tlDow[new Date(y, m - 1, d).getDay()];
@@ -6818,6 +6871,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       if (items.length) art.appendChild(tlBuildTweetEl(tw, items, date));
       tlList.appendChild(art);
     });
+    if (ranked.length > shown) {
+      const pager = document.createElement("div");
+      pager.className = "pager";
+      const moreBtn = document.createElement("button");
+      moreBtn.type = "button";
+      moreBtn.className = "pager-btn";
+      moreBtn.textContent = "더 보기 (" + shown + " / " + ranked.length + ")";
+      moreBtn.addEventListener("click", () => {
+        tlLimit += TL_PAGE_SIZE;
+        renderTimeline(true);
+      });
+      pager.appendChild(moreBtn);
+      tlList.appendChild(pager);
+    }
   }
 
   const TL_PAGE_SIZE = 20;
@@ -6827,8 +6894,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (!tlList) return;
     if (!keepLimit) tlLimit = TL_PAGE_SIZE;
     tlList.innerHTML = "";
-    if (tlFilter === "hot") {
-      renderHotTimeline();
+    if (tlSort === "popular") {
+      renderPopularTimeline();
       return;
     }
     const q = tlQuery.trim().toLowerCase();
@@ -7006,7 +7073,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     btn.addEventListener("click", () => {
       const val = btn.dataset.tlfilter;
       setTimelineFilter(val, true);
-      if (val !== "all" && val !== "hot") {
+      if (val !== "all") {
         let maxKey = 0;
         tlAllKeys.forEach(k => { if (k.slice(0, 4) === val) maxKey = Math.max(maxKey, Number(k)); });
         if (maxKey) {
@@ -7015,6 +7082,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           renderTimelineCalendar();
         }
       }
+    });
+  });
+
+  document.querySelectorAll("[data-tlsort]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      tlSort = btn.dataset.tlsort === "popular" ? "popular" : "latest";
+      document.querySelectorAll("[data-tlsort]").forEach(b => {
+        const on = b.dataset.tlsort === tlSort;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      tlLimit = TL_PAGE_SIZE;
+      renderTimeline();
+      trackEvent("click/timeline/sort/" + tlSort);
     });
   });
   const tlCalPicker = document.getElementById("tl-cal-picker");
