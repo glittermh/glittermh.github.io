@@ -5359,6 +5359,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       img.loading = "lazy";
       img.decoding = "async";
       img.draggable = false;
+      img.addEventListener("error", () => {
+        if (!img.dataset.retried) {
+          img.dataset.retried = "1";
+          setTimeout(() => { img.src = src + "?r=1"; }, 600);
+        }
+      });
       img.addEventListener("load", () => {
         const w = img.naturalWidth, h = img.naturalHeight;
         if (!w || !h) return;
