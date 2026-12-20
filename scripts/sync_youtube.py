@@ -26,6 +26,9 @@ Ordering rules:
   * `data-new="1"` .. `data-new="10"` mark the 10 most recent YouTube uploads
     (newest = 1) for the "New" chip. A newly added video becomes data-new="1"
     and existing ranks shift +1; anything past 10 drops its data-new.
+  * `data-views="<int>"` holds the YouTube view count used by the 최신순·인기순
+    sort toggle. New cards receive the count shown on the channel /videos tab
+    (exact when YouTube prints the full number, rounded when it prints e.g. 3.2K).
 index.html is only rewritten when something actually changed.
 """
 
@@ -178,8 +181,40 @@ def _collect_lockups(node, out: list) -> None:
             _collect_lockups(v, out)
 
 
+def parse_compact_views(text: str) -> int | None:
+    """Turn a YouTube view string like '3.2K views' / '1.2 thousand views' into an int."""
+    m = re.search(r"([\d.,]+)\s*(K|M|B|thousand|million|billion)?\s*views?", text, re.I)
+    if not m:
+        return None
+    try:
+        n = float(m.group(1).replace(",", ""))
+    except ValueError:
+        return None
+    unit = (m.group(2) or "").lower()
+    mult = {"": 1, "k": 1000, "thousand": 1000, "m": 10**6, "million": 10**6, "b": 10**9, "billion": 10**9}[unit]
+    return int(round(n * mult))
+
+
+def lockup_view_count(lv: dict) -> int | None:
+    """View count from a channel /videos lockup metadata row, when YouTube includes it."""
+    md = lv.get("metadata", {}).get("lockupMetadataViewModel", {})
+    rows = md.get("metadata", {}).get("contentMetadataViewModel", {}).get("metadataRows", []) or []
+    for row in rows:
+        for part in row.get("metadataParts", []) or []:
+            for candidate in (part.get("accessibilityLabel") or "", (part.get("text") or {}).get("content") or ""):
+                if "view" not in candidate.lower():
+                    continue
+                exact = re.search(r"([\d,]+)\s*views?", candidate)
+                if exact:
+                    return int(exact.group(1).replace(",", ""))
+                v = parse_compact_views(candidate)
+                if v is not None:
+                    return v
+    return None
+
+
 def parse_videos_tab(page_html: str) -> list[dict]:
-    """Return [{'id', 'title'}] from the channel /videos tab, newest first."""
+    """Return [{'id', 'title', 'views'}] from the channel /videos tab, newest first."""
     data = _extract_json_after(page_html, "ytInitialData")
     if not isinstance(data, dict):
         raise ValueError("ytInitialData not found in videos tab HTML")
@@ -202,7 +237,7 @@ def parse_videos_tab(page_html: str) -> list[dict]:
         if not isinstance(title, str) or not title.strip():
             continue
         seen.add(vid)
-        videos.append({"id": vid, "title": title.strip()})
+        videos.append({"id": vid, "title": title.strip(), "views": lockup_view_count(lv)})
     return videos
 
 
@@ -329,10 +364,11 @@ def find_existing_ids(index_html: str) -> set[str]:
     return set(re.findall(r'href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', index_html))
 
 
-def render_card(vid: str, raw_title: str, code: str, year: str) -> str:
+def render_card(vid: str, raw_title: str, code: str, year: str, views: int | None = None) -> str:
     esc_title = html.escape(raw_title, quote=True)
     esc_clean = html.escape(clean_title(raw_title), quote=True)
-    return f'''      <a class="vid-card" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-year="{year}">
+    views_attr = f' data-views="{int(views)}"' if views is not None else ""
+    return f'''      <a class="vid-card" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-year="{year}"{views_attr}>
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" loading="lazy" alt="{esc_title}"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -505,6 +541,7 @@ def plan_new_videos(tab: list[dict] | None, feed: list[dict] | None, existing: s
             "code": code,
             "year": year,
             "code_source": source,
+            "views": tab_ids[vid].get("views") if vid in tab_ids else None,
         })
     return items
 
@@ -542,7 +579,7 @@ def main(argv=None) -> int:
     for it in reversed(items):  # newest upload first (gets data-new="1")
         log(f"  + {it['id']} | {it['code']} (from {it['code_source']}) | {it['title']} -> {clean_title(it['title'])}")
     for it in reversed(items):  # newest upload first -> data-new="1"
-        cards.append(render_card(it["id"], it["title"], it["code"], it["year"]))
+        cards.append(render_card(it["id"], it["title"], it["code"], it["year"], it.get("views")))
 
     new_html = apply_cards(index_html, cards)
     if args.dry_run:

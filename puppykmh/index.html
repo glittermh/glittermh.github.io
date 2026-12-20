@@ -1802,6 +1802,16 @@ html, body {
 
 .sheet-backdrop.open { display: flex; }
 
+#switch-modal {
+  align-items: flex-start;
+  padding: 68px 14px 16px;
+}
+
+#switch-modal .sheet {
+  border-radius: 20px;
+  padding-bottom: 20px;
+}
+
 .sheet {
   width: 100%;
   max-width: 420px;
@@ -2036,14 +2046,17 @@ html, body {
 }
 
 .chips.tw-sort-chips {
-  margin-left: auto;
+  justify-content: flex-end;
   gap: 5px;
+  margin: 0 0 10px;
 }
 
 .chips.tw-sort-chips .chip {
-  min-height: 36px;
-  padding: 0 11px;
-  font-size: 12.5px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -2473,8 +2486,12 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         <button class="chip" data-vfilter="에딧" type="button">에딧 (3)</button>
       </div>
     </div>
+    <div class="chips tw-sort-chips" role="group" aria-label="정렬">
+      <button class="chip active" data-ytsort="latest" type="button" aria-pressed="true">최신순</button>
+      <button class="chip" data-ytsort="popular" type="button" aria-pressed="false">인기순</button>
+    </div>
     <div id="vid-grid" class="vid-grid">
-      <a class="vid-card" href="https://www.youtube.com/watch?v=nzOkXVY-Pz4" target="_blank" rel="noopener" data-year="202612" data-cat="직캠" data-upload="2026-12-04" data-sort="20261204">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=nzOkXVY-Pz4" target="_blank" rel="noopener" data-year="202612" data-cat="직캠" data-upload="2026-12-04" data-sort="20261204" data-views="351">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/nzOkXVY-Pz4/hqdefault.jpg" loading="lazy" alt="261204 크래비티 헬로라이브 대면 팬싸 LOUDER 직캠 CRAVITY 4K FULLCAM"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2485,7 +2502,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">헬로라이브 대면 팬싸</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=tiA4yUdnZw4" target="_blank" rel="noopener" data-year="202611" data-cat="브이로그" data-upload="2026-12-01" data-sort="20261130">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=tiA4yUdnZw4" target="_blank" rel="noopener" data-year="202611" data-cat="브이로그" data-upload="2026-12-01" data-sort="20261130" data-views="597">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/tiA4yUdnZw4/hqdefault.jpg" loading="lazy" alt="[Vlog] 홍콩 팬싸 브이로그 | 러비티 강바 하트 크래비티 민희 | 1박3일 일정 무리무리 | 261128-30"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2496,7 +2513,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">1박 3일</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=1zWR8Vlp5Kc" target="_blank" rel="noopener" data-year="202609" data-cat="브이로그" data-upload="2026-10-18" data-sort="20261017">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=1zWR8Vlp5Kc" target="_blank" rel="noopener" data-year="202609" data-cat="브이로그" data-upload="2026-10-18" data-sort="20261017" data-views="1081">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/1zWR8Vlp5Kc/hqdefault.jpg" loading="lazy" alt="[Vlog] 숏로그 였던 LOUDER 활동 러비티 브이로그 | 누나 크래비티에요..? | 사녹 갔다 팬싸 갔다 라디오 갔다 행사 갔다 | #크래비티 #민희 260930-261017"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2507,7 +2524,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">사녹 · 팬싸 · 라디오 · 행사</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=_UbAbqe3v5c" target="_blank" rel="noopener" data-year="202608" data-cat="브이로그" data-upload="2026-08-09" data-sort="20260809">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=_UbAbqe3v5c" target="_blank" rel="noopener" data-year="202608" data-cat="브이로그" data-upload="2026-08-09" data-sort="20260809" data-views="504">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/_UbAbqe3v5c/hqdefault.jpg" loading="lazy" alt="[Vlog] 어게인 가오슝 브이로그 with 크크루 | #크래비티 kwave 💨 260806-09"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2518,7 +2535,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">with 크크루 · K-WAVE</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=hB_5LLY02R8" target="_blank" rel="noopener" data-year="202605" data-cat="브이로그" data-upload="2026-06-01" data-sort="20260602">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=hB_5LLY02R8" target="_blank" rel="noopener" data-year="202605" data-cat="브이로그" data-upload="2026-06-01" data-sort="20260602" data-views="369">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/hB_5LLY02R8/hqdefault.jpg" loading="lazy" alt="[Vlog] 말레이시아 🇲🇾 #크래비티 | Asia Top Music Festival | 내힘들다..🥵 | 러비티 브이로그 260530-0602"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2529,7 +2546,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">Asia Top Music Festival</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=FCWyB0flKeg" target="_blank" rel="noopener" data-year="202605" data-cat="브이로그" data-upload="2026-05-17" data-sort="20260517">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=FCWyB0flKeg" target="_blank" rel="noopener" data-year="202605" data-cat="브이로그" data-upload="2026-05-17" data-sort="20260517" data-views="242">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/FCWyB0flKeg/hqdefault.jpg" loading="lazy" alt="[Vlog] 恋じゃない？ #크래비티 일본 콘서트 Burn 러비티 브이로그"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2540,7 +2557,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">일본 콘서트 Burn</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=QELAsj6DJ3s" target="_blank" rel="noopener" data-year="202605" data-cat="브이로그" data-upload="2026-05-17" data-sort="20260517">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=QELAsj6DJ3s" target="_blank" rel="noopener" data-year="202605" data-cat="브이로그" data-upload="2026-05-17" data-sort="20260517" data-views="1003">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/QELAsj6DJ3s/hqdefault.jpg" loading="lazy" alt="[Vlog] #크래비티 AWAKE 컴백 브이로그 | 팝업 리스닝 GV 음악방송 팬싸까지 | 바쁘다 바빠 러비티"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2551,7 +2568,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">팝업 · 리스닝 · GV · 음악방송 · 팬싸</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=2L_OMwD1Uig" target="_blank" rel="noopener" data-year="202604" data-cat="브이로그" data-upload="2026-04-25" data-sort="20260425">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=2L_OMwD1Uig" target="_blank" rel="noopener" data-year="202604" data-cat="브이로그" data-upload="2026-04-25" data-sort="20260425" data-views="1553">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/2L_OMwD1Uig/hqdefault.jpg" loading="lazy" alt="[Vlog] #민희 기아타이거즈 시구 보러간 브이로그 | 두번째 승리요정 | 창억떡 마싯다 | 러비티 브이로그 260425 #크래비티"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2562,7 +2579,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">두번째 승리요정</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=jSM1lsGv_wU" target="_blank" rel="noopener" data-year="202604" data-cat="브이로그" data-upload="2026-04-05" data-sort="20260405">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=jSM1lsGv_wU" target="_blank" rel="noopener" data-year="202604" data-cat="브이로그" data-upload="2026-04-05" data-sort="20260405" data-views="716">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/jSM1lsGv_wU/hqdefault.jpg" loading="lazy" alt="[Vlog] #크래비티 민희따라 평러즈 in 순천 | 동천 벚꽃 구경 | 순천만 국제정원 | 러비티 브이로그 260404-05"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2573,7 +2590,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">동천 벚꽃 · 순천만 국제정원</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=RcYELmosInc" target="_blank" rel="noopener" data-year="202604" data-cat="브이로그" data-upload="2026-04-01" data-sort="20260401">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=RcYELmosInc" target="_blank" rel="noopener" data-year="202604" data-cat="브이로그" data-upload="2026-04-01" data-sort="20260401" data-views="572">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/RcYELmosInc/hqdefault.jpg" loading="lazy" alt="[Vlog] 강바 아님 시바 in 대전 | 한화 이글스 #유나이트 시구 보러가요 | 성심당 털기 | 러비티 브이로그 260401"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2584,7 +2601,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">한화 이글스 시구 · 성심당</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=1Q-9kydB_eg" target="_blank" rel="noopener" data-year="202512" data-cat="브이로그" data-upload="2025-12-08" data-sort="20251208">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=1Q-9kydB_eg" target="_blank" rel="noopener" data-year="202512" data-cat="브이로그" data-upload="2025-12-08" data-sort="20251208" data-views="694">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/1Q-9kydB_eg/hqdefault.jpg" loading="lazy" alt="가오슝 AAA 브이로그 with 포도 크크루 🍇🍋 핍이랑 강바랑 삼구랑 크래비티랑 #크래비티 #민희 #정모 #CRAVITY #AAA"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2595,7 +2612,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">with 포도 크크루</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=gkY6Ay-SP9I" target="_blank" rel="noopener" data-year="202508" data-cat="브이로그" data-upload="2025-09-05" data-sort="20250901">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=gkY6Ay-SP9I" target="_blank" rel="noopener" data-year="202508" data-cat="브이로그" data-upload="2025-09-05" data-sort="20250901" data-views="620">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/gkY6Ay-SP9I/hqdefault.jpg" loading="lazy" alt="[Vlog] 가평 앤나 방콕 퍼담기 🇹🇭 | 태국에서 30시간 체류기 with 크래비티 한스푼 🐰🐶💖 | 러비티 팬콘 브이로그"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2606,7 +2623,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">태국 팬콘 브이로그</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=KdGlrWtJSk0" target="_blank" rel="noopener" data-year="202507" data-cat="브이로그" data-upload="2025-08-06" data-sort="20250806">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=KdGlrWtJSk0" target="_blank" rel="noopener" data-year="202507" data-cat="브이로그" data-upload="2025-08-06" data-sort="20250806" data-views="435">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/KdGlrWtJSk0/hqdefault.jpg" loading="lazy" alt="[Vlog] KCON LA 🇺🇸 | 강민희 개미남 드드 | 산타모니카 두번 간 썰 | 할리우드 거리 | BCD 순두부 맛있더라? | 러비티 브이로그"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2617,7 +2634,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">5박 7일 · 미국 로스앤젤레스</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=nFfXWvX5ptA" target="_blank" rel="noopener" data-year="202506" data-cat="직캠" data-upload="2025-06-29" data-sort="20250628">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=nFfXWvX5ptA" target="_blank" rel="noopener" data-year="202506" data-cat="직캠" data-upload="2025-06-29" data-sort="20250628" data-views="1963">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/nFfXWvX5ptA/hqdefault.jpg" loading="lazy" alt="[4K FANCAM] 크래비티 (CRAVITY) - SET NET G0?! 직캠 @ 250628 메이크스타 팬싸 쇼킹케이팝"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2628,7 +2645,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">메이크스타 팬싸 · 쇼킹케이팝</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=BMT9_T77SnE" target="_blank" rel="noopener" data-year="202505" data-cat="브이로그" data-upload="2025-06-03" data-sort="20250601">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=BMT9_T77SnE" target="_blank" rel="noopener" data-year="202505" data-cat="브이로그" data-upload="2025-06-03" data-sort="20250601" data-views="286">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/BMT9_T77SnE/hqdefault.jpg" loading="lazy" alt="[Vlog] 강바랑 민희랑 말레이시아 퍼담기 🇲🇾 | 쿠알라룸푸르 조아 | KLCC 트윈 타워 | KPOP MASTERZ #에이티즈 #크래비티 | 러비티 브이로그"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2639,7 +2656,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">KPOP MASTERZ · 쿠알라룸푸르</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=18tcIEWI5zk" target="_blank" rel="noopener" data-year="202505" data-cat="브이로그" data-upload="2025-05-17" data-sort="20250512">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=18tcIEWI5zk" target="_blank" rel="noopener" data-year="202505" data-cat="브이로그" data-upload="2025-05-17" data-sort="20250512" data-views="661">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/18tcIEWI5zk/hqdefault.jpg" loading="lazy" alt="[Vlog] 강바 인생 첫 케이콘 ✈ with 민희 | 일본 여행 가챠만 돌리다 끝나버림 💸 | 러비티 브이로그 250508-12 KCON"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2650,7 +2667,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">KCON JAPAN · with 민희</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=UjVluVTPkJk" target="_blank" rel="noopener" data-year="202505" data-cat="에딧" data-upload="2025-05-07" data-sort="20250507">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=UjVluVTPkJk" target="_blank" rel="noopener" data-year="202505" data-cat="에딧" data-upload="2025-05-07" data-sort="20250507" data-views="85">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/UjVluVTPkJk/hqdefault.jpg" loading="lazy" alt="[💖] Love Language from #민희"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2661,7 +2678,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">민희 폰카</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=cmr3jKSqLiU" target="_blank" rel="noopener" data-year="202504" data-cat="브이로그" data-upload="2025-04-28" data-sort="20250427">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=cmr3jKSqLiU" target="_blank" rel="noopener" data-year="202504" data-cat="브이로그" data-upload="2025-04-28" data-sort="20250427" data-views="588">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/cmr3jKSqLiU/hqdefault.jpg" loading="lazy" alt="[Vlog] 민희따라 챔필가요🎵 승요 강바 등장 💖 250427 기아 시구 러비티 브이로그 #민희 #크래비티"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2672,7 +2689,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">기아 시구</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=BHS6WYda8xQ" target="_blank" rel="noopener" data-year="202412" data-cat="에딧" data-upload="2024-12-30" data-sort="20241230">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=BHS6WYda8xQ" target="_blank" rel="noopener" data-year="202412" data-cat="에딧" data-upload="2024-12-30" data-sort="20241230" data-views="132">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/BHS6WYda8xQ/hqdefault.jpg" loading="lazy" alt="2024 #크래비티 #민희 연말결산 💖"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2683,7 +2700,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">#크래비티 #민희</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=kO9B0mcF7_I" target="_blank" rel="noopener" data-year="202409" data-cat="에딧" data-upload="2024-09-03" data-sort="20240903">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=kO9B0mcF7_I" target="_blank" rel="noopener" data-year="202409" data-cat="에딧" data-upload="2024-09-03" data-sort="20240903" data-views="71">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/kO9B0mcF7_I/hqdefault.jpg" loading="lazy" alt="2023 #민희 연말결산 💖"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2694,7 +2711,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">#민희</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=-kFrE6wts6w" target="_blank" rel="noopener" data-year="202311" data-cat="직캠" data-upload="2024-11-06" data-sort="20231102">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=-kFrE6wts6w" target="_blank" rel="noopener" data-year="202311" data-cat="직캠" data-upload="2024-11-06" data-sort="20231102" data-views="179">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/-kFrE6wts6w/hqdefault.jpg" loading="lazy" alt="231102 크래비티 스테이션제트 아로하 민희 직캠"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2705,7 +2722,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">스테이션제트</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=OJ3BIGeZ34E" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230618">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=OJ3BIGeZ34E" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230618" data-views="26">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/OJ3BIGeZ34E/hqdefault.jpg" loading="lazy" alt="230618 크래비티 콘서트 FLIP THE FRAME 민희 직캠 마스터피스 시카고"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2716,7 +2733,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">콘서트 마스터피스 시카고</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=n5D91R_7cxM" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230618">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=n5D91R_7cxM" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230618" data-views="59">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/n5D91R_7cxM/hqdefault.jpg" loading="lazy" alt="230618 크래비티 콘서트 VENI VIDI VICI 민희 직캠 마스터피스 시카고"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2727,7 +2744,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">콘서트 마스터피스 시카고</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=6zQYul9NxeE" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230616">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=6zQYul9NxeE" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230616" data-views="99">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/6zQYul9NxeE/hqdefault.jpg" loading="lazy" alt="230616 크래비티 콘서트 VIVID 민희 직캠 마스터피스 뉴욕"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2738,7 +2755,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">콘서트 마스터피스 뉴욕</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=ND7b8E9VBYg" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230616">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=ND7b8E9VBYg" target="_blank" rel="noopener" data-year="202306" data-cat="직캠" data-upload="2024-11-17" data-sort="20230616" data-views="35">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/ND7b8E9VBYg/hqdefault.jpg" loading="lazy" alt="230616 크래비티 콘서트 FLY 민희 직캠 마스터피스 뉴욕"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2749,7 +2766,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <p class="vid-sub">콘서트 마스터피스 뉴욕</p>
         </div>
       </a>
-      <a class="vid-card" href="https://www.youtube.com/watch?v=3UMGh3D95j0" target="_blank" rel="noopener" data-year="202302" data-cat="직캠" data-upload="2024-11-05" data-sort="20230218">
+      <a class="vid-card" href="https://www.youtube.com/watch?v=3UMGh3D95j0" target="_blank" rel="noopener" data-year="202302" data-cat="직캠" data-upload="2024-11-05" data-sort="20230218" data-views="109">
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/3UMGh3D95j0/hqdefault.jpg" loading="lazy" alt="230218 크래비티 팬콘 아드레날린 민희 직캠"></div>
         <div class="vid-body">
           <div class="vid-meta">
@@ -2780,10 +2797,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         <button class="chip" data-twy="2024" type="button" aria-pressed="false">2024</button>
         <button class="chip" data-twy="2023" type="button" aria-pressed="false">2023</button>
       </div>
-      <div class="chips tw-sort-chips" role="group" aria-label="정렬">
-        <button class="chip active" data-twsort="latest" type="button" aria-pressed="true">최신순</button>
-        <button class="chip" data-twsort="popular" type="button" aria-pressed="false">인기순</button>
-      </div>
+    </div>
+    <div class="chips tw-sort-chips" role="group" aria-label="정렬">
+      <button class="chip active" data-twsort="latest" type="button" aria-pressed="true">최신순</button>
+      <button class="chip" data-twsort="popular" type="button" aria-pressed="false">인기순</button>
     </div>
     <div id="tw-grid" class="twgrid"></div>
     <div id="tw-pager" class="pager"></div>
@@ -3100,10 +3117,24 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   const allVidCards = $$("#vid-grid .vid-card");
   const VID_PAGE_SIZE = 20;
   let vFilter = "all";
+  let vSort = "latest";
   let vLimit = VID_PAGE_SIZE;
+  let vidDomOrder = "orig";
 
   function renderVideos() {
-    const filtered = vFilter === "all" ? allVidCards : allVidCards.filter(c => c.dataset.cat === vFilter);
+    const base = vFilter === "all" ? allVidCards : allVidCards.filter(c => c.dataset.cat === vFilter);
+    let filtered = base;
+    if (vSort === "popular") {
+      filtered = base
+        .map((c, i) => ({ c, i, views: Number(c.dataset.views) || 0 }))
+        .sort((a, b) => (b.views - a.views) || (a.i - b.i))
+        .map(x => x.c);
+      filtered.forEach(c => vidGrid.appendChild(c));
+      vidDomOrder = "popular";
+    } else if (vidDomOrder !== "orig") {
+      allVidCards.forEach(c => vidGrid.appendChild(c));
+      vidDomOrder = "orig";
+    }
     allVidCards.forEach(c => { c.style.display = "none"; });
     const shown = Math.min(filtered.length, vLimit);
     filtered.slice(0, shown).forEach(c => { c.style.display = ""; });
@@ -3117,10 +3148,23 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       vidPager.appendChild(btn);
     }
   }
+  function syncYtSortChips() {
+    $$("[data-ytsort]").forEach(b => {
+      const on = b.dataset.ytsort === vSort;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
   $$("[data-vfilter]").forEach(btn => btn.addEventListener("click", () => {
     $$("[data-vfilter]").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     vFilter = btn.dataset.vfilter;
+    vLimit = VID_PAGE_SIZE;
+    renderVideos();
+  }));
+  $$("[data-ytsort]").forEach(btn => btn.addEventListener("click", () => {
+    vSort = btn.dataset.ytsort === "popular" ? "popular" : "latest";
+    syncYtSortChips();
     vLimit = VID_PAGE_SIZE;
     renderVideos();
   }));
@@ -4420,8 +4464,9 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
   function homeGo(tabName, opts) {
     opts = opts || {};
-    if (tabName === "videos" && opts.vfilter) {
-      vFilter = opts.vfilter;
+    if (tabName === "videos" && (opts.vfilter || opts.ytsort)) {
+      if (opts.vfilter) vFilter = opts.vfilter;
+      if (opts.ytsort) { vSort = opts.ytsort === "popular" ? "popular" : "latest"; syncYtSortChips(); }
       vLimit = VID_PAGE_SIZE;
       $$("[data-vfilter]").forEach(b => b.classList.toggle("active", b.dataset.vfilter === vFilter));
       renderVideos();
