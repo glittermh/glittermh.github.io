@@ -6822,7 +6822,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const ranked = TW_DATA
       .filter(tw => tw && tw.m && tw.m.length)
       .filter(tw => tlFilter === "all" || String(tw.d || "").slice(0, 4) === tlFilter)
-      .filter(tw => tlMonth === "all" || String(tw.d || "").slice(4, 6) === tlMonth)
+      .filter(tw => q || tlMonth === "all" || String(tw.d || "").slice(4, 6) === tlMonth)
       .filter(tw => tlCat === "all" || twGetCats(tw).indexOf(tlCat) !== -1)
       .filter(tw => tlTweetMatchesQuery(tw, q))
       .sort((a, b) => tlHotScore(b) - tlHotScore(a)
