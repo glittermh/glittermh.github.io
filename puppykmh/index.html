@@ -1854,18 +1854,26 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
 .tw-admin-bar {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 3px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   padding: 7px 5px 8px;
   border-top: 1px dashed var(--border);
   background: var(--bg-soft);
 }
 
+.tw-admin-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
 .tw-admin-cat,
-.tw-admin-del {
-  height: 28px;
+.tw-admin-del,
+.tw-admin-date {
+  height: 30px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--bg-elev);
@@ -1894,7 +1902,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
 .tw-admin-del {
   flex: 0 0 auto;
-  padding: 0 6px;
+  padding: 0 8px;
   font-size: 11px;
   font-weight: 800;
 }
@@ -1911,10 +1919,66 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   background: var(--accent-soft);
 }
 
+.tw-admin-date-wrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tw-admin-date-wrap .tw-admin-date {
+  width: 100%;
+}
+
+.tw-admin-date {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tw-admin-date.overridden {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tw-admin-date-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .tw-admin-cat:active,
-.tw-admin-del:active { transform: scale(0.95); }
+.tw-admin-del:active,
+.tw-admin-date:active { transform: scale(0.95); }
 .tw-admin-cat:disabled,
-.tw-admin-del:disabled { opacity: 0.5; }
+.tw-admin-del:disabled,
+.tw-admin-date:disabled { opacity: 0.5; }
+
+.tw-cal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 .tw-card.is-deleted { border-color: var(--gl-pink-border); }
 .tw-card.is-deleted > :not(.tw-admin-bar) {
@@ -2444,7 +2508,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   const RAW_TW_DATA = (function() { try { return JSON.parse($("#tw-data").textContent || "[]"); } catch (e) { return []; } })();
   let TW_DATA = [];
   const twMap = new Map();
-  let overrides = { del: [], move: {} };
+  let overrides = { del: [], move: {}, date: {} };
   /* ---------- 4-emoji category ---------- */
   const CATS = ["🎞", "💖", "🐶", "🗑"];
   const CAT_NAMES = { "🎞": "폰카", "💖": "후기", "🐶": "컷", "🗑": "기타" };
@@ -2484,6 +2548,13 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   const pad2 = n => String(n).padStart(2, "0");
   const fmtDate = key => key.slice(0, 4) + "." + key.slice(4, 6) + "." + key.slice(6, 8);
   const shortDate = key => key.slice(2, 4) + "." + key.slice(4, 6) + "." + key.slice(6, 8);
+  const calIso = key => {
+    const s = String(key || "");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    if (/^\d{8}$/.test(s)) return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8);
+    return "";
+  };
+  const calCompact = key => calIso(key).replace(/-/g, "");
   const fmtDur = sec => { const s = Math.max(0, Math.round(Number(sec) || 0)); return Math.floor(s / 60) + ":" + pad2(s % 60); };
   const DOW = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -2698,6 +2769,14 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     dateEl.className = "tw-date";
     dateEl.textContent = shortDate(tw.d);
     metaL.appendChild(dateEl);
+    const cardOvDate = overrides.date[String(tw.id)];
+    if (cardOvDate && /^\d{4}-\d{2}-\d{2}$/.test(cardOvDate)) {
+      const pill = document.createElement("span");
+      pill.className = "tw-cal-pill";
+      pill.textContent = "📅 " + shortDate(cardOvDate.replace(/-/g, ""));
+      pill.setAttribute("aria-label", "달력 날짜 " + fmtDate(cardOvDate.replace(/-/g, "")) + "로 수정됨");
+      metaL.appendChild(pill);
+    }
     meta.appendChild(metaL);
     const lnk = document.createElement("a");
     lnk.className = "tw-src";
@@ -2830,11 +2909,14 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   function recomputeTwByDate() {
     TW_BY_DATE.clear();
     TW_DATA.forEach(tw => {
-      if (!tw || !tw.d) return;
+      if (!tw) return;
+      /* 달력 날짜: 관리자 모드에서 📅로 지정한 날짜(YYYY-MM-DD)가 있으면 그 날짜에 올린다 */
+      const dkey = calCompact(tw.calDate || tw.d);
+      if (!dkey) return;
       if (tw.isDeleted) return;
       if (CAL_CATS.indexOf(tweetCat(tw)) < 0) return;
-      if (!TW_BY_DATE.has(tw.d)) TW_BY_DATE.set(tw.d, []);
-      TW_BY_DATE.get(tw.d).push(tw);
+      if (!TW_BY_DATE.has(dkey)) TW_BY_DATE.set(dkey, []);
+      TW_BY_DATE.get(dkey).push(tw);
     });
     TW_BY_DATE.forEach(list => list.sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || ""))));
   }
@@ -3114,6 +3196,15 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     const txt = document.createElement("span");
     txt.className = "tl-tweet-text";
     txt.textContent = tw.t || fmtDate(key);
+    tHead.appendChild(txt);
+    const dayOvDate = overrides.date[String(tw.id)];
+    if (dayOvDate && /^\d{4}-\d{2}-\d{2}$/.test(dayOvDate)) {
+      const pill = document.createElement("span");
+      pill.className = "tw-cal-pill";
+      pill.textContent = "📅 " + shortDate(dayOvDate.replace(/-/g, ""));
+      pill.setAttribute("aria-label", "달력 날짜 " + fmtDate(dayOvDate.replace(/-/g, "")) + "로 수정됨");
+      tHead.appendChild(pill);
+    }
     const lnk = document.createElement("a");
     lnk.className = "tl-tweet-link";
     lnk.href = tw.u;
@@ -3121,7 +3212,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     lnk.rel = "noopener";
     lnk.setAttribute("aria-label", "원본 트윗 보기");
     lnk.textContent = "↗";
-    tHead.appendChild(txt);
     tHead.appendChild(lnk);
     twEl.appendChild(tHead);
 
@@ -3721,9 +3811,17 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
   /* ---------- live overrides & admin mode ---------- */
   function normalizeOverrideState(data) {
+    const date = {};
+    if (data && data.date && typeof data.date === "object" && !Array.isArray(data.date)) {
+      Object.keys(data.date).forEach(id => {
+        const v = data.date[id];
+        if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) date[id] = v;
+      });
+    }
     return {
       del: (data && Array.isArray(data.del)) ? data.del.filter(x => typeof x === "string") : [],
-      move: (data && data.move && typeof data.move === "object" && !Array.isArray(data.move)) ? data.move : {}
+      move: (data && data.move && typeof data.move === "object" && !Array.isArray(data.move)) ? data.move : {},
+      date: date
     };
   }
 
@@ -3731,6 +3829,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     overrides = normalizeOverrideState(overrides);
     const delSet = new Set(overrides.del);
     const moves = overrides.move;
+    const dates = overrides.date;
     const next = [];
     RAW_TW_DATA.forEach(raw => {
       if (!raw || !raw.id) return;
@@ -3740,6 +3839,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         if (Object.prototype.hasOwnProperty.call(raw, k)) tw[k] = raw[k];
       }
       if (Object.prototype.hasOwnProperty.call(moves, raw.id) && moves[raw.id]) tw.c = moves[raw.id];
+      const ovDate = Object.prototype.hasOwnProperty.call(dates, raw.id) ? dates[raw.id] : "";
+      tw.calDate = (ovDate && /^\d{4}-\d{2}-\d{2}$/.test(ovDate)) ? ovDate : raw.d;
       next.push(tw);
     });
     TW_DATA = next;
@@ -3785,6 +3886,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     if (!(adminMode && adminAuthed)) return;
     const bar = document.createElement("div");
     bar.className = "tw-admin-bar";
+    const rowTop = document.createElement("div");
+    rowTop.className = "tw-admin-row tw-admin-row-top";
+    const rowBot = document.createElement("div");
+    rowBot.className = "tw-admin-row tw-admin-row-bottom";
     const cur = tweetCat(tw);
     const del = !!tw.isDeleted;
     CATS.forEach(c => {
@@ -3795,14 +3900,49 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       b.textContent = (c === "🎞" || c === "🗑") ? (c + "\uFE0F") : c;
       b.setAttribute("aria-label", "분류: " + CAT_NAMES[c]);
       b.setAttribute("aria-pressed", c === cur ? "true" : "false");
-      bar.appendChild(b);
+      rowTop.appendChild(b);
     });
+    const key = String(tw.id);
+    const ovDate = overrides.date[key];
+    const hasOv = typeof ovDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(ovDate);
+    const dateWrap = document.createElement("div");
+    dateWrap.className = "tw-admin-date-wrap";
+    const dateBtn = document.createElement("button");
+    dateBtn.type = "button";
+    dateBtn.className = "tw-admin-date" + (hasOv ? " overridden" : "");
+    dateBtn.textContent = hasOv ? ("📅 " + shortDate(ovDate.replace(/-/g, ""))) : "📅 날짜";
+    dateBtn.setAttribute("aria-label", hasOv ? ("달력 날짜 " + fmtDate(ovDate.replace(/-/g, "")) + " 수정하기") : "달력 날짜 수정하기");
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.className = "tw-admin-date-input";
+    dateInput.setAttribute("aria-label", "달력에 표시할 날짜");
+    dateInput.value = calIso(tw.calDate || tw.d);
+    dateInput.addEventListener("click", e => e.stopPropagation());
+    dateInput.addEventListener("change", e => {
+      e.stopPropagation();
+      runAdminMutation({ op: "date", id: tw.id, date: dateInput.value }, dateBtn);
+    });
+    dateBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      dateInput.value = calIso(tw.calDate || tw.d);
+      try {
+        if (typeof dateInput.showPicker === "function") dateInput.showPicker();
+        else dateInput.click();
+      } catch (err) {
+        try { dateInput.click(); } catch (_) {}
+      }
+    });
+    dateWrap.appendChild(dateBtn);
+    dateWrap.appendChild(dateInput);
+    rowBot.appendChild(dateWrap);
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "tw-admin-del " + (del ? "restore" : "delete");
     delBtn.textContent = del ? "복구" : "삭제";
     delBtn.setAttribute("aria-label", del ? "삭제 취소하고 복구" : "삭제하기");
-    bar.appendChild(delBtn);
+    rowBot.appendChild(delBtn);
+    bar.appendChild(rowTop);
+    bar.appendChild(rowBot);
     bar.addEventListener("click", e => {
       const btn = e.target.closest ? e.target.closest("button") : null;
       if (!btn) return;
@@ -3811,6 +3951,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         const cat = btn.dataset.cat;
         if (!del && cat === cur) return;
         runAdminMutation({ op: "move", id: tw.id, cat: cat }, btn);
+      } else if (btn.classList.contains("tw-admin-date")) {
+        // dateBtn has its own listener; nothing else here
       } else if (btn.classList.contains("tw-admin-del")) {
         runAdminMutation({ op: del ? "restore" : "delete", id: tw.id }, btn);
       }
