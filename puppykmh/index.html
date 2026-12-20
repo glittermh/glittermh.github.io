@@ -2153,10 +2153,10 @@ html, body {
     </div>
     <div class="chips tw-cat-chips" role="group" aria-label="트윗 분류">
       <button class="chip active" data-twcat="all" type="button" aria-pressed="true">전체</button>
-      <button class="chip" data-twcat="🎞" type="button" aria-pressed="false">🎞 (199)</button>
-      <button class="chip" data-twcat="💖" type="button" aria-pressed="false">💖 (115)</button>
-      <button class="chip" data-twcat="🐶" type="button" aria-pressed="false">🐶 (82)</button>
-      <button class="chip" data-twcat="🗑" type="button" aria-pressed="false">🗑 (81)</button>
+      <button class="chip" data-twcat="🎞" type="button" aria-pressed="false"><span class="cat-ico">🎞️</span> <span>(199)</span></button>
+      <button class="chip" data-twcat="💖" type="button" aria-pressed="false"><span class="cat-ico">💖</span> <span>(115)</span></button>
+      <button class="chip" data-twcat="🐶" type="button" aria-pressed="false"><span class="cat-ico">🐶</span> <span>(82)</span></button>
+      <button class="chip" data-twcat="🗑" type="button" aria-pressed="false"><span class="cat-ico">🗑️</span> <span>(81)</span></button>
     </div>
     <div class="toolbar">
       <div class="chips" role="group" aria-label="연도">
@@ -2499,7 +2499,10 @@ html, body {
       const on = v === twCat;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (v !== "all") b.textContent = v + " (" + (counts[v] || 0) + ")";
+      if (v !== "all") {
+        const ico = (v === "🎞" || v === "🗑") ? (v + "\uFE0F") : v;
+        b.innerHTML = `<span class="cat-ico">${ico}</span> <span>(${counts[v] || 0})</span>`;
+      }
     });
   }
 
