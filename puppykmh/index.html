@@ -1335,6 +1335,14 @@ html, body {
   color: var(--text-mute);
 }
 
+.tw-hot-stat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gl-pink-strong);
+  white-space: nowrap;
+}
+
 .tw-src {
   font-size: 10.5px;
   font-weight: 700;
@@ -1841,6 +1849,18 @@ html, body {
   white-space: nowrap;
 }
 
+.chips.tw-sort-chips {
+  margin-left: auto;
+  gap: 5px;
+}
+
+.chips.tw-sort-chips .chip {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
 .tw-meta-l {
   display: inline-flex;
   align-items: center;
@@ -2183,6 +2203,14 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         <button class="home-more-btn" id="home-reroll-twitter" type="button">↻ 다시 뽑기</button>
       </div>
       <div id="home-tw-grid" class="twgrid"></div>
+    </div>
+
+    <div class="home-sec">
+      <div class="home-sec-head">
+        <h2 class="home-sec-title">🔥 HOT 트윗</h2>
+        <button class="home-more-btn" id="home-more-hot" type="button">전체 보기 →</button>
+      </div>
+      <div id="home-hot-grid" class="twgrid"></div>
     </div>
 
     <div class="home-sec">
@@ -2565,6 +2593,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         <button class="chip" data-twy="2024" type="button" aria-pressed="false">2024</button>
         <button class="chip" data-twy="2023" type="button" aria-pressed="false">2023</button>
       </div>
+      <div class="chips tw-sort-chips" role="group" aria-label="정렬">
+        <button class="chip active" data-twsort="latest" type="button" aria-pressed="true">최신순</button>
+        <button class="chip" data-twsort="popular" type="button" aria-pressed="false">인기순</button>
+      </div>
     </div>
     <div id="tw-grid" class="twgrid"></div>
     <div id="tw-pager" class="pager"></div>
@@ -2844,7 +2876,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   }
 
   /* ---------- Twitter card ---------- */
-  function buildTwCard(tw, flat) {
+  function buildTwCard(tw, flat, opts) {
     const card = document.createElement("article");
     card.className = "tw-card";
     card.dataset.id = tw.id;
@@ -2904,6 +2936,12 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     dateEl.className = "tw-date";
     dateEl.textContent = shortDate(tw.d);
     metaL.appendChild(dateEl);
+    if (opts && typeof opts.hotFav === "number") {
+      const hotStat = document.createElement("span");
+      hotStat.className = "tw-hot-stat";
+      hotStat.textContent = "♥ " + fmtHotFav(opts.hotFav);
+      metaL.appendChild(hotStat);
+    }
     meta.appendChild(metaL);
     const lnk = document.createElement("a");
     lnk.className = "tw-src";
@@ -2931,6 +2969,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   let twKind = "all";
   let twYear = "all";
   let twCat = "all";
+  let twSort = "latest";
   let twLimit = TW_PAGE_SIZE;
   let twTabFlat = [];
 
@@ -2972,6 +3011,13 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     twGrid.innerHTML = "";
     twPager.innerHTML = "";
     const filtered = TW_DATA.filter(twMatches);
+    if (twSort === "popular") {
+      filtered.sort((a, b) => {
+        const diff = ((Number(b.fav) || 0) + (Number(b.rt) || 0)) - ((Number(a.fav) || 0) + (Number(a.rt) || 0));
+        if (diff) return diff;
+        return String(b.ts || "").localeCompare(String(a.ts || ""));
+      });
+    }
     if (!filtered.length) {
       const emp = document.createElement("div");
       emp.className = "empty-box";
@@ -3022,6 +3068,20 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     twCat = (val !== "all" && twCat === val) ? "all" : val;
     twLimit = TW_PAGE_SIZE;
     syncTwCatChips();
+    renderTwitter();
+  }));
+  const twSortChips = $$("[data-twsort]");
+  function syncTwSortChips() {
+    twSortChips.forEach(b => {
+      const on = b.dataset.twsort === twSort;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  twSortChips.forEach(btn => btn.addEventListener("click", () => {
+    twSort = btn.dataset.twsort === "popular" ? "popular" : "latest";
+    twLimit = TW_PAGE_SIZE;
+    syncTwSortChips();
     renderTwitter();
   }));
 
@@ -3735,6 +3795,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
   /* ---------- Home ---------- */
   const homeFlat = [];
+  const homeHotFlat = [];
   let homeTwPickIds = [];
   function shuffleInPlace(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
@@ -3770,6 +3831,23 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     }
     homeTwPickIds = picked.map(tw => String(tw.id));
     picked.forEach(tw => homeTwGrid.appendChild(buildTwCard(tw, homeFlat)));
+  }
+  /* home HOT 트윗: 좋아요+리트윗 상위 4개 (사진·영상이 있는 🎞·💖·🐶 트윗만) */
+  function fmtHotFav(n) {
+    n = Number(n) || 0;
+    if (n >= 10000) return (Math.floor(n / 1000) / 10).toFixed(1) + "만";
+    return n.toLocaleString("en-US");
+  }
+  function renderHomeHot() {
+    const grid = $("#home-hot-grid");
+    if (!grid) return;
+    homeHotFlat.length = 0;
+    grid.innerHTML = "";
+    const top = homeTwEligible()
+      .map(tw => ({ tw: tw, score: (Number(tw.fav) || 0) + (Number(tw.rt) || 0), fav: Number(tw.fav) || 0 }))
+      .sort((a, b) => b.score - a.score || b.fav - a.fav || String(b.tw.ts || "").localeCompare(String(a.tw.ts || "")))
+      .slice(0, 4);
+    top.forEach(item => grid.appendChild(buildTwCard(item.tw, homeHotFlat, { hotFav: item.fav })));
   }
 
   /* ---------- Home: N년 전 오늘의 강바 (정확히 같은 월·일 기록이 있는 과거 연도만) ---------- */
@@ -3920,10 +3998,15 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       $$("[data-vfilter]").forEach(b => b.classList.toggle("active", b.dataset.vfilter === vFilter));
       renderVideos();
     }
-    if (tabName === "twitter" && opts.twKind) {
-      twKind = opts.twKind;
-      twLimit = TW_PAGE_SIZE;
-      $$("[data-twkind]").forEach(b => b.classList.toggle("active", b.dataset.twkind === twKind));
+    if (tabName === "twitter") {
+      const nextSort = opts.twSort === "popular" ? "popular" : "latest";
+      if (nextSort !== twSort) { twSort = nextSort; twLimit = TW_PAGE_SIZE; }
+      if (opts.twKind) {
+        twKind = opts.twKind;
+        twLimit = TW_PAGE_SIZE;
+        $$("[data-twkind]").forEach(b => b.classList.toggle("active", b.dataset.twkind === twKind));
+      }
+      syncTwSortChips();
       renderTwitter();
     }
     setTab(tabName);
@@ -3939,6 +4022,15 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         if (btn) openViewer(homeFlat, Number(btn.dataset.flat));
       });
     }
+    const homeHotGrid = $("#home-hot-grid");
+    if (homeHotGrid) {
+      homeHotGrid.addEventListener("click", e => {
+        const btn = e.target.closest ? e.target.closest(".tw-media[data-flat]") : null;
+        if (btn) openViewer(homeHotFlat, Number(btn.dataset.flat));
+      });
+    }
+    const homeMoreHot = $("#home-more-hot");
+    if (homeMoreHot) homeMoreHot.addEventListener("click", () => homeGo("twitter", { twSort: "popular" }));
     const homeRerollTwitter = $("#home-reroll-twitter");
     if (homeRerollTwitter) homeRerollTwitter.addEventListener("click", () => renderHomeTweets(true));
     $$("[data-home-go]").forEach(btn => btn.addEventListener("click", () => {
@@ -4130,6 +4222,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     syncTwCatChips();
     renderTwitter();
     renderHomeTweets();
+    renderHomeHot();
     renderHomeOnThisDay();
     renderTimelineCalendar();
     renderCalSelectedDay();
