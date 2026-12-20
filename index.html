@@ -3251,6 +3251,7 @@ body:not(.edit-mode) .edit-only {
   gap: 5px;
   flex-shrink: 0;
 }
+.vid-meta .twvid-meta-right { margin-left: auto; }
 .vid-meta .like-sm {
   min-height: 20px;
   padding: 1px 6px;
@@ -5769,9 +5770,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const liked = likeIsLiked(key);
     const count = Number(likeCounts[key]) || 0;
     btn.classList.toggle("is-liked", liked);
-    btn.disabled = liked;
     btn.setAttribute("aria-pressed", liked ? "true" : "false");
-    btn.setAttribute("aria-label", (liked ? "하트 보냄" : "하트 보내기") + " · " + count + "개");
+    btn.setAttribute("aria-label", (liked ? "하트 취소" : "하트 보내기") + " · " + count + "개");
     const h = btn.querySelector(".like-heart");
     const c = btn.querySelector(".like-count");
     if (h) h.textContent = liked ? "💖" : "🤍";
@@ -5798,22 +5798,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   }
   function likeTap(btn) {
     const key = btn && btn.dataset ? btn.dataset.likeKey : null;
-    if (!key || !LIKE_KEY_RE.test(key) || likeIsLiked(key) || likePending[key]) return;
+    if (!key || !LIKE_KEY_RE.test(key) || likePending[key]) return;
+    const wasLiked = likeIsLiked(key);
+    const delta = wasLiked ? -1 : 1;
     const prevCount = Number(likeCounts[key]) || 0;
-    likeLiked[key] = Date.now();
+    if (wasLiked) delete likeLiked[key];
+    else likeLiked[key] = Date.now();
     likeSaveLiked();
     likePending[key] = true;
-    likeCounts[key] = prevCount + 1;
-    likeRender(btn);
-    btn.classList.remove("is-pop");
-    void btn.offsetWidth;
-    btn.classList.add("is-pop");
-    setTimeout(() => btn.classList.remove("is-pop"), 650);
+    likeCounts[key] = Math.max(0, prevCount + delta);
+    document.querySelectorAll('.like-pill[data-like-key="' + key + '"]').forEach(likeRender);
+    if (!wasLiked) {
+      btn.classList.remove("is-pop");
+      void btn.offsetWidth;
+      btn.classList.add("is-pop");
+      setTimeout(() => btn.classList.remove("is-pop"), 650);
+    }
     trackEvent("click/like/" + (key === "home" ? "home" : key.slice(0, 1)));
     fetch(LIKE_API + "/like", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: key })
+      body: JSON.stringify({ key: key, delta: delta })
     }).then(res => {
       if (!res.ok) throw new Error("like " + res.status);
       return res.json();
@@ -5824,7 +5829,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       document.querySelectorAll('.like-pill[data-like-key="' + key + '"]').forEach(likeRender);
     }).catch(() => {
       likePending[key] = false;
-      delete likeLiked[key];
+      if (wasLiked) likeLiked[key] = Date.now();
+      else delete likeLiked[key];
       likeSaveLiked();
       likeCounts[key] = prevCount;
       document.querySelectorAll('.like-pill[data-like-key="' + key + '"]').forEach(likeRender);
