@@ -3731,18 +3731,15 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     overrides = normalizeOverrideState(overrides);
     const delSet = new Set(overrides.del);
     const moves = overrides.move;
-    const showDeleted = adminMode && adminAuthed;
     const next = [];
     RAW_TW_DATA.forEach(raw => {
       if (!raw || !raw.id) return;
-      const isDel = delSet.has(raw.id);
-      if (isDel && !showDeleted) return;
+      if (delSet.has(raw.id)) return;
       const tw = {};
       for (const k in raw) {
         if (Object.prototype.hasOwnProperty.call(raw, k)) tw[k] = raw[k];
       }
       if (Object.prototype.hasOwnProperty.call(moves, raw.id) && moves[raw.id]) tw.c = moves[raw.id];
-      if (isDel) tw.isDeleted = true;
       next.push(tw);
     });
     TW_DATA = next;
