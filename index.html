@@ -1662,6 +1662,45 @@ body:not(.edit-mode) .edit-only {
   background: var(--pink, #F27DA9);
 }
 
+.scroll-top-btn {
+  position: fixed;
+  right: 18px;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(242, 125, 169, 0.45);
+  background: rgba(255, 245, 249, 0.94);
+  color: #D94F88;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(242, 125, 169, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scroll-top-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:active {
+  transform: scale(0.92);
+}
+
 .sgc-library {
   display: grid;
   grid-template-columns: 1fr;
@@ -6837,7 +6876,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     });
   })();
+
+  const scrollTopBtn = document.getElementById("scroll-top-btn");
+  if (scrollTopBtn) {
+    const syncScrollBtn = () => {
+      const hasOpen = document.querySelector("#pb-zoom.open, #pb-viewer.open, #tw-viewer.open, #accounts-modal.open, #lightbox-modal.open");
+      scrollTopBtn.classList.toggle("show", !hasOpen && window.scrollY > 360);
+    };
+    window.addEventListener("scroll", syncScrollBtn, { passive: true });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();
 </script>
+<button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="맨 위로">↑</button>
 </body>
 </html>
