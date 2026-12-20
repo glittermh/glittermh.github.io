@@ -19,6 +19,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#f7a8c4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glitter">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@1,600;1,700&display=swap">
@@ -3251,6 +3256,45 @@ body:not(.edit-mode) .edit-only {
 .acc-tile-id.sub {
   color: var(--accent);
 }
+.site-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.install-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.install-app-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.install-app-btn:active {
+  transform: scale(0.97);
+}
+.install-app-help {
+  margin: 8px auto 0;
+  max-width: 340px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-mute);
+  word-break: keep-all;
+}
 </style>
 </head>
 <body>
@@ -5208,6 +5252,11 @@ body:not(.edit-mode) .edit-only {
       </div>
     </div>
   </section>
+
+  <footer class="site-footer" id="site-footer">
+    <button id="btn-install-app" class="install-app-btn" type="button">📲 홈 화면에 추가</button>
+    <p id="install-app-help" class="install-app-help" hidden></p>
+  </footer>
 </div>
 
 <!-- Photo Upload Metadata Modal -->
@@ -7431,6 +7480,52 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     window.addEventListener("scroll", syncScrollBtn, { passive: true });
     scrollTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // PWA: service worker & Add to Home Screen button
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+  const installBtn = document.getElementById("btn-install-app");
+  const installHelp = document.getElementById("install-app-help");
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (installBtn && isStandalone) {
+    const footer = document.getElementById("site-footer");
+    if (footer) footer.hidden = true;
+  } else if (installBtn) {
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      if (installHelp) {
+        installHelp.textContent = "홈 화면에 추가되었어요!";
+        installHelp.hidden = false;
+      }
+      trackEvent("click/install-app/installed");
+    });
+    installBtn.addEventListener("click", async () => {
+      trackEvent("click/install-app");
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const res = await deferredPrompt.userChoice.catch(() => null);
+        deferredPrompt = null;
+        if (res && res.outcome === "accepted") return;
+      }
+      if (installHelp) {
+        const ua = navigator.userAgent || "";
+        if (/iPhone|iPad|iPod/i.test(ua)) {
+          installHelp.textContent = "사파리 하단 공유 버튼(□↑) → ‘홈 화면에 추가’를 눌러 주세요.";
+        } else if (/SamsungBrowser/i.test(ua)) {
+          installHelp.textContent = "브라우저 우측 하단 ≡ 메뉴 → ‘현재 페이지 추가’ → ‘홈 화면’을 눌러 주세요.";
+        } else {
+          installHelp.textContent = "브라우저 메뉴(⋮) → ‘홈 화면에 추가’ 또는 ‘앱 설치’를 눌러 주세요.";
+        }
+        installHelp.hidden = false;
+      }
     });
   }
 })();
