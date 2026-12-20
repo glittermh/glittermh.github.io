@@ -2919,6 +2919,42 @@ body:not(.edit-mode) .edit-only {
   background: #1B1118;
 }
 
+.twvid-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(27, 17, 24, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.twvid-play:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.twvid-play svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  fill: currentColor;
+}
+
+.twvid-play[hidden] {
+  display: none;
+}
+
 .twvid-dur {
   position: absolute;
   right: 7px;
@@ -5573,7 +5609,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const media = document.createElement("div");
     media.className = "twvid-media";
     const video = document.createElement("video");
-    video.controls = true;
+    video.controls = false;
     video.playsInline = true;
     video.setAttribute("playsinline", "");
     video.preload = "none";
@@ -5588,6 +5624,29 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     src.type = "video/mp4";
     video.appendChild(src);
     media.appendChild(video);
+
+    const playBtn = document.createElement("button");
+    playBtn.type = "button";
+    playBtn.className = "twvid-play";
+    playBtn.setAttribute("aria-label", "영상 재생");
+    playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const startPlay = () => {
+      playBtn.hidden = true;
+      video.controls = true;
+      video.play().catch(() => {
+        playBtn.hidden = false;
+        video.controls = false;
+      });
+    };
+    playBtn.addEventListener("click", startPlay);
+    video.addEventListener("click", () => {
+      if (!video.controls) startPlay();
+    });
+    video.addEventListener("ended", () => {
+      video.controls = false;
+      playBtn.hidden = false;
+    });
+    media.appendChild(playBtn);
     if (vid.dur) {
       const dur = document.createElement("span");
       dur.className = "twvid-dur";
