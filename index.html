@@ -3115,14 +3115,7 @@ body:not(.edit-mode) .edit-only {
   object-fit: contain;
   border-radius: 6px;
   box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-user-drag: none;
-  pointer-events: none;
 }
-
-.tw-viewer .pb-wm { right: 10px; bottom: 8px; font-size: 11px; }
 
 .tw-viewer-nav {
   position: absolute;
@@ -5588,7 +5581,7 @@ body:not(.edit-mode) .edit-only {
   </div>
 </div>
 
-<!-- Twitter photo viewer (Glitter watermark, right-click/drag save blocked) -->
+<!-- Twitter photo viewer (savable, no watermark) -->
 <div id="tw-viewer" class="tw-viewer" hidden aria-hidden="true" role="dialog" aria-label="사진 확대 보기">
   <div class="tw-viewer-top">
     <div class="tw-viewer-date" id="tw-viewer-date"></div>
@@ -5597,8 +5590,7 @@ body:not(.edit-mode) .edit-only {
   <div class="tw-viewer-stage" id="tw-viewer-stage">
     <button id="tw-viewer-prev" class="tw-viewer-nav tw-viewer-prev" type="button" aria-label="이전 사진">‹</button>
     <div class="tw-viewer-wrap">
-      <img id="tw-viewer-img" src="" alt="" draggable="false">
-      <span class="pb-wm" aria-hidden="true">Glitter</span>
+      <img id="tw-viewer-img" src="" alt="">
     </div>
     <button id="tw-viewer-next" class="tw-viewer-nav tw-viewer-next" type="button" aria-label="다음 사진">›</button>
   </div>
@@ -6804,8 +6796,6 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     twViewerClose.addEventListener("click", closeTwViewer);
     twViewerPrev.addEventListener("click", () => twStep(-1));
     twViewerNext.addEventListener("click", () => twStep(1));
-    twViewer.addEventListener("contextmenu", e => e.preventDefault());
-    twViewer.addEventListener("dragstart", e => e.preventDefault());
     twViewer.addEventListener("click", e => {
       if (e.target === twViewer || e.target === twViewerStage) closeTwViewer();
     });
@@ -6850,12 +6840,6 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const vidCard = e.target.closest ? e.target.closest("a.vid-card") : null;
       if (vidCard) trackEvent("click/timeline/video");
     });
-    tlList.addEventListener("contextmenu", e => {
-      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
-    });
-    tlList.addEventListener("dragstart", e => {
-      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
-    });
   }
 
   if (calDayBox) {
@@ -6868,12 +6852,6 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
       const vidCard = e.target.closest ? e.target.closest("a.vid-card") : null;
       if (vidCard) trackEvent("click/calendar/video");
-    });
-    calDayBox.addEventListener("contextmenu", e => {
-      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
-    });
-    calDayBox.addEventListener("dragstart", e => {
-      if (e.target.closest && e.target.closest(".tl-photo, .tl-vid-grid")) e.preventDefault();
     });
   }
 
@@ -7377,7 +7355,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   pbStage.addEventListener("dragstart", e => e.preventDefault());
   pbPages.addEventListener("contextmenu", e => e.preventDefault());
   pbPages.addEventListener("dragstart", e => e.preventDefault());
-  document.querySelectorAll("#tab-photos img, #sg-grid img, #goods-grid img, #cafe-grid img").forEach(img => {
+  document.querySelectorAll("#photo-panel-photobook img, #photo-panel-sg img, #sg-grid img, #goods-grid img, #cafe-grid img").forEach(img => {
     img.setAttribute("draggable", "false");
     img.style.webkitTouchCallout = "none";
     img.style.webkitUserSelect = "none";
