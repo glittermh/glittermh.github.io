@@ -7385,17 +7385,18 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     } catch (e) {}
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const nextTab = btn.dataset.tab;
+    const tabsNav = document.querySelector(".tabs");
+    if (tabsNav) {
+      new MutationObserver(() => {
+        const nextTab = document.querySelector(".tab-btn.active")?.dataset.tab;
         if (!isPopping && nextTab && nextTab !== lastTab) {
           lastTab = nextTab;
           history.pushState({ glTab: nextTab }, "");
         } else if (nextTab) {
           lastTab = nextTab;
         }
-      });
-    });
+      }).observe(tabsNav, { subtree: true, attributes: true, attributeFilter: ["class"] });
+    }
 
     window.addEventListener("popstate", e => {
       if (skipNextPop) { skipNextPop = false; return; }
