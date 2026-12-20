@@ -1775,8 +1775,9 @@ html, body {
         <span class="lg glitter" id="tl-cal-legend-gl">Glitter</span>
       </div>
     </div>
-    <div class="gl-toggle-row">
-      <button id="btn-glitter-overlay" class="chip gl-chip" type="button" aria-pressed="true"><span class="gl-dot"></span>Glitter 기록 같이 보기</button>
+    <div class="gl-toggle-row" role="group" aria-label="달력 보기 방식">
+      <button id="btn-glitter-off" class="chip" type="button" aria-pressed="true">🐶 강바만 보기</button>
+      <button id="btn-glitter-on" class="chip gl-chip" type="button" aria-pressed="false"><span class="gl-dot"></span>Glitter 같이 보기</button>
     </div>
     <div id="cal-day-box" class="tl-list"></div>
   </section>
@@ -2492,8 +2493,8 @@ html, body {
   let tlPickYear = 2026;
 
   /* ---------- Glitter overlay (one-way: reads public glittermh.com "/" ) ---------- */
-  let glOverlayOn = true;
-  try { glOverlayOn = localStorage.getItem("puppy_gl_overlay") !== "0"; } catch (e) {}
+  let glOverlayOn = false;
+  try { glOverlayOn = localStorage.getItem("puppy_gl_overlay_v2") === "1"; } catch (e) {}
   let glData = null;
   let glLoading = false;
   let glError = false;
@@ -3017,22 +3018,29 @@ html, body {
   });
 
   /* ---------- Glitter overlay toggle ---------- */
-  const glToggleBtn = $("#btn-glitter-overlay");
+  const glOffBtn = $("#btn-glitter-off");
+  const glOnBtn = $("#btn-glitter-on");
   function syncGlToggle() {
-    if (!glToggleBtn) return;
-    glToggleBtn.classList.toggle("active", glOverlayOn);
-    glToggleBtn.setAttribute("aria-pressed", glOverlayOn ? "true" : "false");
+    if (glOffBtn) {
+      glOffBtn.classList.toggle("active", !glOverlayOn);
+      glOffBtn.setAttribute("aria-pressed", !glOverlayOn ? "true" : "false");
+    }
+    if (glOnBtn) {
+      glOnBtn.classList.toggle("active", glOverlayOn);
+      glOnBtn.setAttribute("aria-pressed", glOverlayOn ? "true" : "false");
+    }
   }
-  if (glToggleBtn) {
-    glToggleBtn.addEventListener("click", () => {
-      glOverlayOn = !glOverlayOn;
-      try { localStorage.setItem("puppy_gl_overlay", glOverlayOn ? "1" : "0"); } catch (e) {}
-      syncGlToggle();
-      if (glOverlayOn) ensureGlitterLoaded();
-      renderTimelineCalendar();
-      renderCalSelectedDay();
-    });
+  function setGlOverlay(next) {
+    if (glOverlayOn === next) return;
+    glOverlayOn = next;
+    try { localStorage.setItem("puppy_gl_overlay_v2", glOverlayOn ? "1" : "0"); } catch (e) {}
+    syncGlToggle();
+    if (glOverlayOn) ensureGlitterLoaded();
+    renderTimelineCalendar();
+    renderCalSelectedDay();
   }
+  if (glOffBtn) glOffBtn.addEventListener("click", () => setGlOverlay(false));
+  if (glOnBtn) glOnBtn.addEventListener("click", () => setGlOverlay(true));
 
   /* ---------- photo viewer ---------- */
   const twViewer = $("#tw-viewer");
