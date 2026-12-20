@@ -1073,18 +1073,28 @@ def process_videos(cand: dict, thumbs_dir: Path, work_dir: Path) -> list[dict] |
 # Sync planning
 # ---------------------------------------------------------------------------
 def load_skip_ids(path: Path) -> set[str]:
-    if not path.exists():
-        return set()
+    ids: set[str] = set()
+    if path.exists():
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                raw = raw.get("deleted") or raw.get("ids") or []
+            if isinstance(raw, list):
+                ids.update(str(x) for x in raw if str(x).isdigit())
+        except Exception as e:
+            log(f"WARN could not read skip ids {path}: {e}")
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        req = urllib.request.Request(
+            "https://glitter-likes.glittermh.workers.dev/puppy/overrides",
+            headers={"User-Agent": "puppykmh-sync/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            ov = json.loads(resp.read().decode("utf-8"))
+            if isinstance(ov, dict) and isinstance(ov.get("del"), list):
+                ids.update(str(x) for x in ov["del"] if str(x).isdigit())
     except Exception as e:
-        log(f"WARN could not read skip ids {path}: {e}")
-        return set()
-    if isinstance(raw, dict):
-        raw = raw.get("deleted") or raw.get("ids") or []
-    if not isinstance(raw, list):
-        return set()
-    return {str(x) for x in raw if str(x).isdigit()}
+        log(f"WARN could not fetch remote puppy overrides: {e}")
+    return ids
 
 
 def fetch_timeline(profile_url: str, existing_ids: set[str], max_pages: int) -> list[dict]:
