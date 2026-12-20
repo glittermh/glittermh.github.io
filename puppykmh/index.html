@@ -3551,6 +3551,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   const tlCalLegendGl = $("#tl-cal-legend-gl");
   const tlCalState = { y: 2026, m: 12 };
   let tlSelectedKey = "";
+  let deepLinkDayKey = "";   // ?tab=calendar&date=… 로 지정된 날짜(기록이 없어도 그 날짜 카드를 보여 준다)
   let tlPickYear = 2026;
 
   /* ---------- Glitter overlay (one-way: reads public glittermh.com "/" ) ---------- */
@@ -4038,7 +4039,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     if (!calDayBox) return;
     calDayBox.innerHTML = "";
     const ym = tlCalState.y + pad2(tlCalState.m);
-    if (!tlSelectedKey || tlSelectedKey.slice(0, 6) !== ym || !(hasPuppyOn(tlSelectedKey) || glHasDay(tlSelectedKey))) {
+    if (!tlSelectedKey || tlSelectedKey.slice(0, 6) !== ym || (!(hasPuppyOn(tlSelectedKey) || glHasDay(tlSelectedKey)) && tlSelectedKey !== deepLinkDayKey)) {
       const keys = new Set();
       TW_BY_DATE.forEach((_, k) => { if (k.slice(0, 6) === ym) keys.add(k); });
       YT_BY_DATE.forEach((_, k) => { if (k.slice(0, 6) === ym) keys.add(k); });
@@ -4067,6 +4068,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     tlCalState.y = Math.floor(idx / 12);
     tlCalState.m = (idx % 12) + 1;
     tlSelectedKey = "";
+    deepLinkDayKey = "";
     renderCalSelectedDay();
     renderTimelineCalendar();
   }
@@ -4100,6 +4102,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         tlCalState.y = tlPickYear;
         tlCalState.m = m;
         tlSelectedKey = "";
+        deepLinkDayKey = "";
         tlCalPicker.hidden = true;
         tlCalTitle.setAttribute("aria-expanded", "false");
         renderCalSelectedDay();
@@ -4416,18 +4419,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     twLimit = TW_PAGE_SIZE;
     renderTwitter();
     setTab("timeline");
-    if (hasPuppyOn(key) || glHasDay(key)) {
-      tlSelectedKey = key;
-      renderTimelineCalendar();
-      renderCalSelectedDay();
-    } else {
-      tlSelectedKey = "";
-      renderTimelineCalendar();
-      if (calDayBox) {
-        calDayBox.innerHTML = "";
-        calDayBox.appendChild(buildDayCard(key));
-      }
-    }
+    tlSelectedKey = key;
+    deepLinkDayKey = key;
+    renderTimelineCalendar();
+    renderCalSelectedDay();
     if (scroll !== false) flashDayCard(key, true);
   }
 

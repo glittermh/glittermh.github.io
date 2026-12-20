@@ -3821,6 +3821,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 .tl-day.tl-day-flash { animation: tlDayFlash 2.2s ease-out; }
 .tl-day.is-open { display: block; }
+.tl-day-none { margin: 0; font-size: 12.5px; color: var(--text-mute); }
 
 /* Pastel schedule category colors (6 default tags + legacy) */
 .tl-post-tag[data-cat="공방"], .vid-card[data-cat="공방"] .vid-ch { background: #E8F7F0; color: #2A8A62; }
@@ -6777,6 +6778,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const tlCalState = { y: 2026, m: 12 };
   const TL_MIN = 202301, TL_MAX = 202612;
   let tlSelectedKey = "";
+  let deepLinkDayKey = "";   // ?tab=calendar&date=… 로 지정된 날짜(기록이 아직 없어도 그 날짜 카드를 보여 준다)
 
   function pad2(n) { return String(n).padStart(2, "0"); }
   function tlFormatDate(key) { return key.slice(0, 4) + "." + key.slice(4, 6) + "." + key.slice(6, 8); }
@@ -7052,6 +7054,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     head.appendChild(dateWrap);
     head.appendChild(metaEl);
     art.appendChild(head);
+    if (!rawPhotos.length && !vids.length && !twVids.length) {
+      const none = document.createElement("p");
+      none.className = "tl-day-none";
+      none.textContent = "이 날은 아직 등록된 기록이 없어요.";
+      art.appendChild(none);
+    }
 
     if (photos.length) {
       const byTweet = new Map();
@@ -7446,7 +7454,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     if (!calDayBox) return;
     calDayBox.innerHTML = "";
     const ym = tlCalState.y + pad2(tlCalState.m);
-    if (!tlSelectedKey || tlSelectedKey.slice(0, 6) !== ym || !tlAllKeys.has(tlSelectedKey)) {
+    if (!tlSelectedKey || tlSelectedKey.slice(0, 6) !== ym || (!tlAllKeys.has(tlSelectedKey) && tlSelectedKey !== deepLinkDayKey)) {
       const monthKeys = Array.from(tlAllKeys).filter(k => k.slice(0, 6) === ym).sort((a, b) => Number(b) - Number(a));
       tlSelectedKey = monthKeys[0] || "";
     }
@@ -7471,6 +7479,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     tlCalState.y = Math.floor(idx / 12);
     tlCalState.m = (idx % 12) + 1;
     tlSelectedKey = "";
+    deepLinkDayKey = "";
     renderCalSelectedDay();
     renderTimelineCalendar();
     trackEvent("click/timeline/cal/" + tlCalState.y + pad2(tlCalState.m));
@@ -7556,6 +7565,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         tlCalState.y = tlPickYear;
         tlCalState.m = m;
         tlSelectedKey = "";
+        deepLinkDayKey = "";
         tlCalPicker.hidden = true;
         if (tlCalTitle) tlCalTitle.setAttribute("aria-expanded", "false");
         renderCalSelectedDay();
@@ -7789,18 +7799,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     renderTimelineMonthChips();
     renderTimeline();
     setTab("timeline");
-    if (tlAllKeys.has(key)) {
-      tlSelectedKey = key;
-      renderTimelineCalendar();
-      renderCalSelectedDay();
-    } else {
-      tlSelectedKey = "";
-      renderTimelineCalendar();
-      if (calDayBox) {
-        calDayBox.innerHTML = "";
-        calDayBox.appendChild(tlBuildDay(key, { showVideos: true, ignoreCat: true, ignoreQuery: true, chrono: true }));
-      }
-    }
+    tlSelectedKey = key;
+    deepLinkDayKey = key;
+    renderTimelineCalendar();
+    renderCalSelectedDay();
     if (scroll !== false) flashDayCard(key, true);
   }
 
