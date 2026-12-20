@@ -2190,7 +2190,7 @@ html, body {
 
   const TW_DATA = (function() { try { return JSON.parse($("#tw-data").textContent || "[]"); } catch (e) { return []; } })();
   const TW_BASE = "https://pub-4124d245d79b455bb1aae1919f545545.r2.dev/";
-  const WMSG = "강바";
+  const WMSG = "";
   const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   const pad2 = n => String(n).padStart(2, "0");
   const fmtDate = key => key.slice(0, 4) + "." + key.slice(4, 6) + "." + key.slice(6, 8);
@@ -3093,8 +3093,10 @@ html, body {
     twViewerCap.textContent = it.cap || "";
     twViewerCount.textContent = (viewerIndex + 1) + " / " + viewerList.length;
     if (it.srcHref) { twViewerSrc.href = it.srcHref; twViewerSrc.hidden = false; } else { twViewerSrc.hidden = true; }
-    twViewerWm.textContent = it.wm || WMSG;
-    twViewerWm.classList.toggle("is-glitter", it.wm === "Glitter");
+    const wmText = (it.wm !== undefined) ? it.wm : WMSG;
+    twViewerWm.textContent = wmText;
+    twViewerWm.hidden = !wmText;
+    twViewerWm.classList.toggle("is-glitter", wmText === "Glitter");
     twViewerPrev.disabled = viewerIndex <= 0;
     twViewerNext.disabled = viewerIndex >= viewerList.length - 1;
     [viewerIndex + 1, viewerIndex - 1].forEach(i => {
