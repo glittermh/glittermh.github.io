@@ -5228,13 +5228,14 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     <div id="video-panel-twitter" class="photo-subpanel" hidden>
       <div class="toolbar">
         <div class="chips" role="group" aria-label="트위터 영상 분류">
-          <button class="chip active" data-twvfilter="all" type="button">전체 (294)</button>
+          <button class="chip active" data-twvfilter="all" type="button">전체 (295)</button>
           <button class="chip" data-twvfilter="2026" type="button">2026</button>
           <button class="chip" data-twvfilter="2025" type="button">2025</button>
           <button class="chip" data-twvfilter="2024" type="button">2024</button>
           <button class="chip" data-twvfilter="2023" type="button">2023</button>
         </div>
       </div>
+      <div id="twvid-cat-chips" class="tl-cat-chips" role="group" aria-label="트위터 영상 일정 구분"></div>
       <div class="tw-sort-wrap" role="group" aria-label="정렬">
         <button class="tw-sort-btn active" data-twvsort="latest" type="button" aria-pressed="true">최신순</button>
         <button class="tw-sort-btn" data-twvsort="popular" type="button" aria-pressed="false">인기순</button>
@@ -6491,8 +6492,57 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const TW_VID_BASE = "https://pub-4124d245d79b455bb1aae1919f545545.r2.dev/";
   const TWVID_PAGE_SIZE = 20;
   let twvidFilter = "all";
+  let twvidCat = "all";
   let twvidSort = "latest";
   let twvidLimit = TWVID_PAGE_SIZE;
+
+  function twvidGetCats(entry) {
+    if (!entry) return [];
+    if (Array.isArray(entry.cats) && entry.cats.length) return entry.cats.map(normTag);
+    if (entry.cat) return [normTag(entry.cat)];
+    const byTxt = txtMatchCats(entry.t || "");
+    if (byTxt.length) return byTxt;
+    const k = twCalKey(entry);
+    if (k && Array.isArray(tlTagsRaw[k]) && tlTagsRaw[k].length) return tlTagsRaw[k].map(normTag);
+    return [];
+  }
+
+  (function buildTwvidCatChips() {
+    const wrap = document.getElementById("twvid-cat-chips");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "chip active";
+    allBtn.dataset.twvcat = "all";
+    allBtn.textContent = "일정 전체";
+    wrap.appendChild(allBtn);
+    GLITTER_ADMIN_TAGS.forEach(tag => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.twvcat = tag;
+      b.textContent = tag;
+      wrap.appendChild(b);
+    });
+    const noneBtn = document.createElement("button");
+    noneBtn.type = "button";
+    noneBtn.className = "chip";
+    noneBtn.dataset.twvcat = "none";
+    noneBtn.textContent = "태그없음";
+    wrap.appendChild(noneBtn);
+    wrap.querySelectorAll("[data-twvcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        twvidCat = btn.dataset.twvcat;
+        wrap.querySelectorAll("[data-twvcat]").forEach(b => {
+          b.classList.toggle("active", b.dataset.twvcat === twvidCat);
+        });
+        twvidLimit = TWVID_PAGE_SIZE;
+        renderTwVideos();
+        trackEvent("click/twvideo/cat/" + twvidCat);
+      });
+    });
+  })();
   const twvidGrid = document.getElementById("twvid-grid");
   const twvidPager = document.getElementById("twvid-pager");
 
@@ -6610,7 +6660,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     body.appendChild(meta);
     const p = document.createElement("p");
     p.className = "twvid-text";
-    p.textContent = entry.t || "";
+    const cardCats = twvidGetCats(entry);
+    if (cardCats.length) {
+      const tagSp = document.createElement("span");
+      tagSp.className = "tl-tag";
+      tagSp.style.marginRight = "5px";
+      tagSp.textContent = cardCats[0];
+      p.appendChild(tagSp);
+    }
+    p.appendChild(document.createTextNode(entry.t || ""));
     body.appendChild(p);
     card.appendChild(body);
     attachAdminBar(card, entry, "video");
@@ -6631,6 +6689,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     let list = twvidFilter === "all"
       ? TWVID_ALL.slice()
       : TWVID_ALL.filter(x => twCalKey(x.entry).slice(0, 4) === twvidFilter);
+    if (twvidCat !== "all") {
+      list = list.filter(x => {
+        const cs = twvidGetCats(x.entry);
+        return twvidCat === "none" ? cs.length === 0 : cs.indexOf(twvidCat) !== -1;
+      });
+    }
     if (twvidSort === "popular") {
       list.sort((a, b) =>
         (((Number(b.entry.rt) || 0) + (Number(b.entry.fav) || 0)) -
