@@ -7494,9 +7494,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
 
     let lastTab = document.querySelector(".tab-btn.active")?.dataset.tab || "home";
+    let tabDepth = 0;
     try {
       if (!history.state || (!history.state.glTab && !history.state.glOverlay)) {
-        history.replaceState({ glTab: lastTab }, "");
+        history.replaceState({ glTab: lastTab, glDepth: 0 }, "");
+      } else if (typeof history.state.glDepth === "number") {
+        tabDepth = history.state.glDepth;
       }
     } catch (e) {}
 
@@ -7506,7 +7509,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         const nextTab = document.querySelector(".tab-btn.active")?.dataset.tab;
         if (!isPopping && nextTab && nextTab !== lastTab) {
           lastTab = nextTab;
-          history.pushState({ glTab: nextTab }, "");
+          if (nextTab === "home" && tabDepth > 0) {
+            const d = tabDepth;
+            tabDepth = 0;
+            skipNextPop = true;
+            history.go(-d);
+          } else if (nextTab !== "home") {
+            tabDepth += 1;
+            history.pushState({ glTab: nextTab, glDepth: tabDepth }, "");
+          }
         } else if (nextTab) {
           lastTab = nextTab;
         }
@@ -7523,6 +7534,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           setTimeout(() => { isPopping = false; }, 0);
           return;
         }
+      }
+      if (e.state && typeof e.state.glDepth === "number") {
+        tabDepth = e.state.glDepth;
+      } else if (!e.state || e.state.glTab === "home") {
+        tabDepth = 0;
       }
       const targetTab = (e.state && e.state.glTab) || "home";
       const curTab = document.querySelector(".tab-btn.active")?.dataset.tab;
