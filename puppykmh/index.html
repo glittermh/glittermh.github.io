@@ -926,19 +926,36 @@ html, body {
   color: var(--text-mute);
 }
 
-.tl-tweet { margin-bottom: 12px; }
-.tl-tweet:last-child { margin-bottom: 0; }
+.tl-tweets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.tl-tweet {
+  margin-bottom: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 0;
+}
+
+.tl-tweet.is-wide {
+  grid-column: 1 / -1;
+}
 
 .tl-tweet-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 6px;
 }
 
 .tl-tweet-text {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.4;
@@ -948,16 +965,16 @@ html, body {
 
 .tl-tweet-link {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: var(--bg-soft);
+  background: var(--card);
   border: 1px solid var(--border);
   color: var(--text-sub);
   text-decoration: none;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .tl-photos {
@@ -976,7 +993,7 @@ html, body {
 .tl-photos.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tl-photos.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tl-photos.n1 { grid-template-columns: minmax(0, 1fr); }
-.tl-photos.n1 .tl-photo { aspect-ratio: 4 / 3; }
+.tl-photos.n1 .tl-photo { aspect-ratio: 4 / 5; }
 
 @media (min-width: 700px) {
   .tl-photos.n2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1051,7 +1068,7 @@ html, body {
 }
 
 .tl-tweet-vids.n1 .tw-vmedia {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 5;
 }
 
 /* ===== Twitter cards ===== */
@@ -3196,7 +3213,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   /* ---------- day view ---------- */
   function buildDayTweet(tw, key) {
     const twEl = document.createElement("div");
-    twEl.className = "tl-tweet";
+    const mediaCount = (tw.m ? tw.m.length : 0) + (tw.v ? tw.v.length : 0);
+    twEl.className = mediaCount >= 2 ? "tl-tweet is-wide" : "tl-tweet";
     const tHead = document.createElement("div");
     tHead.className = "tl-tweet-head";
     const txt = document.createElement("span");
@@ -3288,7 +3306,12 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       art.appendChild(none);
     }
 
-    tws.forEach(tw => art.appendChild(buildDayTweet(tw, key)));
+    if (tws.length) {
+      const twGrid = document.createElement("div");
+      twGrid.className = "tl-tweets-grid";
+      tws.forEach(tw => twGrid.appendChild(buildDayTweet(tw, key)));
+      art.appendChild(twGrid);
+    }
 
     if (ytv.length) {
       const wrap = document.createElement("div");
