@@ -3445,21 +3445,38 @@ body:not(.edit-mode) .edit-only {
   right: 14px;
   z-index: 2;
 }
-/* hero 우상단: 좋아요 + 그 아래 공유 (좁은 화면에서도 코드 줄이 줄바꿈되지 않게 세로로 나란히) */
+/* hero 우상단: 🤍 좋아요 · 💌 방명록 · 공유 한 줄 (높이 24px 슬림, 같은 테두리·글자·여백) */
 .hero-actions {
   position: absolute;
   top: 14px;
-  right: 14px;
+  right: 21px;
   z-index: 2;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-direction: row;
+  align-items: center;
   gap: 4px;
 }
 .hero-actions .like-hero {
   position: static;
   top: auto;
   right: auto;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 7px;
+  gap: 3px;
+  border-color: var(--accent-2);
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hero-actions .like-hero .like-heart { font-size: 11px; }
+.hero-actions .like-hero.is-liked {
+  background: var(--accent-soft);
+  border-color: rgba(242, 125, 169, 0.5);
+  color: var(--accent);
 }
 .like-sm {
   min-height: 22px;
@@ -3468,10 +3485,13 @@ body:not(.edit-mode) .edit-only {
   font-size: 10px;
 }
 .like-sm .like-heart { font-size: 11px; }
-/* leave room so the hero like pill never sits on the hero-code line */
-.hero-code { padding-right: 52px; }
-/* hero 우상단 ♡·💌·공유 세로 스택이 hero-sub 첫 줄 끝과 겹치지 않게 */
-.hero-sub { padding-right: 46px; }
+/* hero-code / hero-sub: 오른쪽 끝까지 한 줄로 */
+.hero-code { white-space: nowrap; }
+/* 좁은 화면에선 버튼 줄이 hero-code와 겹치지 않게 히어로 맨 위 오른쪽에 따로 한 줄로 둔다 */
+@media (max-width: 480px) {
+  .hero { display: flex; flex-direction: column; padding-top: 14px; }
+  .hero-actions { position: static; align-self: flex-end; margin-bottom: 6px; }
+}
 .twvid-meta-right {
   display: inline-flex;
   align-items: center;
@@ -3572,17 +3592,21 @@ body:not(.edit-mode) .edit-only {
   border-color: rgba(247, 154, 192, 0.6);
   color: #FFC0D8;
 }
-/* hero 우상단 💌 방명록 — ♡·💌·공유 한 결로 세로 정돈 */
+/* hero 우상단 💌 방명록 — 🤍·💌·공유 한 줄에 같은 결(24px) */
 .comment-pill.hero-guestbook-btn {
-  min-height: 28px;
-  padding: 3px 9px;
-  gap: 4px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 7px;
+  gap: 3px;
   border-color: var(--accent-2);
   background: var(--bg-elev);
   color: var(--accent);
-  font-size: 11.5px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
 }
-.comment-pill.hero-guestbook-btn .comment-ico { font-size: 12px; }
+.comment-pill.hero-guestbook-btn .comment-ico { font-size: 11px; }
 .comment-pill.hero-guestbook-btn.has-comments {
   background: var(--accent-soft);
   border-color: rgba(242, 125, 169, 0.5);
@@ -4144,17 +4168,18 @@ body:not(.edit-mode) .edit-only {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 28px;
-  padding: 3px 9px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 7px;
   border: 1px solid var(--accent-2);
   border-radius: 999px;
   background: var(--bg-elev);
   color: var(--accent);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -4539,7 +4564,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       <div class="hero-info">
         <div class="hero-code">CRAVITY MINHEE · ARCHIVE</div>
         <h1 class="hero-title"><button class="hero-switch-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal">Glitter <span class="hero-switch-caret" aria-hidden="true">▾</span></button></h1>
-        <p class="hero-sub">민희 ૮˃̵֊ ˂̵ ა💖 · 4K Fancam</p>
+        <p class="hero-sub">4K Fancam &amp; Photo</p>
       </div>
     </div>
     <div class="hero-pills">
