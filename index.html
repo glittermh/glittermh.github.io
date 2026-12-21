@@ -6295,6 +6295,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     const last = idleReadLastActive();
     if (last != null && Date.now() - last >= IDLE_HOME_MS) {
       try { sessionStorage.setItem("glitter_tab", "home"); } catch (e) {}
+      try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
       idleCleanHash();
       try { window.scrollTo(0, 0); } catch (e) {}
       return true;
