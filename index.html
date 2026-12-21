@@ -9817,9 +9817,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     keepScrollDuring(() => {
       rebuildTimelineMaps();
       renderTimelineMonthChips();
-      renderTimeline();
+      /* 관리자 태그/날짜/삭제 리렌더에서는 '더 보기' 펼침 개수(tlLimit)를 그대로 유지한다.
+         필터 칩·검색·정렬을 실제로 바꿀 때만 renderTimeline()이 기본값으로 리셋한다. */
+      renderTimeline(true);
       renderCalSelectedDay();
       renderTimelineCalendar();
+      /* renderTwVideosRaw는 twvidLimit을 리셋하지 않으므로 영상 → 트위터의 '더 보기' 펼침 개수도 유지된다 */
       renderTwVideos();
       renderHomeOnThisDay();
       if (deepLinkFlashKey && calDayBox) {
