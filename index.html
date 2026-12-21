@@ -2873,7 +2873,7 @@ body:not(.edit-mode) .edit-only {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 10px;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 12px;
 }
 .tl-tweets-pair:last-child,
@@ -2887,10 +2887,20 @@ body:not(.edit-mode) .edit-only {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 .tl-tweets-pair .tl-photos,
 .tl-tweets-trio .tl-photos {
   gap: 4px;
+  margin-top: auto;
+}
+.tl-tweets-pair.is-mixed-ar {
+  align-items: start;
+}
+.tl-tweets-pair.is-mixed-ar .tl-tweet {
+  height: auto;
+}
+.tl-tweets-pair.is-mixed-ar .tl-photos {
   margin-top: 0;
 }
 .tl-tweets-trio {
@@ -7088,6 +7098,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           }
           if (inPair && !(grid.classList.contains("n1") && twEl.parentElement.classList.contains("tl-tweets-pair"))) {
             twEl.parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
+          }
+        }
+        if (twEl.parentElement && twEl.parentElement.classList.contains("tl-tweets-pair")) {
+          const pBtns = Array.from(twEl.parentElement.querySelectorAll(".tl-photo"));
+          if (pBtns.length === 2 && pBtns.every(x => x.dataset.ar)) {
+            const pArs = pBtns.map(x => Number(x.dataset.ar));
+            const hasL = pArs.some(a => a > 1.05);
+            const hasP = pArs.some(a => a <= 1.05);
+            twEl.parentElement.classList.toggle("is-mixed-ar", hasL && hasP);
           }
         }
         const btns = Array.from(grid.querySelectorAll(".tl-photo"));
