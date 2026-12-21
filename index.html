@@ -6034,9 +6034,9 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 (function() {
   // ★★★ 관리자 모드(?admin=1) 트위터 사진·영상 태그 목록 — 여기만 바꾸면 태그 칩·필터가 바뀝니다 ★★★
   // (태그 이름을 바꾸면 아래 TL_TAG_RULES 자동 매칭 키워드도 함께 손보면 좋아요.)
-  const GLITTER_ADMIN_TAGS = ["출퇴", "팬싸", "콘서트", "행사", "공항"];
+  const GLITTER_ADMIN_TAGS = ["출퇴", "팬싸", "콘서트", "행사", "공항", "etc"];
   // 예전 분류 이름이 남아 있으면 새 태그로 이어 준다.
-  const GLITTER_TAG_ALIAS = { "공방": "행사" };
+  const GLITTER_TAG_ALIAS = { "공방": "행사", "기타": "etc" };
 
   /* ---------- 관리자 모드(?admin=1) 상태 ---------- */
   const ADMIN_API = "https://glitter-likes.glittermh.workers.dev";
@@ -6559,12 +6559,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       b.textContent = tag;
       wrap.appendChild(b);
     });
-    const noneBtn = document.createElement("button");
-    noneBtn.type = "button";
-    noneBtn.className = "chip";
-    noneBtn.dataset.twvcat = "none";
-    noneBtn.textContent = "태그없음";
-    wrap.appendChild(noneBtn);
+    if (adminMode) {
+      const noneBtn = document.createElement("button");
+      noneBtn.type = "button";
+      noneBtn.className = "chip";
+      noneBtn.dataset.twvcat = "none";
+      noneBtn.textContent = "태그없음";
+      wrap.appendChild(noneBtn);
+    }
     wrap.querySelectorAll("[data-twvcat]").forEach(btn => {
       btn.addEventListener("click", () => {
         twvidCat = btn.dataset.twvcat;
@@ -6881,12 +6883,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       b.textContent = tag;
       wrap.appendChild(b);
     });
-    const noneBtn = document.createElement("button");
-    noneBtn.type = "button";
-    noneBtn.className = "chip";
-    noneBtn.dataset.tlcat = "none";
-    noneBtn.textContent = "태그없음";
-    wrap.appendChild(noneBtn);
+    if (adminMode) {
+      const noneBtn = document.createElement("button");
+      noneBtn.type = "button";
+      noneBtn.className = "chip";
+      noneBtn.dataset.tlcat = "none";
+      noneBtn.textContent = "태그없음";
+      wrap.appendChild(noneBtn);
+    }
   })();
   const tlSearchInput = document.getElementById("tl-search");
   const tlSearchClear = document.getElementById("tl-search-clear");
