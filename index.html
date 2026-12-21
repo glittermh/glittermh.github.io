@@ -2560,6 +2560,14 @@ body:not(.edit-mode) .edit-only {
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
   text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.pb-jump input::-webkit-outer-spin-button,
+.pb-jump input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .pb-jump button {
