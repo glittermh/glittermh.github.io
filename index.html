@@ -555,9 +555,11 @@ html, body {
 
 .vid-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
+  row-gap: 3px;
 }
 
 .vid-ch {
@@ -568,6 +570,8 @@ html, body {
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .vid-date {
@@ -3463,7 +3467,17 @@ body:not(.edit-mode) .edit-only {
 }
 .vid-meta .twvid-meta-right { margin-left: auto; }
 .cafe-head .like-sm,
-.goods-meta .like-sm { margin-left: auto; flex-shrink: 0; }
+.goods-meta .like-sm { flex-shrink: 0; }
+.card-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.card-pills .like-pill { margin-left: 0; flex-shrink: 0; }
+.cafe-head,
+.goods-meta { flex-wrap: wrap; row-gap: 4px; }
 .vid-meta .like-sm {
   min-height: 20px;
   padding: 1px 6px;
@@ -3535,8 +3549,6 @@ body:not(.edit-mode) .edit-only {
 .goods-meta .like-sm,
 .goods-meta .comment-pill { min-height: 19px; padding: 1px 5px; font-size: 9.5px; }
 .goods-meta .comment-pill .comment-ico { font-size: 10px; }
-.pb-card-foot .like-pill { margin-left: auto; }
-.pb-card-foot .comment-pill { margin-left: 0; flex-shrink: 0; }
 .tw-viewer .comment-pill {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.22);
@@ -7104,6 +7116,20 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return btn;
   }
 
+  function wrapCardPills(likeBtn, commentTitle) {
+    if (!likeBtn || !likeBtn.parentNode) return null;
+    let wrap = likeBtn.parentElement && likeBtn.parentElement.classList.contains("card-pills")
+      ? likeBtn.parentElement
+      : null;
+    if (!wrap) {
+      wrap = document.createElement("span");
+      wrap.className = "card-pills";
+      likeBtn.parentNode.insertBefore(wrap, likeBtn);
+      wrap.appendChild(likeBtn);
+    }
+    return ensureCommentPill(wrap, likeBtn.dataset.likeKey, commentTitle);
+  }
+
   function commentFetchCounts(keys) {
     const uniq = Array.from(new Set((keys || []).filter(k => typeof k === "string" && COMMENT_KEY_RE.test(k))));
     if (!uniq.length) return;
@@ -7599,8 +7625,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const head = card.querySelector(".cafe-head");
       if (!yr || !head || head.querySelector(".like-pill")) return;
       const key = "p:proj_sg_" + yr;
-      head.appendChild(makeLikePill(key, yr + " 시즌그리팅에 하트 보내기"));
-      ensureCommentPill(head, key, (yr + " 시즌그리팅 " + (card.dataset.event || "")).trim());
+      const likePill = makeLikePill(key, yr + " 시즌그리팅에 하트 보내기");
+      head.appendChild(likePill);
+      wrapCardPills(likePill, (yr + " 시즌그리팅 " + (card.dataset.event || "")).trim());
       keys.push(key);
     });
     document.querySelectorAll("#cafe-grid .cafe-card").forEach(card => {
@@ -7608,8 +7635,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const head = card.querySelector(".cafe-head");
       if (!yr || !head || head.querySelector(".like-pill")) return;
       const key = "p:proj_cafe_" + yr;
-      head.appendChild(makeLikePill(key, yr + " 생일카페에 하트 보내기"));
-      ensureCommentPill(head, key, (yr + " 생일카페 " + (card.dataset.event || "")).trim());
+      const likePill = makeLikePill(key, yr + " 생일카페에 하트 보내기");
+      head.appendChild(likePill);
+      wrapCardPills(likePill, (yr + " 생일카페 " + (card.dataset.event || "")).trim());
       keys.push(key);
     });
     document.querySelectorAll("#goods-grid .goods-card").forEach(card => {
@@ -7620,15 +7648,16 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const stem = src.split("/").pop().replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_.-]/g, "_");
       if (!stem) return;
       const key = "p:g_" + stem.slice(0, 56);
-      meta.appendChild(makeLikePill(key, (card.dataset.name || "굿즈") + "에 하트 보내기"));
-      ensureCommentPill(meta, key, ((card.dataset.year || "") + " " + (card.dataset.name || "우치와·슬로건")).trim());
+      const likePill = makeLikePill(key, (card.dataset.name || "굿즈") + "에 하트 보내기");
+      meta.appendChild(likePill);
+      wrapCardPills(likePill, ((card.dataset.year || "") + " " + (card.dataset.name || "우치와·슬로건")).trim());
       keys.push(key);
     });
     document.querySelectorAll("#etc-grid .like-pill[data-like-key]").forEach(b => {
       keys.push(b.dataset.likeKey);
       const card = b.closest ? b.closest(".cafe-card") : null;
       const title = card ? ((card.dataset.year || "") + " " + (card.dataset.event || "")).trim() : "";
-      ensureCommentPill(b.parentElement, b.dataset.likeKey, title || "프로젝트");
+      wrapCardPills(b, title || "프로젝트");
     });
     document.querySelectorAll("#pb-library .pb-card, #sgc-library .sgc-card").forEach(card => {
       const foot = card.querySelector(".pb-card-foot");
@@ -7638,7 +7667,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const titleEl = card.querySelector(".pb-card-title");
       const kind = card.classList.contains("sgc-card") ? "시그 캘린더" : "포토북";
       const title = [yrEl ? yrEl.textContent.trim() : "", kind, titleEl ? titleEl.textContent.trim() : ""].filter(Boolean).join(" ");
-      ensureCommentPill(foot, likeBtn.dataset.likeKey, title);
+      wrapCardPills(likeBtn, title);
     });
     document.querySelectorAll(".like-pill[data-like-key]").forEach(likeRender);
     likeFetchCounts(keys);
