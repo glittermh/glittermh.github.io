@@ -1320,6 +1320,13 @@ button.cafe-tag {
   align-items: start;
 }
 
+.etc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
 .etc-shot {
   position: relative;
   display: block;
@@ -5930,22 +5937,26 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
           <article class="cafe-card" data-year="2023" data-event="CRAVITY INKIGAYO SUPPORT" data-date="09.17">
             <div class="etc-posters">
-              <button class="etc-shot" type="button" data-poster="도시락" aria-label="2023 CRAVITY INKIGAYO SUPPORT 도시락 크게 보기">
-                <img src="etc/2023-inkigayo-support-1.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 도시락">
-                <span class="cafe-poster-tag">도시락</span>
-              </button>
-              <button class="etc-shot" type="button" data-poster="도시락·우치와" aria-label="2023 CRAVITY INKIGAYO SUPPORT 도시락·우치와 크게 보기">
-                <img src="etc/2023-inkigayo-support-2.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 도시락·우치와">
-                <span class="cafe-poster-tag">도시락·우치와</span>
-              </button>
-              <button class="etc-shot" type="button" data-poster="케이크" aria-label="2023 CRAVITY INKIGAYO SUPPORT 케이크 크게 보기">
-                <img src="etc/2023-inkigayo-support-3.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 케이크">
-                <span class="cafe-poster-tag">케이크</span>
-              </button>
-              <button class="etc-shot" type="button" data-poster="음료·가방" aria-label="2023 CRAVITY INKIGAYO SUPPORT 음료·가방 크게 보기">
-                <img src="etc/2023-inkigayo-support-4.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 음료·가방">
-                <span class="cafe-poster-tag">음료·가방</span>
-              </button>
+              <div class="etc-col">
+                <button class="etc-shot" type="button" data-poster="도시락" aria-label="2023 CRAVITY INKIGAYO SUPPORT 도시락 크게 보기">
+                  <img src="etc/2023-inkigayo-support-1.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 도시락">
+                  <span class="cafe-poster-tag">도시락</span>
+                </button>
+                <button class="etc-shot" type="button" data-poster="케이크" aria-label="2023 CRAVITY INKIGAYO SUPPORT 케이크 크게 보기">
+                  <img src="etc/2023-inkigayo-support-3.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 케이크">
+                  <span class="cafe-poster-tag">케이크</span>
+                </button>
+              </div>
+              <div class="etc-col">
+                <button class="etc-shot" type="button" data-poster="도시락·우치와" aria-label="2023 CRAVITY INKIGAYO SUPPORT 도시락·우치와 크게 보기">
+                  <img src="etc/2023-inkigayo-support-2.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 도시락·우치와">
+                  <span class="cafe-poster-tag">도시락·우치와</span>
+                </button>
+                <button class="etc-shot" type="button" data-poster="음료·가방" aria-label="2023 CRAVITY INKIGAYO SUPPORT 음료·가방 크게 보기">
+                  <img src="etc/2023-inkigayo-support-4.jpg" loading="lazy" alt="2023 CRAVITY INKIGAYO SUPPORT 음료·가방">
+                  <span class="cafe-poster-tag">음료·가방</span>
+                </button>
+              </div>
             </div>
             <div class="cafe-body">
               <div class="cafe-head">
@@ -5962,22 +5973,26 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
           <article class="cafe-card" data-year="2024" data-event="Love or Die 활동 서포트" data-date="03.15">
             <div class="etc-posters">
-              <button class="etc-shot" type="button" data-poster="음료·가방" aria-label="2024 Love or Die 활동 서포트 음료·가방 크게 보기">
-                <img src="etc/2024-love-or-die-support-1.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 음료·가방">
-                <span class="cafe-poster-tag">음료·가방</span>
-              </button>
-              <button class="etc-shot" type="button" data-poster="도시락" aria-label="2024 Love or Die 활동 서포트 도시락 크게 보기">
-                <img src="etc/2024-love-or-die-support-2.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 도시락">
-                <span class="cafe-poster-tag">도시락</span>
-              </button>
-              <button class="etc-shot" type="button" data-poster="도시락·우치와" aria-label="2024 Love or Die 활동 서포트 도시락·우치와 크게 보기">
-                <img src="etc/2024-love-or-die-support-3.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 도시락·우치와">
-                <span class="cafe-poster-tag">도시락·우치와</span>
-              </button>
-              <button class="etc-shot" type="button" data-poster="가방·선물" aria-label="2024 Love or Die 활동 서포트 가방·선물 크게 보기">
-                <img src="etc/2024-love-or-die-support-4.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 가방·선물">
-                <span class="cafe-poster-tag">가방·선물</span>
-              </button>
+              <div class="etc-col">
+                <button class="etc-shot" type="button" data-poster="음료·가방" aria-label="2024 Love or Die 활동 서포트 음료·가방 크게 보기">
+                  <img src="etc/2024-love-or-die-support-1.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 음료·가방">
+                  <span class="cafe-poster-tag">음료·가방</span>
+                </button>
+                <button class="etc-shot" type="button" data-poster="도시락·우치와" aria-label="2024 Love or Die 활동 서포트 도시락·우치와 크게 보기">
+                  <img src="etc/2024-love-or-die-support-3.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 도시락·우치와">
+                  <span class="cafe-poster-tag">도시락·우치와</span>
+                </button>
+              </div>
+              <div class="etc-col">
+                <button class="etc-shot" type="button" data-poster="도시락" aria-label="2024 Love or Die 활동 서포트 도시락 크게 보기">
+                  <img src="etc/2024-love-or-die-support-2.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 도시락">
+                  <span class="cafe-poster-tag">도시락</span>
+                </button>
+                <button class="etc-shot" type="button" data-poster="가방·선물" aria-label="2024 Love or Die 활동 서포트 가방·선물 크게 보기">
+                  <img src="etc/2024-love-or-die-support-4.jpg" loading="lazy" alt="2024 Love or Die 활동 서포트 가방·선물">
+                  <span class="cafe-poster-tag">가방·선물</span>
+                </button>
+              </div>
             </div>
             <div class="cafe-body">
               <div class="cafe-head">
