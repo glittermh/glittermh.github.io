@@ -2873,19 +2873,38 @@ body:not(.edit-mode) .edit-only {
   align-items: stretch;
   margin-bottom: 12px;
 }
-.tl-tweets-pair:last-child {
+.tl-tweets-pair:last-child,
+.tl-tweets-trio:last-child {
   margin-bottom: 0;
 }
-.tl-tweets-pair .tl-tweet {
+.tl-tweets-pair .tl-tweet,
+.tl-tweets-trio .tl-tweet {
   margin: 0;
   padding: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   height: 100%;
 }
-.tl-tweets-pair .tl-photos {
+.tl-tweets-pair .tl-photos,
+.tl-tweets-trio .tl-photos {
   gap: 4px;
   margin-top: auto;
+}
+.tl-tweets-trio {
+  display: grid;
+  gap: 12px 6px;
+  align-items: stretch;
+  margin-bottom: 12px;
+}
+.tl-tweets-trio.is-12 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+.tl-tweets-trio.is-21 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.tl-tweets-trio .tl-photos.n1 {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .tl-photo {
@@ -7045,12 +7064,13 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         b.dataset.ar = String(w / h);
         if (w > h) {
           b.style.aspectRatio = "3 / 2";
-          if (grid.classList.contains("n1")) {
+          const inPair = twEl.parentElement && (twEl.parentElement.classList.contains("tl-tweets-pair") || twEl.parentElement.classList.contains("tl-tweets-trio"));
+          if (grid.classList.contains("n1") && !inPair) {
             grid.style.gridTemplateColumns = "minmax(0, 220px)";
           } else if (grid.classList.contains("n4")) {
             grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
           }
-          if (twEl.parentElement && twEl.parentElement.classList.contains("tl-tweets-pair")) {
+          if (inPair) {
             twEl.parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
           }
         }
@@ -7207,12 +7227,21 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       for (let i = 0; i < tweetEls.length; i++) {
         const cur = tweetEls[i];
         const nxt = tweetEls[i + 1];
-        if (cur.dataset.n === "2" && nxt && nxt.dataset.n === "2") {
+        const cn = cur.dataset.n;
+        const nn = nxt ? nxt.dataset.n : "";
+        if (cn === "2" && nn === "2") {
           const pair = document.createElement("div");
           pair.className = "tl-tweets-pair";
           pair.appendChild(cur);
           pair.appendChild(nxt);
           art.appendChild(pair);
+          i++;
+        } else if ((cn === "1" && nn === "2") || (cn === "2" && nn === "1")) {
+          const trio = document.createElement("div");
+          trio.className = "tl-tweets-trio " + (cn === "1" ? "is-12" : "is-21");
+          trio.appendChild(cur);
+          trio.appendChild(nxt);
+          art.appendChild(trio);
           i++;
         } else {
           art.appendChild(cur);
