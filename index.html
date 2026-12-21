@@ -1277,6 +1277,10 @@ html, body {
   transform: scale(0.985);
 }
 
+.mini-book-poster {
+  cursor: pointer;
+}
+
 .cafe-poster img {
   width: 100%;
   height: 100%;
@@ -2423,6 +2427,21 @@ body:not(.edit-mode) .edit-only {
   .pb-nav {
     display: inline-flex;
   }
+}
+
+/* 미니북(강아지북)은 모바일에서도 좌우 넘김 버튼을 보여 준다 */
+.pb-viewer.is-mini .pb-nav {
+  display: inline-flex;
+}
+
+@media (max-width: 759px) {
+  .pb-viewer.is-mini .pb-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 23px;
+  }
+  .pb-viewer.is-mini .pb-nav-prev { left: 6px; }
+  .pb-viewer.is-mini .pb-nav-next { right: 6px; }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -6567,6 +6586,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
                 <img src="sg/2025-my-universe-gift.jpg" loading="lazy" alt="2025 시즌그리팅 My Universe 특전">
                 <span class="cafe-poster-tag">특전</span>
               </button>
+              <button class="cafe-poster mini-book-poster" type="button" data-pb-open="dog2025" aria-label="2025 시즌그리팅 My Universe 미니 강아지북 미나는 강쥐 펼쳐보기">
+                <img src="sg-mini/2025/001.jpg" loading="lazy" alt="2025 시즌그리팅 My Universe 미니 강아지북 미나는 강쥐 표지">
+                <span class="cafe-poster-tag">강아지북</span>
+              </button>
             </div>
             <div class="cafe-body">
               <div class="cafe-head">
@@ -10190,7 +10213,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   });
 
   // Season's Greetings archive lightbox
-  document.querySelectorAll("#sg-grid .cafe-poster").forEach(btn => {
+  document.querySelectorAll("#sg-grid .cafe-poster:not([data-pb-open])").forEach(btn => {
     btn.addEventListener("click", () => {
       activePhotoKey = null;
       const card = btn.closest(".cafe-card");
@@ -10235,6 +10258,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     "sg2026": { key: "sg2026", year: "2026", title: "You are my Muse", sub: "Glitter 2026 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2026/", flat: true, spread: true },
     "sg2025": { key: "sg2025", year: "2025", title: "My Universe", sub: "Glitter 2025 Season's Greetings Calendar", pages: 30, dir: "sg-cal/2025/", flat: true, spread: true },
     "sg2024": { key: "sg2024", year: "2024", title: "LOVE POEM", sub: "Glitter 2024 Season's Greetings Calendar", pages: 28, dir: "sg-cal/2024/", flat: true, spread: true }
+  };
+  // 시즌그리팅 미니북(강아지북): 001.jpg ~ NNN.jpg 낱장 구성, 단면 기본
+  const MINIBOOKS = {
+    "dog2025": { key: "dog2025", year: "2025", title: "미나는 강쥐", sub: "Glitter 2025 Season's Greetings Mini Book", pages: 16, dir: "sg-mini/2025/", flat: true, spread: false }
   };
 
   const pbViewer = document.getElementById("pb-viewer");
@@ -10424,16 +10451,21 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   }
 
   function pbOpen(key) {
-    const book = PHOTOBOOKS[key] || SGCALENDARS[key];
+    const book = PHOTOBOOKS[key] || SGCALENDARS[key] || MINIBOOKS[key];
     if (!book) return;
+    const isMini = !!MINIBOOKS[key];
     if (PHOTOBOOKS[key]) trackEvent("photobook/" + book.year);
     else if (SGCALENDARS[key]) trackEvent("sg/" + book.year);
+    else if (isMini) trackEvent("minibook/" + book.year);
     pbBook = book;
     pbIndex = 0;
     pbLastOpened = key;
     pbPreloaded.clear();
     document.getElementById("pb-v-year").textContent = book.year;
     document.getElementById("pb-v-title").textContent = book.title;
+    pbCloseBtn.textContent = isMini ? "← 닫기" : "← 서재";
+    pbViewer.classList.toggle("is-mini", isMini);
+    pbViewer.setAttribute("aria-label", isMini ? "미니북 뷰어" : "포토북 뷰어");
     pbApplySpread(book.spread !== false);
     pbJump.value = "";
     pbViewer.hidden = false;
