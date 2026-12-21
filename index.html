@@ -6626,6 +6626,26 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   }
 
+  function stripRedundantTagPrefix(text, cats) {
+    let s = String(text || "").trim();
+    if (!s || !Array.isArray(cats) || !cats.length) return s;
+    const rules = {
+      "팬싸": /^(?:팬싸인회|팬사인회|팬싸)\s+/,
+      "콘서트": /^(?:콘서트|팬콘)\s+/,
+      "공항": /^공항\s+/,
+      "행사": /^행사\s+/,
+      "출퇴": /^출퇴\s+/,
+      "etc": /^(?:etc|기타)\s+/i
+    };
+    for (let i = 0; i < cats.length; i++) {
+      const re = rules[cats[i]];
+      if (!re) continue;
+      const rest = s.replace(re, "").trim();
+      if (rest) { s = rest; break; }
+    }
+    return s;
+  }
+
   function buildTwVidCard(entry, vid, opts) {
     const card = document.createElement("article");
     card.className = "twvid-card";
@@ -6735,7 +6755,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     body.appendChild(meta);
     const p = document.createElement("p");
     p.className = "twvid-text";
-    p.appendChild(document.createTextNode(entry.t || ""));
+    p.appendChild(document.createTextNode(stripRedundantTagPrefix(entry.t || "", twvidGetCats(entry))));
     body.appendChild(p);
     card.appendChild(body);
     attachAdminBar(card, entry, "video");
@@ -7054,7 +7074,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       ovb.textContent = "📅 " + tlFormatDate(twCalKey(tw)).slice(2);
       txt.appendChild(ovb);
     }
-    txt.appendChild(document.createTextNode(tw.t || date));
+    txt.appendChild(document.createTextNode(stripRedundantTagPrefix(tw.t || date, twCats)));
     const lnk = document.createElement("a");
     lnk.className = "tl-tweet-link";
     lnk.href = tw.u;
