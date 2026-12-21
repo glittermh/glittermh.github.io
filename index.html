@@ -3803,15 +3803,17 @@ body:not(.edit-mode) .edit-only {
   max-height: 86vh;
   overflow-y: auto;
 }
+/* 공유 대상 미리보기 — 버튼이 아닌 정보 줄임(배경·박스 없이 옅은 구분선만) */
 .share-target {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 13px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+  padding: 0 2px 12px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
   margin-bottom: 10px;
+  cursor: default;
 }
 .share-target-ico {
   width: 44px;
