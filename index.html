@@ -2903,6 +2903,7 @@ body:not(.edit-mode) .edit-only {
 .tl-tweets-trio.is-21 {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
+.tl-tweets-pair .tl-photos.n1,
 .tl-tweets-trio .tl-photos.n1 {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -7071,7 +7072,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
           } else if (grid.classList.contains("n4")) {
             grid.style.gridTemplateColumns = "repeat(2, minmax(0, 1fr))";
           }
-          if (inPair) {
+          if (inPair && !(grid.classList.contains("n1") && twEl.parentElement.classList.contains("tl-tweets-pair"))) {
             twEl.parentElement.style.gridTemplateColumns = "minmax(0, 1fr)";
           }
         }
@@ -7230,7 +7231,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         const nxt = tweetEls[i + 1];
         const cn = cur.dataset.n;
         const nn = nxt ? nxt.dataset.n : "";
-        if (cn === "2" && nn === "2") {
+        if ((cn === "2" && nn === "2") || (cn === "1" && nn === "1")) {
           const pair = document.createElement("div");
           pair.className = "tl-tweets-pair";
           pair.appendChild(cur);
