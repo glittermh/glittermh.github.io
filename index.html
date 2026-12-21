@@ -4032,6 +4032,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     </div>
     <div class="tw-sort-wrap" role="group" aria-label="정렬">
       <button class="tw-sort-btn active" data-vsort="latest" type="button" aria-pressed="true">최신순</button>
+      <button class="tw-sort-btn" data-vsort="oldest" type="button" aria-pressed="false">과거순</button>
       <button class="tw-sort-btn" data-vsort="popular" type="button" aria-pressed="false">인기순</button>
     </div>
     <div id="vid-grid" class="vid-grid">
@@ -5260,6 +5261,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       <div id="twvid-cat-chips" class="tl-cat-chips" role="group" aria-label="트위터 영상 일정 구분"></div>
       <div class="tw-sort-wrap" role="group" aria-label="정렬">
         <button class="tw-sort-btn active" data-twvsort="latest" type="button" aria-pressed="true">최신순</button>
+        <button class="tw-sort-btn" data-twvsort="oldest" type="button" aria-pressed="false">과거순</button>
         <button class="tw-sort-btn" data-twvsort="popular" type="button" aria-pressed="false">인기순</button>
       </div>
       <div id="twvid-grid" class="twvid-grid"></div>
@@ -5293,6 +5295,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     <div id="tl-cat-chips" class="tl-cat-chips" role="group" aria-label="일정 구분"></div>
     <div class="tw-sort-wrap" role="group" aria-label="정렬">
       <button class="tw-sort-btn active" data-tlsort="latest" type="button" aria-pressed="true">최신순</button>
+      <button class="tw-sort-btn" data-tlsort="oldest" type="button" aria-pressed="false">과거순</button>
       <button class="tw-sort-btn" data-tlsort="popular" type="button" aria-pressed="false">인기순</button>
     </div>
     <div id="tl-list" class="tl-list"></div>
@@ -6426,13 +6429,15 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         .map((card, i) => ({ card, i, views: Number(card.dataset.views) || 0 }))
         .sort((a, b) => (b.views - a.views) || (a.i - b.i))
         .map(x => x.card);
+    } else if (vSort === "oldest") {
+      filtered = base.slice().reverse();
     }
 
-    // Popular view puts the DOM in view-count order; latest restores the
+    // Popular/oldest view puts the DOM in sorted order; latest restores the
     // original event-date order (allVidCards is in DOM order at load).
-    if (vSort === "popular") {
+    if (vSort === "popular" || vSort === "oldest") {
       filtered.forEach(card => vidGrid.appendChild(card));
-      vidDomOrder = "popular";
+      vidDomOrder = vSort;
     } else if (vidDomOrder !== "orig") {
       allVidCards.forEach(card => vidGrid.appendChild(card));
       vidDomOrder = "orig";
@@ -6492,7 +6497,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   });
   document.querySelectorAll("[data-vsort]").forEach(btn => {
     btn.addEventListener("click", () => {
-      vSort = btn.dataset.vsort === "popular" ? "popular" : "latest";
+      const s = btn.dataset.vsort;
+      vSort = (s === "popular" || s === "oldest") ? s : "latest";
       syncVidSortChips();
       vLimit = VID_PAGE_SIZE;
       renderVideos();
@@ -6764,6 +6770,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
          ((Number(a.entry.rt) || 0) + (Number(a.entry.fav) || 0))) ||
         String(b.entry.ts || "").localeCompare(String(a.entry.ts || ""))
       );
+    } else if (twvidSort === "oldest") {
+      list.sort((a, b) =>
+        String(twCalKey(a.entry)).localeCompare(String(twCalKey(b.entry))) ||
+        String(a.entry.ts || "").localeCompare(String(b.entry.ts || ""))
+      );
     }
     twvidGrid.innerHTML = "";
     twvidPager.innerHTML = "";
@@ -6811,7 +6822,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   document.querySelectorAll("[data-twvsort]").forEach(btn => {
     btn.addEventListener("click", () => {
-      twvidSort = btn.dataset.twvsort === "popular" ? "popular" : "latest";
+      const s = btn.dataset.twvsort;
+      twvidSort = (s === "popular" || s === "oldest") ? s : "latest";
       document.querySelectorAll("[data-twvsort]").forEach(b => {
         const on = b.dataset.twvsort === twvidSort;
         b.classList.toggle("active", on);
@@ -7522,7 +7534,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         }
         return true;
       })
-      .sort((a, b) => Number(b) - Number(a));
+      .sort((a, b) => tlSort === "oldest" ? (Number(a) - Number(b)) : (Number(b) - Number(a)));
     if (!keys.length) {
       const emp = document.createElement("div");
       emp.className = "empty-box";
@@ -7700,7 +7712,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   document.querySelectorAll("[data-tlsort]").forEach(btn => {
     btn.addEventListener("click", () => {
-      tlSort = btn.dataset.tlsort === "popular" ? "popular" : "latest";
+      const s = btn.dataset.tlsort;
+      tlSort = (s === "popular" || s === "oldest") ? s : "latest";
       document.querySelectorAll("[data-tlsort]").forEach(b => {
         const on = b.dataset.tlsort === tlSort;
         b.classList.toggle("active", on);
