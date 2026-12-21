@@ -104,7 +104,7 @@ input, textarea, select { text-transform: none; }
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: 24px;
-  padding: 22px 20px 20px;
+  padding: 20px 16px;
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -168,8 +168,6 @@ input, textarea, select { text-transform: none; }
   color: var(--accent-strong);
   letter-spacing: 0.03em;
   margin-bottom: 2px;
-  /* leave room so the hero like pill never sits on the hero-code line */
-  padding-right: 52px;
 }
 
 .hero-title {
@@ -182,7 +180,7 @@ input, textarea, select { text-transform: none; }
 .hero-title-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin: 0;
   padding: 0;
   border: none;
@@ -198,8 +196,8 @@ input, textarea, select { text-transform: none; }
 .hero-caret {
   display: inline-grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
@@ -224,7 +222,7 @@ input, textarea, select { text-transform: none; }
   flex: 1 1 auto;
   justify-content: center;
   min-height: 38px;
-  padding: 0 8px;
+  padding: 0 10px;
   gap: 5px;
   font-size: 12.5px;
   white-space: nowrap;
@@ -1751,21 +1749,48 @@ input, textarea, select { text-transform: none; }
   right: 14px;
   z-index: 2;
 }
-/* hero 우상단: 좋아요 + 그 아래 공유 (좁은 화면에서도 코드 줄이 줄바꿈되지 않게 세로로 나란히) */
+/* hero 우상단: 🤍 좋아요 · 공유 한 줄 (높이 24px 슬림, 같은 테두리·글자·여백) — Glitter와 동일 구조 */
 .hero-actions {
   position: absolute;
   top: 14px;
-  right: 14px;
+  right: 16px;
   z-index: 2;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-direction: row;
+  align-items: center;
   gap: 4px;
 }
 .hero-actions .like-hero {
   position: static;
   top: auto;
   right: auto;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 7px;
+  gap: 3px;
+  border-color: var(--accent-2);
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hero-actions .like-hero .like-heart { font-size: 11px; }
+.hero-actions .like-hero.is-liked {
+  background: var(--accent-soft);
+  border-color: var(--accent-2);
+  color: var(--accent);
+}
+/* hero-code / hero-sub: 오른쪽 끝까지 한 줄로 — 좁은 화면에서도 우상단 버튼과 겹치지 않게 */
+.hero-code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+  .hero-code { font-size: 9.5px; letter-spacing: 0.01em; }
+  .hero-pills { gap: 4px; }
+  .hero-pills .pill-link { padding: 0 6px; gap: 4px; font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .hero-pills .pill-link { padding: 0 4px; gap: 3px; font-size: 11px; }
 }
 .like-sm {
   min-height: 22px;
@@ -1946,17 +1971,18 @@ input, textarea, select { text-transform: none; }
   align-items: center;
   justify-content: center;
   gap: 3px;
+  height: 24px;
   min-height: 24px;
-  padding: 2px 9px;
+  padding: 0 7px;
   border: 1px solid var(--accent-2);
   border-radius: 999px;
   background: var(--bg-elev);
-  color: var(--accent-strong);
+  color: var(--accent);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
