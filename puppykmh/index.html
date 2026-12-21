@@ -2926,6 +2926,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     try { if (typeof setTab === "function") setTab("home"); } catch (e) {}
     try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
     idleCleanHash();
+    // 닫힌 모달·탭 전환의 history.back()/go() 가 끝난 뒤 남은 해시도 한 번 더 정리
+    try { setTimeout(idleCleanHash, 200); setTimeout(idleCleanHash, 600); } catch (e) {}
     idleWriteLastActive(Date.now());
   }
   function idleCheckReturn() {
