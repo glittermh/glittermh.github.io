@@ -6209,6 +6209,127 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
 <script>
 (function() {
+  /* ---------- 2시간 비활성 후 홈 복귀 ---------- */
+  const IDLE_HOME_MS = 2 * 60 * 60 * 1000;
+  const IDLE_LAST_ACTIVE_KEY = "glitter_last_active_at";
+  const IDLE_TOUCH_THROTTLE_MS = 20 * 1000;
+  let idleLastTouchAt = 0;
+
+  function idleReadLastActive() {
+    try {
+      const raw = localStorage.getItem(IDLE_LAST_ACTIVE_KEY);
+      const n = raw == null ? NaN : Number(raw);
+      return isFinite(n) && n > 0 ? n : null;
+    } catch (e) { return null; }
+  }
+  function idleWriteLastActive(t) {
+    try { localStorage.setItem(IDLE_LAST_ACTIVE_KEY, String(t == null ? Date.now() : t)); } catch (e) {}
+  }
+  function idleHasExplicitDeepLink() {
+    try {
+      const p = new URLSearchParams(location.search);
+      if (p.get("tab") || p.get("date") || p.get("cal") || p.get("admin")) return true;
+    } catch (e) {}
+    return false;
+  }
+  function idleCleanHash() {
+    try {
+      const h = location.hash || "";
+      if (h && h !== "#home") {
+        history.replaceState(history.state, "", location.pathname + (location.search || ""));
+      }
+    } catch (e) {}
+  }
+  function idleCloseOverlays() {
+    try { if (typeof pbCloseZoom === "function") pbCloseZoom(); } catch (e) {}
+    try { if (typeof pbClose === "function") pbClose(); } catch (e) {}
+    try { if (typeof closeTwViewer === "function") closeTwViewer(); } catch (e) {}
+    try {
+      const lb = document.getElementById("lightbox-modal");
+      if (lb && lb.classList.contains("open")) {
+        const btn = document.getElementById("btn-close-lb");
+        if (btn) btn.click(); else lb.classList.remove("open");
+      }
+    } catch (e) {}
+    try {
+      const sw = document.getElementById("switch-modal");
+      if (sw && sw.classList.contains("open")) {
+        const btn = document.getElementById("btn-switch-close");
+        if (btn) btn.click(); else sw.classList.remove("open");
+      }
+    } catch (e) {}
+    try { if (typeof closeAccountsModal === "function") closeAccountsModal(); } catch (e) {}
+    try {
+      const pm = document.getElementById("photo-modal");
+      if (pm) pm.classList.remove("open");
+    } catch (e) {}
+    try {
+      const ap = document.getElementById("admin-pass-modal");
+      if (ap && !ap.hidden) {
+        const inp = ap.querySelector("#admin-pass-input");
+        if (inp) inp.value = "";
+        ap.hidden = true;
+      }
+    } catch (e) {}
+  }
+  function idleGoHome() {
+    idleCloseOverlays();
+    try { if (typeof setTab === "function") setTab("home"); } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+    idleCleanHash();
+    idleWriteLastActive(Date.now());
+  }
+  function idleCheckReturn() {
+    const last = idleReadLastActive();
+    if (last != null && Date.now() - last >= IDLE_HOME_MS) {
+      idleGoHome();
+      return true;
+    }
+    idleWriteLastActive(Date.now());
+    return false;
+  }
+  const idleOnInitialLoad = (function () {
+    if (idleHasExplicitDeepLink()) return false;
+    const last = idleReadLastActive();
+    if (last != null && Date.now() - last >= IDLE_HOME_MS) {
+      try { sessionStorage.setItem("glitter_tab", "home"); } catch (e) {}
+      idleCleanHash();
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return true;
+    }
+    return false;
+  })();
+  idleWriteLastActive(Date.now());
+  idleLastTouchAt = Date.now();
+  function idleTouch(force) {
+    const now = Date.now();
+    if (!force && now - idleLastTouchAt < IDLE_TOUCH_THROTTLE_MS) return;
+    idleLastTouchAt = now;
+    idleWriteLastActive(now);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      idleTouch(true);
+    } else if (document.visibilityState === "visible") {
+      idleCheckReturn();
+      idleLastTouchAt = Date.now();
+    }
+  });
+  window.addEventListener("pagehide", function () { idleTouch(true); });
+  window.addEventListener("pageshow", function (ev) {
+    if (ev && ev.persisted) {
+      idleCheckReturn();
+      idleLastTouchAt = Date.now();
+    }
+  });
+  ["pointerdown", "keydown", "scroll"].forEach(function (evt) {
+    window.addEventListener(evt, function () {
+      if (document.visibilityState === "hidden") return;
+      idleTouch(false);
+    }, { passive: true });
+  });
+  /* ---------- /2시간 비활성 후 홈 복귀 ---------- */
+
   // ★★★ 관리자 모드(?admin=1) 트위터 사진·영상 태그 목록 — 여기만 바꾸면 태그 칩·필터가 바뀝니다 ★★★
   // (태그 이름을 바꾸면 아래 TL_TAG_RULES 자동 매칭 키워드도 함께 손보면 좋아요.)
   const GLITTER_ADMIN_TAGS = ["출퇴", "팬싸", "콘서트", "행사", "공항", "etc"];
@@ -6254,7 +6375,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
 const tabBtns = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".panel");
-  const savedTab = sessionStorage.getItem("glitter_tab") || "home";
+  const savedTab = idleOnInitialLoad ? "home" : (sessionStorage.getItem("glitter_tab") || "home");
 
   // ---- 🤍 Likes (Cloudflare Worker + KV, 1 heart per browser) ----
   const LIKE_API = "https://glitter-likes.glittermh.workers.dev";
@@ -8638,6 +8759,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   applyPhotoFilter("twitter");
   // Deep link (e.g. /#photos-sg) for the mini-app & shared links
   (function applyHashDeepLink() {
+    if (idleOnInitialLoad) return;
     const h = (location.hash || "").replace(/^#/, "");
     if (!h) return;
     const parts = h.split(/[-/]/);
