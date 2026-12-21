@@ -2931,6 +2931,8 @@ body:not(.edit-mode) .edit-only {
 }
 
 .tl-tweet-text {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
@@ -2940,16 +2942,20 @@ body:not(.edit-mode) .edit-only {
 
 .tl-tweet-link {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  color: var(--text-sub);
+  background: var(--accent-soft);
+  border: 1px solid rgba(242, 125, 169, 0.35);
+  color: var(--accent);
   text-decoration: none;
-  font-size: 13px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .tl-photos {
@@ -3464,6 +3470,8 @@ body:not(.edit-mode) .edit-only {
 .like-sm .like-heart { font-size: 11px; }
 /* leave room so the hero like pill never sits on the hero-code line */
 .hero-code { padding-right: 52px; }
+/* hero 우상단 ♡·💌·공유 세로 스택이 hero-sub 첫 줄 끝과 겹치지 않게 */
+.hero-sub { padding-right: 46px; }
 .twvid-meta-right {
   display: inline-flex;
   align-items: center;
@@ -3564,33 +3572,65 @@ body:not(.edit-mode) .edit-only {
   border-color: rgba(247, 154, 192, 0.6);
   color: #FFC0D8;
 }
-/* photo tweet card: small quiet action row right under the photo grid */
-.tl-tweet-actions {
-  display: flex;
-  justify-content: flex-end;
+/* hero 우상단 💌 방명록 — ♡·💌·공유 한 결로 세로 정돈 */
+.comment-pill.hero-guestbook-btn {
+  min-height: 28px;
+  padding: 3px 9px;
+  gap: 4px;
+  border-color: var(--accent-2);
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-size: 11.5px;
+}
+.comment-pill.hero-guestbook-btn .comment-ico { font-size: 12px; }
+.comment-pill.hero-guestbook-btn.has-comments {
+  background: var(--accent-soft);
+  border-color: rgba(242, 125, 169, 0.5);
+  color: var(--accent);
+}
+/* photo tweet card: compact [💬] [↗] pair at the right of the card header */
+.tl-tweet-btns {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 6px;
-  padding: 0 1px;
+  flex-shrink: 0;
 }
-.tl-tweet-actions .comment-pill {
-  min-height: 19px;
-  padding: 1px 6px;
-  font-size: 9.5px;
-  background: transparent;
-  border-color: transparent;
-  color: var(--text-mute);
-  opacity: 0.85;
-}
-.tl-tweet-actions .comment-pill .comment-ico { font-size: 10px; }
-.tl-tweet-actions .comment-pill.has-comments {
+.tl-tweet-btns .comment-pill,
+.tl-tweet-btns .tl-tweet-link {
+  flex-shrink: 0;
+  height: 26px;
+  min-height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid rgba(242, 125, 169, 0.35);
+  border-radius: 999px;
   background: var(--accent-soft);
-  border-color: rgba(242, 125, 169, 0.35);
   color: var(--accent);
-  opacity: 1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tl-tweet-btns .tl-tweet-link {
+  width: 26px;
+  padding: 0;
+  font-size: 12px;
+}
+.tl-tweet-btns .comment-pill .comment-ico { font-size: 11px; }
+.tl-tweet-btns .comment-pill.has-comments {
+  background: var(--accent-soft);
+  border-color: rgba(242, 125, 169, 0.55);
+  color: var(--accent);
 }
 .comment-item {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 8px;
   padding: 10px 1px;
@@ -3642,6 +3682,43 @@ body:not(.edit-mode) .edit-only {
   cursor: pointer;
 }
 .comment-del:disabled { opacity: 0.5; }
+/* 댓글 줄 안 인라인 비번 삭제 */
+.comment-del-pin-row {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 1px;
+}
+.comment-del-pin {
+  width: 88px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.comment-del-pin::placeholder { color: var(--text-mute); opacity: 0.8; }
+.comment-del-ok,
+.comment-del-cancel {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.comment-del-ok { border: 0; background: var(--accent); color: #FFFFFF; }
+.comment-del-ok:disabled { opacity: 0.5; }
+.comment-del-cancel { border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-sub); }
+.comment-del-err { font-size: 10.5px; color: #D64D83; font-weight: 600; }
+.comment-del-err[hidden] { display: none; }
 .comment-empty {
   margin: 0;
   padding: 12px 2px 6px;
@@ -3670,74 +3747,6 @@ body:not(.edit-mode) .edit-only {
 }
 .comment-err[hidden] { display: none; }
 
-/* Home guestbook */
-.gb-card {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: var(--shadow);
-}
-.gb-form { display: flex; flex-direction: column; gap: 7px; }
-.gb-form-row { display: flex; align-items: center; gap: 6px; }
-.gb-nick {
-  width: 72px;
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 8px 9px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-soft);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 12.5px;
-  min-width: 0;
-}
-.gb-text {
-  flex: 1;
-  min-width: 0;
-  min-height: 40px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-soft);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-}
-.gb-submit {
-  flex-shrink: 0;
-  min-height: 40px;
-  padding: 0 13px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #FFFFFF;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 800;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.gb-submit:disabled { opacity: 0.55; }
-.gb-submit:active:not(:disabled) { transform: scale(0.96); }
-.gb-list { margin-top: 8px; }
-.gb-more {
-  display: block;
-  margin: 8px auto 0;
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-elev);
-  color: var(--accent);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.gb-more[hidden] { display: none; }
-.gb-nick::placeholder, .gb-text::placeholder,
 .comment-nick::placeholder, .comment-text::placeholder { color: var(--text-mute); opacity: 0.8; }
 
 /* Comment sheet */
@@ -3773,6 +3782,8 @@ body:not(.edit-mode) .edit-only {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.comment-target-title[hidden] { display: none; }
+#comment-modal-title[hidden] { display: none; }
 .comment-list {
   flex: 1;
   min-height: 40px;
@@ -3820,8 +3831,23 @@ body:not(.edit-mode) .edit-only {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
+.comment-pin {
+  width: 96px;
+  flex: 0 1 96px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.comment-pin::placeholder { color: var(--text-mute); opacity: 0.8; }
+.comment-form-foot .comment-hint { margin-right: auto; }
 .comment-hint { font-size: 11px; color: var(--text-mute); }
 .comment-submit {
   min-height: 38px;
@@ -4503,6 +4529,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   <header class="hero">
     <div class="hero-actions">
       <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="home" aria-label="홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+      <button id="home-guestbook-btn" class="comment-pill hero-guestbook-btn" type="button" data-comment-key="home" data-comment-title="💌 방명록" aria-label="방명록 보기"><span class="comment-ico" aria-hidden="true">💌</span><span class="comment-num"></span></button>
       <button id="home-share-btn" class="share-pill" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="공유하기">공유</button>
     </div>
     <div class="hero-top">
@@ -4619,24 +4646,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       </div>
     </div>
 
-    <!-- 💬 방명록 -->
-    <div class="home-sec home-guestbook" id="home-guestbook">
-      <div class="home-sec-head">
-        <h2 class="home-sec-title">💬 방명록</h2>
-      </div>
-      <div class="gb-card">
-        <form class="gb-form" id="gb-form" autocomplete="off">
-          <div class="gb-form-row">
-            <input class="gb-nick" id="gb-nick" type="text" maxlength="20" placeholder="익명" aria-label="닉네임 (선택)">
-            <input class="gb-text" id="gb-text" type="text" maxlength="300" placeholder="한마디 남겨 주세요" aria-label="방명록 내용">
-            <button class="gb-submit" id="gb-submit" type="submit">남기기</button>
-          </div>
-          <p class="gb-err" id="gb-err" role="alert" hidden></p>
-        </form>
-        <div class="gb-list" id="gb-list"></div>
-        <button class="gb-more" id="gb-more" type="button" hidden>더 보기</button>
-      </div>
-    </div>
   </section>
 
   <!-- TAB 1: 🗓️ 날짜별 통합 아카이브 -->
@@ -6771,6 +6780,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       </div>
       <p class="comment-err" id="comment-modal-err" role="alert" hidden></p>
       <div class="comment-form-foot">
+        <input class="comment-pin" id="comment-modal-pin" type="password" maxlength="20" placeholder="비번(선택)" aria-label="삭제용 비번 (선택)" autocomplete="new-password">
         <span class="comment-hint">최대 300자</span>
         <button class="comment-submit" id="comment-modal-submit" type="submit">남기기</button>
       </div>
@@ -7040,31 +7050,25 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   const COMMENT_KEY_RE = /^(home|p:[A-Za-z0-9_.-]{1,64}|v:[A-Za-z0-9_.-]{1,64}|pk:[A-Za-z0-9_.-]{1,64})$/;
   const COMMENT_NICK_MAX = 20;
   const COMMENT_TEXT_MAX = 300;
+  const COMMENT_PIN_MAX = 20;
   const COMMENT_LIST_PAGE = 10;
-  const GB_PAGE_SIZE = 5;
   const commentCounts = Object.create(null);
   const commentLists = Object.create(null);
-  const gbState = { comments: [], showAll: false, loading: false };
   const cmState = { key: "", title: "", comments: [], showAll: false, loading: false };
   let cmtDomCache = null;
 
   function cmtDom() {
     if (cmtDomCache) return cmtDomCache;
     cmtDomCache = {
-      gbForm: document.getElementById("gb-form"),
-      gbNick: document.getElementById("gb-nick"),
-      gbText: document.getElementById("gb-text"),
-      gbSubmit: document.getElementById("gb-submit"),
-      gbErr: document.getElementById("gb-err"),
-      gbList: document.getElementById("gb-list"),
-      gbMore: document.getElementById("gb-more"),
       modal: document.getElementById("comment-modal"),
       closeBtn: document.getElementById("btn-comment-close"),
+      titleEl: document.getElementById("comment-modal-title"),
       target: document.getElementById("comment-modal-target"),
       list: document.getElementById("comment-modal-list"),
       form: document.getElementById("comment-modal-form"),
       nick: document.getElementById("comment-modal-nick"),
       text: document.getElementById("comment-modal-text"),
+      pin: document.getElementById("comment-modal-pin"),
       submit: document.getElementById("comment-modal-submit"),
       err: document.getElementById("comment-modal-err"),
     };
@@ -7086,9 +7090,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const num = btn.querySelector(".comment-num");
     if (num) num.textContent = n > 0 ? String(n) : "";
     btn.classList.toggle("has-comments", n > 0);
-    const title = btn.dataset.commentTitle || "댓글";
+    const isHome = key === "home";
+    const title = btn.dataset.commentTitle || (isHome ? "💌 방명록" : "댓글");
     btn.title = title;
-    btn.setAttribute("aria-label", "댓글 보기 · " + title + (n > 0 ? " · " + n + "개" : ""));
+    const base = isHome ? "방명록 보기" : "댓글 보기 · " + title;
+    btn.setAttribute("aria-label", base + (n > 0 ? " · " + n + "개" : ""));
   }
 
   function commentRenderPills(key) {
@@ -7192,35 +7198,113 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       del.addEventListener("click", () => {
         if (del.disabled) return;
         del.disabled = true;
-        commentDelete(c, opts).then(ok => { if (!ok) del.disabled = false; });
+        commentDelete(c, opts).then(res => { if (!res || !res.ok) del.disabled = false; });
+      });
+      item.appendChild(del);
+    } else if (c.hasPin) {
+      // 일반 사용자: 비번(pin)으로 잠근 본인 댓글에만 삭제 버튼 → 줄 안 비번 입력으로 확인
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "comment-del comment-del-own";
+      del.textContent = "삭제";
+      del.setAttribute("aria-label", "내 댓글 삭제 (비번 필요)");
+      del.addEventListener("click", () => {
+        if (del.disabled) return;
+        del.disabled = true;
+        openInlineDelete(item, c, opts, del);
       });
       item.appendChild(del);
     }
     return item;
   }
 
-  async function commentDelete(c, opts) {
+  function openInlineDelete(item, c, opts, delBtn) {
+    if (!item || item.querySelector(".comment-del-pin-row")) return;
+    const row = document.createElement("div");
+    row.className = "comment-del-pin-row";
+    const pin = document.createElement("input");
+    pin.type = "password";
+    pin.className = "comment-del-pin";
+    pin.maxLength = COMMENT_PIN_MAX;
+    pin.placeholder = "비번";
+    pin.setAttribute("aria-label", "댓글 비번");
+    pin.autocomplete = "off";
+    const ok = document.createElement("button");
+    ok.type = "button";
+    ok.className = "comment-del-ok";
+    ok.textContent = "확인";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "comment-del-cancel";
+    cancel.textContent = "취소";
+    const err = document.createElement("span");
+    err.className = "comment-del-err";
+    err.setAttribute("role", "alert");
+    err.hidden = true;
+    const close = () => { row.remove(); if (delBtn) delBtn.disabled = false; };
+    cancel.addEventListener("click", close);
+    pin.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); ok.click(); } });
+    ok.addEventListener("click", async () => {
+      const val = (pin.value || "").trim();
+      if (!val) {
+        err.textContent = "비번을 입력해 주세요.";
+        err.hidden = false;
+        try { pin.focus(); } catch (_) {}
+        return;
+      }
+      ok.disabled = true; cancel.disabled = true; pin.disabled = true;
+      err.hidden = true;
+      const res = await commentDelete(c, opts, val);
+      if (res && res.ok) return; // 목록이 다시 그려지며 줄이 사라진다
+      ok.disabled = false; cancel.disabled = false; pin.disabled = false;
+      err.textContent = res && res.error === "not_found" ? "이미 삭제된 댓글이에요." : "비번이 맞지 않아요.";
+      err.hidden = false;
+      try { pin.select(); pin.focus(); } catch (_) {}
+    });
+    row.appendChild(pin);
+    row.appendChild(ok);
+    row.appendChild(cancel);
+    row.appendChild(err);
+    item.appendChild(row);
+    setTimeout(() => { try { pin.focus(); } catch (_) {} }, 30);
+  }
+
+  async function commentDelete(c, opts, pin) {
     const key = opts && opts.key;
-    if (!key || !c || !c.id) return false;
-    if (!adminPass) { showAdminPassModal(); return false; }
-    if (c._deleting) return false;
+    if (!key || !c || !c.id) return { ok: false, error: "invalid" };
+    const viaAdmin = !!(adminMode && adminAuthed && adminPass);
+    const pinVal = typeof pin === "string" ? pin.trim() : "";
+    if (!viaAdmin) {
+      if (!pinVal) {
+        if (adminMode && !adminAuthed) { showAdminPassModal(); return { ok: false, error: "admin" }; }
+        return { ok: false, error: "pin_required" };
+      }
+    }
+    if (c._deleting) return { ok: false, error: "busy" };
     c._deleting = true;
     try {
+      const headers = { "Content-Type": "application/json" };
+      const payload = { key: key, id: c.id };
+      if (viaAdmin) headers["X-Admin-Pass"] = adminPass;
+      else payload.pin = pinVal;
       const r = await fetch(COMMENT_API + "/comment/delete", {
         method: "POST",
         cache: "no-store",
-        headers: { "Content-Type": "application/json", "X-Admin-Pass": adminPass },
-        body: JSON.stringify({ key: key, id: c.id })
+        headers: headers,
+        body: JSON.stringify(payload)
       });
-      if (r.status === 401) {
+      if (r.status === 401 && viaAdmin) {
         adminAuthed = false;
         adminPass = "";
         try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
         refreshCommentAdminUI();
         showAdminPassModal("비밀번호가 맞지 않아요. 다시 입력해 주세요.");
         c._deleting = false;
-        return false;
+        return { ok: false, error: "admin" };
       }
+      if (r.status === 401) { c._deleting = false; return { ok: false, error: "pin_required" }; }
+      if (r.status === 403) { c._deleting = false; return { ok: false, error: "pin" }; }
+      if (r.status === 404) { c._deleting = false; return { ok: false, error: "not_found" }; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const data = await r.json();
       if (!data || !data.ok) throw new Error("bad response");
@@ -7231,105 +7315,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
       commentRenderPills(key);
       if (opts && typeof opts.onRemoved === "function") opts.onRemoved(c.id);
-      showAdminToast("삭제했어요!");
+      if (viaAdmin) showAdminToast("삭제했어요!");
       c._deleting = false;
-      return true;
+      return { ok: true };
     } catch (e) {
       c._deleting = false;
-      showAdminToast("삭제하지 못했어요. 잠시 후 다시 시도해 주세요.");
-      return false;
+      if (viaAdmin) showAdminToast("삭제하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      return { ok: false, error: "network" };
     }
   }
 
-  /* ----- 홈 방명록 ----- */
-  function gbRender() {
-    const D = cmtDom();
-    if (!D.gbList) return;
-    D.gbList.innerHTML = "";
-    if (!gbState.comments.length) {
-      const em = document.createElement("p");
-      em.className = "comment-empty";
-      em.textContent = gbState.loading ? "불러오는 중…" : "아직 남긴 한마디가 없어요.";
-      D.gbList.appendChild(em);
-      if (D.gbMore) D.gbMore.hidden = true;
-      return;
-    }
-    const shown = gbState.showAll ? gbState.comments.length : Math.min(gbState.comments.length, GB_PAGE_SIZE);
-    for (let i = 0; i < shown; i++) {
-      D.gbList.appendChild(commentBuildItem(gbState.comments[i], {
-        key: "home",
-        onRemoved: removedId => {
-          gbState.comments = gbState.comments.filter(x => x.id !== removedId);
-          gbRender();
-        }
-      }));
-    }
-    if (D.gbMore) {
-      if (gbState.comments.length > shown) {
-        D.gbMore.hidden = false;
-        D.gbMore.textContent = "더 보기 (" + shown + " / " + gbState.comments.length + ")";
-      } else {
-        D.gbMore.hidden = true;
-      }
-    }
-  }
-
-  async function gbLoad() {
-    if (gbState.loading) return;
-    gbState.loading = true;
-    if (!gbState.comments.length) gbRender();
+  /* ----- 홈 방명록(히어로 💌 버튼) ----- */
+  async function homeCommentsLoad() {
     try {
       const r = await fetch(COMMENT_API + "/comments?key=home", { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const data = await r.json();
-      gbState.comments = Array.isArray(data.comments) ? data.comments : [];
-      commentCounts.home = Number(data.count) || gbState.comments.length;
-      commentLists.home = { comments: gbState.comments.slice(), count: commentCounts.home };
-      gbState.loading = false;
-      gbRender();
+      const list = Array.isArray(data.comments) ? data.comments : [];
+      commentLists.home = { comments: list.slice(), count: Number(data.count) || list.length };
+      commentCounts.home = commentLists.home.count;
       commentRenderPills("home");
-    } catch (e) {
-      gbState.loading = false;
-      if (!gbState.comments.length) gbRender();
-    }
-  }
-
-  async function gbSubmit(e) {
-    if (e) e.preventDefault();
-    const D = cmtDom();
-    if (!D.gbText || !D.gbSubmit) return;
-    const text = (D.gbText.value || "").trim();
-    if (D.gbErr) { D.gbErr.hidden = true; D.gbErr.textContent = ""; }
-    if (!text) {
-      if (D.gbErr) { D.gbErr.textContent = "한마디를 입력해 주세요."; D.gbErr.hidden = false; }
-      try { D.gbText.focus(); } catch (_) {}
-      return;
-    }
-    D.gbSubmit.disabled = true;
-    try {
-      const r = await fetch(COMMENT_API + "/comment", {
-        method: "POST",
-        cache: "no-store",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: "home", nick: D.gbNick ? D.gbNick.value : "", text: text })
-      });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const data = await r.json();
-      if (!data || !data.ok || !data.comment) throw new Error("bad response");
-      gbState.comments.unshift(data.comment);
-      commentCounts.home = Number(data.count) || gbState.comments.length;
-      commentLists.home = { comments: gbState.comments.slice(), count: commentCounts.home };
-      D.gbText.value = "";
-      if (D.gbNick) D.gbNick.value = "";
-      gbState.showAll = false;
-      gbState.loading = false;
-      gbRender();
-      trackEvent("click/comment/home");
-    } catch (err) {
-      if (D.gbErr) { D.gbErr.textContent = "남기지 못했어요. 잠시 후 다시 시도해 주세요."; D.gbErr.hidden = false; }
-    } finally {
-      D.gbSubmit.disabled = false;
-    }
+    } catch (e) {}
   }
 
   /* ----- 카드 댓글 시트 ----- */
@@ -7395,13 +7401,19 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   function openCommentModal(key, title) {
     const D = cmtDom();
     if (!D.modal || typeof key !== "string" || !COMMENT_KEY_RE.test(key)) return;
+    const isHome = key === "home";
     cmState.key = key;
-    cmState.title = title || "";
+    cmState.title = isHome ? "💌 방명록" : (title || "");
     cmState.showAll = false;
     cmState.comments = [];
-    if (D.target) D.target.textContent = title || "댓글";
+    if (D.titleEl) D.titleEl.textContent = isHome ? "💌 방명록" : "💬 댓글";
+    if (D.target) {
+      D.target.hidden = isHome;
+      if (!isHome) D.target.textContent = title || "댓글";
+    }
     if (D.err) { D.err.hidden = true; D.err.textContent = ""; }
     if (D.text) D.text.value = "";
+    if (D.pin) D.pin.value = "";
     const cached = commentLists[key];
     if (cached && Array.isArray(cached.comments)) {
       cmState.comments = cached.comments.slice();
@@ -7440,11 +7452,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     }
     D.submit.disabled = true;
     try {
+      const pin = D.pin ? (D.pin.value || "").trim() : "";
       const r = await fetch(COMMENT_API + "/comment", {
         method: "POST",
         cache: "no-store",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: key, nick: D.nick ? D.nick.value : "", text: text })
+        body: JSON.stringify({ key: key, nick: D.nick ? D.nick.value : "", text: text, pin: pin })
       });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const data = await r.json();
@@ -7456,6 +7469,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       commentCounts[key] = Number(data.count) || cmState.comments.length;
       commentLists[key] = { comments: cmState.comments.slice(), count: commentCounts[key] };
       D.text.value = "";
+      if (D.pin) D.pin.value = "";
       commentRenderPills(key);
       if (cmState.key === key) cmtRenderList();
       trackEvent("click/comment/card");
@@ -7468,14 +7482,11 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   function refreshCommentAdminUI() {
     const D = cmtDom();
-    gbRender();
     if (D.modal && D.modal.classList.contains("open")) cmtRenderList();
   }
 
   (function initComments() {
     const D = cmtDom();
-    if (D.gbForm) D.gbForm.addEventListener("submit", gbSubmit);
-    if (D.gbMore) D.gbMore.addEventListener("click", () => { gbState.showAll = true; gbRender(); });
     if (D.closeBtn) D.closeBtn.addEventListener("click", closeCommentModal);
     if (D.modal) {
       D.modal.addEventListener("click", e => { if (e.target === D.modal) closeCommentModal(); });
@@ -7499,7 +7510,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
         closeCommentModal();
       }
     }, true);
-    gbLoad();
+    homeCommentsLoad();
   })();
 
   // ---- 🤍 Likes (Cloudflare Worker + KV, 1 heart per browser) ----
@@ -8523,8 +8534,16 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     lnk.rel = "noopener";
     lnk.setAttribute("aria-label", "원본 트윗 보기");
     lnk.textContent = "↗";
+    const btns = document.createElement("div");
+    btns.className = "tl-tweet-btns";
+    const tweetCommentKey = "p:tw_" + tw.id;
+    const tweetCommentTitle = date + (tw.t ? " · " + tw.t : "");
+    const tweetCommentBtn = makeCommentPill(tweetCommentKey, tweetCommentTitle);
+    commentRenderPill(tweetCommentBtn);
+    btns.appendChild(tweetCommentBtn);
+    btns.appendChild(lnk);
     tHead.appendChild(txt);
-    tHead.appendChild(lnk);
+    tHead.appendChild(btns);
     const grid = document.createElement("div");
     grid.className = "tl-photos n" + items.length;
     items.forEach(it => {
@@ -8642,14 +8661,6 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
     twEl.appendChild(tHead);
     twEl.appendChild(grid);
-    const actions = document.createElement("div");
-    actions.className = "tl-tweet-actions";
-    const tweetCommentKey = "p:tw_" + tw.id;
-    const tweetCommentTitle = date + (tw.t ? " · " + tw.t : "");
-    const tweetCommentBtn = makeCommentPill(tweetCommentKey, tweetCommentTitle);
-    commentRenderPill(tweetCommentBtn);
-    actions.appendChild(tweetCommentBtn);
-    twEl.appendChild(actions);
     attachAdminBar(twEl, tw, "photo");
     return twEl;
   }
