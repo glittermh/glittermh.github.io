@@ -2614,6 +2614,8 @@ body:not(.edit-mode) .edit-only {
   font-weight: 700;
   margin-right: 6px;
   vertical-align: middle;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tl-cal-top {
@@ -3198,15 +3200,18 @@ body:not(.edit-mode) .edit-only {
 
 .twvid-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
+  row-gap: 3px;
 }
 
 .twvid-date {
   font-family: "JetBrains Mono", monospace;
   font-size: 10.5px;
   color: var(--text-mute);
+  white-space: nowrap;
 }
 
 .twvid-link {
@@ -4489,7 +4494,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 .tl-post-tag[data-cat="기타"], .vid-card[data-cat="기타"] .vid-ch { background: #F1EDF3; color: #6E5E6A; }
 
 #video-panel-youtube .toolbar { margin-bottom: 10px; }
-.twvid-meta-l { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.twvid-meta-l { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex-shrink: 0; white-space: nowrap; }
 .twvid-meta-l .tl-post-tag { margin-right: 0; }
 </style>
 </head>
