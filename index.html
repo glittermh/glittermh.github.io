@@ -2873,7 +2873,7 @@ body:not(.edit-mode) .edit-only {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 10px;
-  align-items: stretch;
+  align-items: start;
   margin-bottom: 12px;
 }
 .tl-tweets-pair:last-child,
@@ -2887,12 +2887,11 @@ body:not(.edit-mode) .edit-only {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 .tl-tweets-pair .tl-photos,
 .tl-tweets-trio .tl-photos {
   gap: 4px;
-  margin-top: auto;
+  margin-top: 0;
 }
 .tl-tweets-trio {
   display: grid;
