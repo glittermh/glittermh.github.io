@@ -163,8 +163,8 @@ html, body {
   color: var(--accent-strong);
   letter-spacing: 0.03em;
   margin-bottom: 2px;
-  /* leave room so the hero like pill never sits on the hero-code line */
-  padding-right: 52px;
+  /* leave room so the hero pills never sit on the hero-code line */
+  padding-right: 94px;
 }
 
 .hero-title {
@@ -1746,6 +1746,21 @@ html, body {
   right: 14px;
   z-index: 2;
 }
+/* hero 우상단: 좋아요 + 공유 */
+.hero-actions {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-actions .like-hero {
+  position: static;
+  top: auto;
+  right: auto;
+}
 .like-sm {
   min-height: 22px;
   padding: 2px 7px;
@@ -1918,6 +1933,157 @@ html, body {
 
 .switch-now { color: var(--accent-strong); }
 .switch-go { color: var(--gl-pink-strong); }
+
+/* ===== Share (hero "공유") ===== */
+.share-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1px solid var(--accent-2);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--accent-strong);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.share-pill:active { transform: scale(0.94); }
+#share-modal {
+  align-items: flex-start;
+  padding: 68px 14px 16px;
+}
+#share-modal .sheet {
+  border-radius: 20px;
+  padding-bottom: 20px;
+}
+.share-sheet {
+  max-width: 420px;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+.share-target {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
+  margin-bottom: 10px;
+}
+.share-target-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg-elev);
+}
+.share-target-ico img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.share-target-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.share-target-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.share-target-url {
+  margin-top: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.share-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.share-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.share-item:active { transform: scale(0.985); }
+.share-item[hidden] { display: none; }
+.share-item.copied {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.share-item-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.share-item-txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.share-item-name {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.share-item-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.share-item-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
 /* ===== Footer ===== */
 .site-footer {
@@ -2369,7 +2535,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 <body>
 <div class="wrap">
   <header class="hero">
-    <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="pk:home" aria-label="강바 홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+    <div class="hero-actions">
+      <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="pk:home" aria-label="강바 홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+      <button id="home-share-btn" class="share-pill" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="공유하기">공유</button>
+    </div>
     <div class="hero-top">
       <div class="hero-avatar">
         <img src="profile.jpg?v=1" alt="강바 프로필">
@@ -2843,6 +3012,49 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   </div>
 </div>
 
+<!-- 공유 -->
+<div id="share-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="공유">
+  <div class="sheet share-sheet">
+    <div class="switch-head">
+      <h3>공유</h3>
+      <button id="btn-share-close" class="acc-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="share-target">
+      <img class="switch-ico" src="avatar.jpg" alt="강바 프로필">
+      <span class="share-target-meta">
+        <span class="share-target-name">강바</span>
+        <span class="share-target-url">https://glittermh.com/puppykmh/</span>
+      </span>
+    </div>
+    <div class="share-list">
+      <button id="share-copy-btn" class="share-item" type="button" aria-label="링크 복사">
+        <span class="share-item-ico" aria-hidden="true">🔗</span>
+        <span class="share-item-txt">
+          <span class="share-item-name">링크 복사</span>
+          <span class="share-item-sub">기본 주소 복사</span>
+        </span>
+        <span class="share-item-hint" id="share-copy-hint" aria-hidden="true">복사</span>
+      </button>
+      <button id="share-x-btn" class="share-item" type="button" aria-label="X(트위터)에 공유">
+        <span class="share-item-ico" aria-hidden="true">𝕏</span>
+        <span class="share-item-txt">
+          <span class="share-item-name">X(트위터)에 공유</span>
+          <span class="share-item-sub">새 탭에서 트윗 창 열기</span>
+        </span>
+        <span class="share-item-hint" aria-hidden="true">↗</span>
+      </button>
+      <button id="share-native-btn" class="share-item" type="button" aria-label="카톡 · 다른 앱으로 공유" hidden>
+        <span class="share-item-ico" aria-hidden="true">📱</span>
+        <span class="share-item-txt">
+          <span class="share-item-name">카톡 · 다른 앱으로 공유</span>
+          <span class="share-item-sub">휴대폰 공유 시트 열기</span>
+        </span>
+        <span class="share-item-hint" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- 사진 확대 보기 -->
 <div id="tw-viewer" class="tw-viewer" hidden aria-hidden="true" role="dialog" aria-label="사진 확대 보기">
   <div class="tw-viewer-top">
@@ -2910,6 +3122,13 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       if (sw && sw.classList.contains("open")) {
         const btn = document.getElementById("btn-switch-close");
         if (btn) btn.click(); else sw.classList.remove("open");
+      }
+    } catch (e) {}
+    try {
+      const sh = document.getElementById("share-modal");
+      if (sh && sh.classList.contains("open")) {
+        const btn = document.getElementById("btn-share-close");
+        if (btn) btn.click(); else sh.classList.remove("open");
       }
     } catch (e) {}
     try {
@@ -4388,6 +4607,105 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     if (e.key === "Escape" && switchModal && switchModal.classList.contains("open")) closeSwitch();
   });
 
+  /* ---------- share modal (hero "공유") ---------- */
+  // 공유 링크는 쿼리(?admin=1 등)와 무관하게 항상 깔끔한 기본 주소
+  const SHARE_PAGE_URL = "https://glittermh.com/puppykmh/";
+  const SHARE_PAGE_TEXT = "PUPPYKMH · 강바";
+  const shareModal = $("#share-modal");
+  const shareOpenBtn = $("#home-share-btn");
+  const shareCloseBtn = $("#btn-share-close");
+  const shareCopyBtn = $("#share-copy-btn");
+  const shareXBtn = $("#share-x-btn");
+  const shareNativeBtn = $("#share-native-btn");
+  let shareCopyResetTimer = null;
+  function closeShare() { if (shareModal) shareModal.classList.remove("open"); }
+  function resetShareCopyRow() {
+    if (!shareCopyBtn) return;
+    const hint = $("#share-copy-hint");
+    shareCopyBtn.classList.remove("copied");
+    if (hint) hint.textContent = "복사";
+    shareCopyBtn.setAttribute("aria-label", "링크 복사");
+  }
+  function shareCopyText(text) {
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = ok => { if (!settled) { settled = true; resolve(!!ok); } };
+      const runFallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.left = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, ta.value.length); } catch (_) {}
+          let ok = false;
+          try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (_) { ok = false; }
+          if (ta.parentNode) ta.parentNode.removeChild(ta);
+          finish(ok);
+        } catch (e) { finish(false); }
+      };
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(() => finish(true), runFallback);
+          return;
+        }
+      } catch (e) {}
+      runFallback();
+    });
+  }
+  if (shareOpenBtn && shareModal) {
+    shareOpenBtn.addEventListener("click", () => {
+      clearTimeout(shareCopyResetTimer);
+      resetShareCopyRow();
+      shareModal.classList.add("open");
+    });
+  }
+  if (shareCloseBtn) shareCloseBtn.addEventListener("click", closeShare);
+  if (shareModal) shareModal.addEventListener("click", e => { if (e.target === shareModal) closeShare(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && shareModal && shareModal.classList.contains("open")) closeShare();
+  });
+  if (shareCopyBtn) {
+    shareCopyBtn.addEventListener("click", () => {
+      shareCopyText(SHARE_PAGE_URL).then(ok => {
+        const hint = $("#share-copy-hint");
+        shareCopyBtn.classList.toggle("copied", ok);
+        if (hint) hint.textContent = ok ? "✓ 복사됨" : "복사 실패";
+        shareCopyBtn.setAttribute("aria-label", ok ? "링크 복사됨" : "링크 복사 실패");
+        clearTimeout(shareCopyResetTimer);
+        shareCopyResetTimer = setTimeout(resetShareCopyRow, 1700);
+      });
+    });
+  }
+  if (shareXBtn) {
+    shareXBtn.addEventListener("click", () => {
+      const u = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(SHARE_PAGE_URL) + "&text=" + encodeURIComponent(SHARE_PAGE_TEXT);
+      window.open(u, "_blank", "noopener");
+    });
+  }
+  if (shareNativeBtn) {
+    if (navigator.share && typeof navigator.share === "function") {
+      shareNativeBtn.hidden = false;
+      shareNativeBtn.addEventListener("click", () => {
+        navigator.share({ title: SHARE_PAGE_TEXT, text: SHARE_PAGE_TEXT, url: SHARE_PAGE_URL }).catch(err => {
+          if (err && err.name === "AbortError") return;
+          shareCopyText(SHARE_PAGE_URL).then(ok => {
+            const sub = shareNativeBtn.querySelector(".share-item-sub");
+            if (sub) sub.textContent = ok ? "링크를 복사했어요" : "공유 시트를 열 수 없어요";
+            setTimeout(() => { if (sub) sub.textContent = "휴대폰 공유 시트 열기"; }, 1700);
+          });
+        });
+      });
+    } else {
+      shareNativeBtn.hidden = true;
+    }
+  }
+
   /* ---------- Home ---------- */
   const homeFlat = [];
   const homeHotFlat = [];
@@ -4725,7 +5043,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     let skipNextPop = false;
     const overlays = [
       { id: "tw-viewer", isOpen: el => !el.hidden, close: () => { const b = $("#tw-viewer-close"); if (b) b.click(); } },
-      { id: "switch-modal", isOpen: el => el.classList.contains("open"), close: () => { const b = $("#btn-switch-close"); if (b) b.click(); } }
+      { id: "switch-modal", isOpen: el => el.classList.contains("open"), close: () => { const b = $("#btn-switch-close"); if (b) b.click(); } },
+      { id: "share-modal", isOpen: el => el.classList.contains("open"), close: () => { const b = $("#btn-share-close"); if (b) b.click(); } }
     ];
     const openState = new Map();
     overlays.forEach(o => {
@@ -4809,7 +5128,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   const scrollTopBtn = $("#scroll-top-btn");
   if (scrollTopBtn) {
     const syncScrollBtn = () => {
-      const hasOpen = $("#tw-viewer:not([hidden]), #switch-modal.open");
+      const hasOpen = $("#tw-viewer:not([hidden]), #switch-modal.open, #share-modal.open");
       scrollTopBtn.classList.toggle("show", !hasOpen && window.scrollY > 360);
     };
     window.addEventListener("scroll", syncScrollBtn, { passive: true });
