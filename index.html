@@ -7097,13 +7097,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   }
   function normTag(c) { return (c && GLITTER_TAG_ALIAS[c]) ? GLITTER_TAG_ALIAS[c] : c; }
   function twvidGetCats(entry) {
+    // 일정 태그는 날짜(하루)가 아니라 개별 트윗 단위로만 판단한다 (날짜 tl-tags 폴백 없음)
     if (!entry) return [];
     if (Array.isArray(entry.cats) && entry.cats.length) return entry.cats.map(normTag);
     if (entry.cat) return [normTag(entry.cat)];
     const byTxt = txtMatchCats(entry.t || "");
     if (byTxt.length) return byTxt;
-    const k = twCalKey(entry);
-    if (k && Array.isArray(tlTagsRaw[k]) && tlTagsRaw[k].length) return tlTagsRaw[k].map(normTag);
     return [];
   }
 
@@ -7755,6 +7754,25 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const cats = p.tw ? twGetCats(p.tw).map(c => c.toLowerCase()) : [];
       return txt.indexOf(q) !== -1 || cats.some(c => c.indexOf(q) !== -1);
     });
+    // 일정 태그 필터는 날짜가 아니라 개별 트윗 단위로 적용한다 (해당 태그의 트윗만 렌더링·집계)
+    const catActive = !ignoreCat && tlCat !== "all";
+    const twMatchesCat = (tw) => {
+      const cs = twGetCats(tw);
+      return tlCat === "none" ? cs.length === 0 : cs.indexOf(tlCat) !== -1;
+    };
+    const photosByCat = catActive ? photos.filter(p => p.tw && twMatchesCat(p.tw)) : photos;
+    const vidsByCat = catActive
+      ? vids.filter(card => {
+          const cs = vidGetCats(card);
+          return tlCat === "none" ? cs.length === 0 : cs.indexOf(tlCat) !== -1;
+        })
+      : vids;
+    const twVidsByCat = (catActive && showVideos)
+      ? twVids.filter(o => {
+          const cs = twvidGetCats(o.entry);
+          return tlCat === "none" ? cs.length === 0 : cs.indexOf(tlCat) !== -1;
+        })
+      : twVids;
     const art = document.createElement("article");
     art.className = "tl-day";
     art.id = "tl-day-" + key;
@@ -7776,23 +7794,23 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const metaEl = document.createElement("span");
     metaEl.className = "tl-day-meta";
     const bits = [];
-    if (photos.length) bits.push("사진 " + photos.length);
-    if (showVideos && vids.length) bits.push("직캠 " + vids.length);
-    if (showVideos && twVids.length) bits.push("트위터 영상 " + twVids.length);
+    if (photosByCat.length) bits.push("사진 " + photosByCat.length);
+    if (showVideos && vidsByCat.length) bits.push("직캠 " + vidsByCat.length);
+    if (showVideos && twVidsByCat.length) bits.push("트위터 영상 " + twVidsByCat.length);
     metaEl.textContent = bits.join(" · ");
     head.appendChild(dateWrap);
     head.appendChild(metaEl);
     art.appendChild(head);
-    if (!rawPhotos.length && !vids.length && !twVids.length) {
+    if (!photosByCat.length && !vidsByCat.length && !twVidsByCat.length) {
       const none = document.createElement("p");
       none.className = "tl-day-none";
       none.textContent = "이 날은 아직 등록된 기록이 없어요.";
       art.appendChild(none);
     }
 
-    if (photos.length) {
+    if (photosByCat.length) {
       const byTweet = new Map();
-      photos.forEach(p => {
+      photosByCat.forEach(p => {
         if (!byTweet.has(p.tw.id)) byTweet.set(p.tw.id, { tw: p.tw, items: [] });
         byTweet.get(p.tw.id).items.push(p);
       });
@@ -7801,13 +7819,6 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       if (opts.chrono) entries.sort((a, b) => (a.tw.ts || "").localeCompare(b.tw.ts || ""));
       entries.forEach(entry => {
         const tw = entry.tw;
-        const twCats = twGetCats(tw);
-        if (!ignoreCat && tlCat !== "all") {
-          const hit = tlCat === "none"
-            ? twCats.length === 0
-            : (twCats.indexOf(tlCat) !== -1 || (Array.isArray(tlTagsRaw[key]) && tlTagsRaw[key].indexOf(tlCat) !== -1));
-          if (!hit) return;
-        }
         const twEl = tlBuildTweetEl(tw, entry.items, date);
         twEl.dataset.n = String(entry.items.length);
         tweetEls.push(twEl);
@@ -7839,7 +7850,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     }
 
-    if (showVideos && vids.length) {
+    if (showVideos && vidsByCat.length) {
       const wrap = document.createElement("div");
       wrap.className = "tl-vids";
       const lab = document.createElement("div");
@@ -7847,9 +7858,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       lab.textContent = "유튜브 직캠";
       const vg = document.createElement("div");
       vg.className = "vid-grid tl-vid-grid";
-      const showVids = tlCat === "all"
-        ? vids
-        : vids.filter(card => vidGetCats(card).indexOf(tlCat) !== -1);
+      const showVids = vidsByCat;
       if (showVids.length) {
         showVids.forEach(card => {
           const clone = card.cloneNode(true);
@@ -7863,7 +7872,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       }
     }
 
-    if (showVideos && twVids.length) {
+    if (showVideos && twVidsByCat.length) {
       const wrap = document.createElement("div");
       wrap.className = "tl-vids tl-twvids";
       const lab = document.createElement("div");
@@ -7871,9 +7880,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       lab.textContent = "트위터 영상";
       const vg = document.createElement("div");
       vg.className = "twvid-grid tl-twvid-grid";
-      let orderedTwVids = twVids;
+      let orderedTwVids = twVidsByCat;
       if (opts.chrono) {
-        orderedTwVids = twVids.slice().sort((a, b) => {
+        orderedTwVids = twVidsByCat.slice().sort((a, b) => {
           const ta = String((a.entry && a.entry.ts) || "");
           const tb = String((b.entry && b.entry.ts) || "");
           if (ta && tb) {
