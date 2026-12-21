@@ -2564,6 +2564,24 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 .tl-day.tl-day-flash { animation: tlDayFlash 2.2s ease-out; }
 .tl-day.is-open { display: block; }
 
+/* 2열 모바일 영상 카드: [태그] [좋아요][날짜] 한 줄 고정 */
+@media (max-width: 480px) {
+  .vid-card .vid-body { padding: 9px 6px 11px; }
+  .vid-card .vid-meta { flex-wrap: nowrap; gap: 2px; row-gap: 0; }
+  .vid-meta .twvid-meta-right { gap: 2px; min-width: 0; flex-shrink: 1; }
+  .vid-card .vid-ch { font-size: 9.5px; padding: 1px 4px; letter-spacing: -0.01em; white-space: nowrap; flex-shrink: 0; }
+  .vid-meta .like-sm { min-height: 19px; padding: 1px 4px; gap: 2px; flex-shrink: 0; }
+  .vid-meta .like-sm .like-heart { font-size: 9px; }
+  .vid-meta .comment-pill { min-height: 19px; padding: 1px 4px; gap: 2px; flex-shrink: 0; }
+  .vid-meta .comment-pill .comment-ico { font-size: 9px; }
+  .vid-card .vid-date { font-size: 9.5px; letter-spacing: -0.02em; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
+}
+@media (max-width: 380px) {
+  .vid-card .vid-body { padding: 9px 5px 11px; }
+  .vid-meta .like-sm,
+  .vid-meta .comment-pill { padding: 1px 3px; gap: 1px; }
+  .vid-card .vid-date { letter-spacing: -0.03em; }
+}
 </style>
 </head>
 
