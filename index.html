@@ -2829,8 +2829,46 @@ body:not(.edit-mode) .edit-only {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   margin-bottom: 10px;
+}
+
+.tl-day-datewrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  min-width: 0;
+}
+
+.tl-day-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 2px 9px 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.tl-day-copy-btn:active { transform: scale(0.95); }
+
+.tl-day-copy-btn.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
 .tl-day-date {
@@ -7499,6 +7537,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const head = document.createElement("div");
     head.className = "tl-day-head";
     const dateWrap = document.createElement("div");
+    dateWrap.className = "tl-day-datewrap";
     const dateEl = document.createElement("span");
     dateEl.className = "tl-day-date";
     dateEl.textContent = date;
@@ -7507,6 +7546,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     dowEl.textContent = dow;
     dateWrap.appendChild(dateEl);
     dateWrap.appendChild(dowEl);
+    if (opts.copyLink) dateWrap.appendChild(tlBuildDayCopyBtn(key, date));
     const metaEl = document.createElement("span");
     metaEl.className = "tl-day-meta";
     const bits = [];
@@ -7946,6 +7986,67 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     }
   }
 
+  function tlCopyText(text) {
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = ok => { if (!settled) { settled = true; resolve(!!ok); } };
+      const runFallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.left = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { ta.setSelectionRange(0, ta.value.length); } catch (_) {}
+          let ok = false;
+          try { ok = !!(document.execCommand && document.execCommand("copy")); } catch (_) { ok = false; }
+          if (ta.parentNode) ta.parentNode.removeChild(ta);
+          finish(ok);
+        } catch (e) { finish(false); }
+      };
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(() => finish(true), runFallback);
+          return;
+        }
+      } catch (e) {}
+      runFallback();
+    });
+  }
+
+  function tlBuildDayCopyBtn(key, date) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tl-day-copy-btn";
+    const iso = key.slice(0, 4) + "-" + key.slice(4, 6) + "-" + key.slice(6, 8);
+    const label = "🔗 복사";
+    btn.textContent = label;
+    btn.setAttribute("aria-label", date + " 날짜 링크 복사");
+    let resetTimer = null;
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      tlCopyText("https://glittermh.com/?cal=" + iso).then(ok => {
+        btn.classList.toggle("copied", ok);
+        btn.textContent = ok ? "✓ 복사됨" : "복사 실패";
+        btn.setAttribute("aria-label", ok ? (date + " 날짜 링크 복사됨") : (date + " 날짜 링크 복사 실패"));
+        trackEvent(ok ? "click/calendar/copy-link" : "click/calendar/copy-link-fail");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = label;
+          btn.setAttribute("aria-label", date + " 날짜 링크 복사");
+        }, 1700);
+      });
+    });
+    return btn;
+  }
+
   function renderCalSelectedDay() {
     if (!calDayBox) return;
     calDayBox.innerHTML = "";
@@ -7963,7 +8064,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       calDayBox.appendChild(emp);
       return;
     }
-    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true, ignoreQuery: true, chrono: true }));
+    calDayBox.appendChild(tlBuildDay(tlSelectedKey, { showVideos: true, ignoreCat: true, ignoreQuery: true, chrono: true, copyLink: true }));
   }
 
   function tlStepMonth(delta) {
@@ -8254,7 +8355,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   let deepLinkFlashTimer = null;
 
   function parseDateKeyParam(v) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || "").trim());
+    const m = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(String(v || "").trim());
     if (!m) return "";
     const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
     if (y < 2000 || mo < 1 || mo > 12 || d < 1) return "";
@@ -8310,6 +8411,12 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     let params = null;
     try { params = new URLSearchParams(location.search); } catch (e) {}
     if (!params) return;
+    // ?cal=YYYY-MM-DD (달력 날짜 링크 복사 버튼이 만드는 주소)
+    const calKey = parseDateKeyParam(params.get("cal"));
+    if (calKey) {
+      openCalendarDate(calKey);
+      return;
+    }
     const tab = (params.get("tab") || "").toLowerCase();
     const dateKey = parseDateKeyParam(params.get("date"));
     if (tab === "calendar" || tab === "timeline") {
