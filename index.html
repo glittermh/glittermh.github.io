@@ -11863,7 +11863,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
       const l0 = aMain.least[0];
       const leastLabel = aMain.least.length > 1 ? monthListText(aMain.least, 2) : statsMonthLabel(l0.ym);
-      const glLeastSub = aG.least.slice(0, 3).map(x => statsMonthShort(x.ym)).join(" · ") + (aG.least.length > 3 ? " 외" : "") + ' (' + aG.least[0].count + '일)';
+      const glLeastSub = aG.least.slice(0, 3).map(x => statsMonthShort(x.ym)).join(" · ") + (aG.least.length > 3 ? " 외" : "") + ' ' + aG.least[0].count + '일';
       leastCard = '<div class="admin-stats-card">' +
         '<div class="admin-stats-card-lbl">가장 적게 본 달</div>' +
         '<div class="admin-stats-card-val">' + statsEsc(leastLabel) + ' <span class="num">' + l0.count + '일</span></div>' +
