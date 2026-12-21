@@ -4458,7 +4458,292 @@ body:not(.edit-mode) .edit-only {
   cursor: pointer;
 }
 .admin-bar-exit:active { transform: scale(0.96); }
+.admin-bar-stats {
+  height: 32px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.admin-bar-stats:active { transform: scale(0.96); }
 body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+
+/* ===== 관리자 전용 📊 민희 통계 모달 (?admin=1 인증 후에만) ===== */
+.admin-stats-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 18px 12px calc(18px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: rgba(42, 29, 36, 0.34);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.admin-stats-backdrop.open { display: flex; }
+.admin-stats-backdrop[hidden] { display: none; }
+.admin-stats-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg-elev);
+  box-shadow: 0 16px 44px rgba(242, 125, 169, 0.28);
+  color: var(--text);
+}
+.admin-stats-head {
+  position: sticky;
+  top: -16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -16px -14px 8px;
+  padding: 14px 14px 10px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+}
+.admin-stats-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.admin-stats-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 2px 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  line-height: 1.4;
+}
+.admin-stats-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+.admin-stats-status.warn .admin-stats-status-dot { background: var(--text-mute); }
+.admin-stats-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 2px 7px;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.admin-stats-h::before {
+  content: "";
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+.admin-stats-h .admin-stats-h-sub {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+.admin-stats-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.admin-stats-card {
+  min-width: 0;
+  padding: 10px 11px 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+.admin-stats-card.wide {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft));
+}
+.admin-stats-card-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text-sub);
+  letter-spacing: -0.01em;
+}
+.admin-stats-card-val {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  word-break: keep-all;
+}
+.admin-stats-card.wide .admin-stats-card-val {
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+.admin-stats-card-val .num { color: var(--accent); }
+.admin-stats-card-val .tagline {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-sub);
+  letter-spacing: -0.01em;
+}
+.admin-stats-card-sub {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-mute);
+  word-break: keep-all;
+}
+.admin-stats-card-sub + .admin-stats-card-sub { margin-top: 1px; }
+.admin-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.admin-stats-table th {
+  padding: 5px 3px 6px;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-sub);
+  text-align: right;
+  white-space: nowrap;
+}
+.admin-stats-table th small {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: -0.01em;
+}
+.admin-stats-table th:first-child,
+.admin-stats-table td:first-child { text-align: left; }
+.admin-stats-table td {
+  padding: 7px 3px;
+  border-bottom: 1px dashed var(--border);
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+.admin-stats-table tbody tr:last-child td { border-bottom: none; }
+.admin-stats-table tr.total td {
+  padding-top: 8px;
+  border-top: 1.5px solid var(--border);
+  border-bottom: none;
+  color: var(--accent);
+  font-weight: 900;
+}
+.admin-stats-table .slash { margin: 0 1px; color: var(--text-mute); font-weight: 600; }
+.admin-stats-table .muted { color: var(--text-mute); font-weight: 600; }
+.admin-stats-tag {
+  margin-right: 0;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.admin-stats-gaps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-stats-gap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.admin-stats-gap-rank {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.admin-stats-gap:nth-child(1) .admin-stats-gap-rank { background: var(--accent); color: #FFFFFF; }
+.admin-stats-gap-dates {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-stats-gap-days {
+  flex: 0 0 auto;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.admin-stats-foot {
+  margin: 12px 2px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-mute);
+  word-break: keep-all;
+}
+.admin-stats-foot p { margin: 0; }
+.admin-stats-notice {
+  margin: 7px 2px 0;
+  padding: 7px 9px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-sub);
+  word-break: keep-all;
+}
+@media (max-width: 360px) {
+  .admin-stats-card-val { font-size: 13px; }
+  .admin-stats-table { font-size: 11px; }
+  .admin-stats-table th { font-size: 9px; }
+}
 
 .tw-admin-bar {
   display: flex;
@@ -11148,6 +11433,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const label = document.createElement("span");
     label.className = "admin-bar-label";
     label.textContent = "🔐 관리자 모드";
+    const statsBtn = document.createElement("button");
+    statsBtn.id = "admin-bar-stats";
+    statsBtn.className = "admin-bar-stats";
+    statsBtn.type = "button";
+    statsBtn.textContent = "📊 민희 통계";
+    statsBtn.setAttribute("aria-haspopup", "dialog");
+    statsBtn.setAttribute("aria-controls", "admin-stats-modal");
+    statsBtn.addEventListener("click", openAdminStatsModal);
     const exit = document.createElement("button");
     exit.id = "admin-bar-exit";
     exit.className = "admin-bar-exit";
@@ -11155,6 +11448,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     exit.textContent = "나가기";
     exit.addEventListener("click", exitAdminMode);
     bar.appendChild(label);
+    bar.appendChild(statsBtn);
     bar.appendChild(exit);
     document.body.appendChild(bar);
     adminBarEl = bar;
@@ -11179,9 +11473,526 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     adminModalEl = null;
     if (adminToastEl && adminToastEl.parentNode) adminToastEl.parentNode.removeChild(adminToastEl);
     adminToastEl = null;
+    adminStatsSeq += 1;
+    adminStatsPk = null;
+    if (adminStatsEl && adminStatsEl.parentNode) adminStatsEl.parentNode.removeChild(adminStatsEl);
+    adminStatsEl = null;
     document.body.classList.remove("admin-on");
     applyOverrides();
     refreshCommentAdminUI();
+  }
+
+  /* ---------- 관리자 전용 📊 민희 통계 (?admin=1 인증 후에만) ---------- */
+  let adminStatsEl = null;
+  let adminStatsSeq = 0;
+  let adminStatsPk = null;      // null = 강바 불러오는 중, false = 실패, {days:Set} = 성공
+  let adminStatsEscBound = false;
+  const ADMIN_STATS_EXCLUDE = { "2025-12-14": true }; // 지인 제공 사진
+  const ADMIN_STATS_TAGS = ["팬싸", "행사", "콘서트", "공항", "출퇴", "etc"];
+
+  function statsPad2(n) { return String(n).padStart(2, "0"); }
+  function statsIsoFromKey(key) {
+    const s = String(key == null ? "" : key).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    if (/^\d{8}$/.test(s)) return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8);
+    return "";
+  }
+  function statsDayNum(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return NaN;
+    return Math.round(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+  }
+  function statsDow(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return -1;
+    return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay();
+  }
+  function statsLongDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    return m ? (m[1] + "." + m[2] + "." + m[3]) : "";
+  }
+  function statsShortDate(iso) { return (iso || "").slice(2).replace(/-/g, "."); }
+  function statsMonthLabel(ym) {
+    const m = /^(\d{4})-(\d{2})$/.exec(ym || "");
+    return m ? (Number(m[1]) + "년 " + Number(m[2]) + "월") : "";
+  }
+  function statsMonthShort(ym) {
+    const m = /^(\d{4})-(\d{2})$/.exec(ym || "");
+    return m ? (m[1].slice(2) + "." + m[2]) : "";
+  }
+  function statsFmtNum(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function statsEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function collectAdminStatsYt() {
+    const out = [];
+    const el = document.getElementById("yt-data");
+    if (el) {
+      try {
+        const arr = JSON.parse(el.textContent || "[]");
+        if (Array.isArray(arr) && arr.length) {
+          arr.forEach(it => {
+            if (!it) return;
+            const date = statsIsoFromKey(it.date || it.calDate || it.d || it.day);
+            let cat = it.cat || (Array.isArray(it.cats) && it.cats.length ? it.cats[0] : "");
+            out.push({ date: date, cat: normTag(String(cat || "").trim()) });
+          });
+          return out;
+        }
+      } catch (e) {}
+    }
+    const cards = (typeof allVidCards !== "undefined" && allVidCards) ? allVidCards : [];
+    cards.forEach(card => {
+      const k = vidDateKey(card);
+      const date = k ? statsIsoFromKey(String(k)) : "";
+      const cat = (card && card.dataset && card.dataset.cat) ? normTag(String(card.dataset.cat).trim()) : "";
+      out.push({ date: date, cat: cat });
+    });
+    return out;
+  }
+
+  function collectGlitterStats() {
+    const tags = {};
+    ADMIN_STATS_TAGS.forEach(t => { tags[t] = { photos: 0, vids: 0 }; });
+    const untagged = { photos: 0, vids: 0 };
+    const yearMap = {};
+    const daySet = new Set();
+    function bucket(iso) {
+      const y = iso.slice(0, 4);
+      if (!yearMap[y]) yearMap[y] = { days: new Set(), photos: 0, twVids: 0, yt: 0 };
+      return yearMap[y];
+    }
+    function addTag(cat, kind, n) {
+      const c = cat ? normTag(String(cat).trim()) : "";
+      if (c && tags[c]) tags[c][kind] += n;
+      else untagged[kind] += n;
+    }
+    const delSet = new Set((overrides && Array.isArray(overrides.del)) ? overrides.del : []);
+
+    const twList = (typeof TW_DATA !== "undefined" && Array.isArray(TW_DATA)) ? TW_DATA : RAW_TW_DATA;
+    twList.forEach(tw => {
+      if (!tw || !tw.id) return;
+      if (delSet.has(String(tw.id))) return;
+      const iso = statsIsoFromKey(twCalKey(tw));
+      const shots = Array.isArray(tw.m) ? tw.m.length : 0;
+      if (iso) {
+        const b = bucket(iso);
+        b.photos += shots;
+        if (shots > 0 && !ADMIN_STATS_EXCLUDE[iso]) {
+          daySet.add(iso);
+          b.days.add(iso);
+        }
+      }
+      const cats = twGetCats(tw);
+      if (cats && cats.length) cats.forEach(c => addTag(c, "photos", shots));
+      else untagged.photos += shots;
+    });
+
+    const vidList = (typeof TW_VID_DATA !== "undefined" && Array.isArray(TW_VID_DATA)) ? TW_VID_DATA : RAW_TW_VID_DATA;
+    vidList.forEach(entry => {
+      if (!entry || !entry.id) return;
+      if (delSet.has(String(entry.id))) return;
+      const iso = statsIsoFromKey(twCalKey(entry));
+      const nVids = Array.isArray(entry.videos) ? entry.videos.length : 0;
+      if (iso) {
+        const b = bucket(iso);
+        b.twVids += nVids;
+        if (nVids > 0 && !ADMIN_STATS_EXCLUDE[iso]) {
+          daySet.add(iso);
+          b.days.add(iso);
+        }
+      }
+      const cats = twvidGetCats(entry);
+      if (cats && cats.length) cats.forEach(c => addTag(c, "vids", nVids));
+      else untagged.vids += nVids;
+    });
+
+    collectAdminStatsYt().forEach(y => {
+      if (!y || !y.date) return;
+      const iso = y.date;
+      const b = bucket(iso);
+      b.yt += 1;
+      if (!ADMIN_STATS_EXCLUDE[iso]) {
+        daySet.add(iso);
+        b.days.add(iso);
+      }
+      if (y.cat) addTag(y.cat, "vids", 1);
+      else untagged.vids += 1;
+    });
+    return { days: daySet, yearMap: yearMap, tags: tags, untagged: untagged };
+  }
+
+  function normalizePuppyOverrideState(data) {
+    const date = {};
+    if (data && data.date && typeof data.date === "object" && !Array.isArray(data.date)) {
+      Object.keys(data.date).forEach(id => {
+        const v = data.date[id];
+        if (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)) date[id] = v;
+      });
+    }
+    const move = {};
+    if (data && data.move && typeof data.move === "object" && !Array.isArray(data.move)) {
+      Object.keys(data.move).forEach(id => {
+        const v = data.move[id];
+        if (typeof v === "string" && v.trim()) move[id] = v.trim();
+      });
+    }
+    return {
+      del: (data && Array.isArray(data.del)) ? data.del.filter(x => typeof x === "string") : [],
+      move: move,
+      date: date
+    };
+  }
+
+  function loadPuppyStats() {
+    const ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    const timer = setTimeout(() => { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 12000);
+    const opts = { cache: "no-store" };
+    if (ctrl) opts.signal = ctrl.signal;
+    return Promise.all([
+      fetch("/puppykmh/index.html", opts).then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      }),
+      fetch(ADMIN_API + "/puppy/overrides", opts).then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+    ]).then(results => {
+      clearTimeout(timer);
+      const html = results[0];
+      const ov = normalizePuppyOverrideState(results[1]);
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const el = doc.getElementById("tw-data");
+      if (!el) throw new Error("no tw-data");
+      let list = [];
+      try { list = JSON.parse(el.textContent || "[]"); } catch (e) { throw new Error("bad tw-data"); }
+      if (!Array.isArray(list)) throw new Error("tw-data not array");
+      const delSet = new Set(ov.del);
+      const days = new Set();
+      list.forEach(tw => {
+        if (!tw || !tw.id) return;
+        const id = String(tw.id);
+        if (delSet.has(id)) return;
+        let cat = Object.prototype.hasOwnProperty.call(ov.move, id) ? ov.move[id] : (tw.c || "");
+        cat = String(cat || "").replace(/\uFE0F/g, "").trim();
+        if (cat !== "🎞" && cat !== "💖") return;
+        const rawDate = Object.prototype.hasOwnProperty.call(ov.date, id) ? ov.date[id] : (tw.calDate || tw.d);
+        const iso = statsIsoFromKey(rawDate);
+        if (iso && !ADMIN_STATS_EXCLUDE[iso]) days.add(iso);
+      });
+      return { days: days };
+    }).catch(err => {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function analyzeAdminDays(daySet) {
+    const arr = [];
+    daySet.forEach(d => { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) arr.push(d); });
+    arr.sort();
+    const res = {
+      total: arr.length, first: arr[0] || "", last: arr[arr.length - 1] || "",
+      most: [], least: [], streak: null, weekdays: [], gaps: [], monthList: []
+    };
+    if (!arr.length) return res;
+    const ymCount = {};
+    arr.forEach(d => { const ym = d.slice(0, 7); ymCount[ym] = (ymCount[ym] || 0) + 1; });
+    const now = new Date();
+    const todayYm = now.getFullYear() + "-" + statsPad2(now.getMonth() + 1);
+    const lastYm = res.last.slice(0, 7);
+    const endYm = todayYm > lastYm ? todayYm : lastYm;
+    const startYm = res.first.slice(0, 7);
+    let y = Number(startYm.slice(0, 4)), m = Number(startYm.slice(5, 7));
+    const endY = Number(endYm.slice(0, 4)), endM = Number(endYm.slice(5, 7));
+    let maxC = -1, minC = Infinity;
+    while (y < endY || (y === endY && m <= endM)) {
+      const ym = y + "-" + statsPad2(m);
+      const c = ymCount[ym] || 0;
+      res.monthList.push({ ym: ym, count: c });
+      if (c > maxC) maxC = c;
+      if (c < minC) minC = c;
+      m += 1;
+      if (m > 12) { m = 1; y += 1; }
+    }
+    res.most = res.monthList.filter(x => x.count === maxC);
+    res.least = res.monthList.filter(x => x.count === minC);
+
+    const dowCounts = [0, 0, 0, 0, 0, 0, 0];
+    dowCounts[statsDow(arr[0])] += 1;
+    let bestStreak = { len: 1, start: arr[0], end: arr[0] };
+    let curStreak = { len: 1, start: arr[0], end: arr[0] };
+    const gaps = [];
+    for (let i = 1; i < arr.length; i++) {
+      dowCounts[statsDow(arr[i])] += 1;
+      const diff = statsDayNum(arr[i]) - statsDayNum(arr[i - 1]);
+      if (diff === 1) {
+        curStreak.len += 1;
+        curStreak.end = arr[i];
+      } else {
+        if (curStreak.len > bestStreak.len) bestStreak = { len: curStreak.len, start: curStreak.start, end: curStreak.end };
+        curStreak = { len: 1, start: arr[i], end: arr[i] };
+      }
+      if (diff > 1) gaps.push({ days: diff - 1, start: arr[i - 1], end: arr[i] });
+    }
+    if (curStreak.len > bestStreak.len) bestStreak = { len: curStreak.len, start: curStreak.start, end: curStreak.end };
+    res.streak = bestStreak;
+    gaps.sort((a, b) => (b.days - a.days) || (a.start < b.start ? -1 : (a.start > b.start ? 1 : 0)));
+    res.gaps = gaps.slice(0, 10);
+
+    const wdNames = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+    res.weekdays = wdNames.map((name, i) => ({ name: name, dow: i, count: dowCounts[i] }))
+      .filter(x => x.count > 0)
+      .sort((a, b) => (b.count - a.count) || (a.dow - b.dow));
+    return res;
+  }
+
+  function buildAdminStatsModal() {
+    const back = document.createElement("div");
+    back.id = "admin-stats-modal";
+    back.className = "admin-stats-backdrop";
+    back.hidden = true;
+    back.setAttribute("role", "dialog");
+    back.setAttribute("aria-modal", "true");
+    back.setAttribute("aria-labelledby", "admin-stats-title");
+    back.addEventListener("click", e => { if (e.target === back) closeAdminStatsModal(); });
+    const sheet = document.createElement("div");
+    sheet.className = "admin-stats-sheet";
+    sheet.addEventListener("click", e => e.stopPropagation());
+    const head = document.createElement("div");
+    head.className = "admin-stats-head";
+    const title = document.createElement("h3");
+    title.id = "admin-stats-title";
+    title.textContent = "📊 민희 통계";
+    const close = document.createElement("button");
+    close.id = "admin-stats-close";
+    close.className = "acc-close";
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "닫기");
+    close.addEventListener("click", closeAdminStatsModal);
+    head.appendChild(title);
+    head.appendChild(close);
+    const body = document.createElement("div");
+    body.id = "admin-stats-body";
+    sheet.appendChild(head);
+    sheet.appendChild(body);
+    back.appendChild(sheet);
+    return back;
+  }
+
+  function closeAdminStatsModal() {
+    if (!adminStatsEl) return;
+    adminStatsEl.classList.remove("open");
+    adminStatsEl.hidden = true;
+  }
+
+  function renderAdminStats() {
+    if (!adminStatsEl) return;
+    const body = adminStatsEl.querySelector("#admin-stats-body");
+    if (!body) return;
+    const gl = collectGlitterStats();
+    const pkState = adminStatsPk;
+    const pkDays = (pkState && pkState.days) ? pkState.days : null;
+    const hasPk = !!pkDays;
+    const loadingPk = pkState === null;
+    const unionDays = new Set(gl.days);
+    if (pkDays) pkDays.forEach(d => unionDays.add(d));
+    const aG = analyzeAdminDays(gl.days);
+    const aU = analyzeAdminDays(unionDays);
+    const aMain = hasPk ? aU : aG;
+
+    let extraDays = 0;
+    if (pkDays) pkDays.forEach(d => { if (!gl.days.has(d)) extraDays += 1; });
+
+    // 연도별 합산 날짜
+    const yearSet = {};
+    Object.keys(gl.yearMap).forEach(y => { yearSet[y] = new Set(gl.yearMap[y].days); });
+    if (pkDays) {
+      pkDays.forEach(d => {
+        const y = d.slice(0, 4);
+        if (!yearSet[y]) yearSet[y] = new Set();
+        yearSet[y].add(d);
+      });
+    }
+    const yearsPresent = Object.keys(yearSet).map(Number).filter(n => isFinite(n));
+    const minY = Math.min(2023, yearsPresent.length ? Math.min.apply(null, yearsPresent) : 2023);
+    const maxY = Math.max(new Date().getFullYear(), yearsPresent.length ? Math.max.apply(null, yearsPresent) : new Date().getFullYear());
+
+    // ---- 상태줄 ----
+    let statusText = "";
+    let statusWarn = false;
+    if (loadingPk) { statusText = "강바 불러오는 중… · Glitter 실시간 기준 먼저 표시"; }
+    else if (!hasPk) { statusText = "강바 불러오기 실패 · Glitter 단독 기준"; statusWarn = true; }
+    else if (aMain.total) { statusText = "Glitter 실시간 + 강바 합산 · " + statsLongDate(aMain.first) + " ~ " + statsLongDate(aMain.last); }
+    else { statusText = "Glitter 실시간 + 강바 합산"; }
+
+    // ---- 핵심 요약 카드 ----
+    let totalCard = "";
+    if (hasPk) {
+      totalCard = '<div class="admin-stats-card wide">' +
+        '<div class="admin-stats-card-lbl">총 민희 본 날</div>' +
+        '<div class="admin-stats-card-val">' + statsFmtNum(aU.total) + '일<span class="tagline">강바 합산</span></div>' +
+        '<div class="admin-stats-card-sub">Glitter 단독 ' + statsFmtNum(aG.total) + '일' + (extraDays ? ' · 강바에서 더한 날 +' + extraDays + '일' : '') + '</div>' +
+        '</div>';
+    } else {
+      totalCard = '<div class="admin-stats-card wide">' +
+        '<div class="admin-stats-card-lbl">총 민희 본 날</div>' +
+        '<div class="admin-stats-card-val">' + statsFmtNum(aG.total) + '일<span class="tagline">Glitter 단독</span></div>' +
+        '<div class="admin-stats-card-sub">' + (loadingPk ? '강바 불러오는 중…' : '강바 데이터를 불러오지 못했어요') + '</div>' +
+        '</div>';
+    }
+
+    function monthListText(list, max) {
+      const shown = list.slice(0, max || 3);
+      let t = shown.map(x => statsMonthLabel(x.ym)).join(" · ");
+      if (list.length > shown.length) t += " 외 " + (list.length - shown.length) + "개월";
+      return t;
+    }
+    let mostCard = "", leastCard = "", streakCard = "", dowCard = "";
+    if (aMain.total) {
+      const m0 = aMain.most[0];
+      const mostLabel = aMain.most.length > 1 ? (statsMonthLabel(m0.ym) + " 외 " + (aMain.most.length - 1) + "개월") : statsMonthLabel(m0.ym);
+      mostCard = '<div class="admin-stats-card">' +
+        '<div class="admin-stats-card-lbl">가장 많이 본 달</div>' +
+        '<div class="admin-stats-card-val">' + statsEsc(mostLabel) + ' <span class="num">' + m0.count + '일</span></div>' +
+        '<div class="admin-stats-card-sub">' + (hasPk ? 'Glitter만 ' + statsEsc(statsMonthLabel(aG.most[0].ym)) + ' (' + aG.most[0].count + '일)' : 'Glitter 단독 기준') + '</div>' +
+        '</div>';
+
+      const l0 = aMain.least[0];
+      const leastLabel = aMain.least.length > 1 ? monthListText(aMain.least, 2) : statsMonthLabel(l0.ym);
+      const glLeastSub = aG.least.slice(0, 3).map(x => statsMonthShort(x.ym)).join(" · ") + (aG.least.length > 3 ? " 외" : "") + ' (' + aG.least[0].count + '일)';
+      leastCard = '<div class="admin-stats-card">' +
+        '<div class="admin-stats-card-lbl">가장 적게 본 달</div>' +
+        '<div class="admin-stats-card-val">' + statsEsc(leastLabel) + ' <span class="num">' + l0.count + '일</span></div>' +
+        '<div class="admin-stats-card-sub">' + (hasPk ? 'Glitter만 ' + statsEsc(glLeastSub) : 'Glitter 단독 기준') + '</div>' +
+        '</div>';
+
+      const st = aMain.streak;
+      streakCard = '<div class="admin-stats-card">' +
+        '<div class="admin-stats-card-lbl">최장 연속 본 날</div>' +
+        '<div class="admin-stats-card-val"><span class="num">' + st.len + '일</span></div>' +
+        '<div class="admin-stats-card-sub">' + statsLongDate(st.start) + ' ~ ' + statsLongDate(st.end) + '</div>' +
+        '<div class="admin-stats-card-sub">' + (hasPk ? 'Glitter만 ' + aG.streak.len + '일' : 'Glitter 단독 기준') + '</div>' +
+        '</div>';
+
+      const w0 = aMain.weekdays[0];
+      const nextWd = aMain.weekdays.slice(1, 3).map(x => x.name + ' ' + x.count + '일').join(" · ");
+      dowCard = '<div class="admin-stats-card">' +
+        '<div class="admin-stats-card-lbl">최다 요일</div>' +
+        '<div class="admin-stats-card-val">' + w0.name + ' <span class="num">' + w0.count + '일</span></div>' +
+        '<div class="admin-stats-card-sub">' + (nextWd ? '다음 ' + nextWd : '&nbsp;') + '</div>' +
+        '</div>';
+    }
+
+    // ---- 연도별 표 ----
+    let yearRows = "";
+    let sumG = 0, sumU = 0, sumPhotos = 0, sumTwV = 0, sumYt = 0;
+    for (let yy = minY; yy <= maxY; yy++) {
+      const y = String(yy);
+      const b = gl.yearMap[y];
+      const gDays = b ? b.days.size : 0;
+      const uDays = hasPk ? ((yearSet[y] && yearSet[y].size) || 0) : null;
+      const photos = b ? b.photos : 0;
+      const twV = b ? b.twVids : 0;
+      const yt = b ? b.yt : 0;
+      sumG += gDays; sumPhotos += photos; sumTwV += twV; sumYt += yt;
+      if (hasPk) sumU += uDays;
+      yearRows += '<tr>' +
+        '<td>' + y + '</td>' +
+        '<td>' + statsFmtNum(gDays) + '<span class="slash">/</span>' + (hasPk ? statsFmtNum(uDays) : '<span class="muted">–</span>') + '</td>' +
+        '<td>' + statsFmtNum(photos) + '</td>' +
+        '<td>' + statsFmtNum(twV) + '</td>' +
+        '<td>' + statsFmtNum(yt) + '</td>' +
+        '</tr>';
+    }
+    const totalRow = '<tr class="total">' +
+      '<td>합계</td>' +
+      '<td>' + statsFmtNum(sumG) + '<span class="slash">/</span>' + (hasPk ? statsFmtNum(sumU) : '<span class="muted">–</span>') + '</td>' +
+      '<td>' + statsFmtNum(sumPhotos) + '</td>' +
+      '<td>' + statsFmtNum(sumTwV) + '</td>' +
+      '<td>' + statsFmtNum(sumYt) + '</td>' +
+      '</tr>';
+
+    // ---- 태그별 분포 ----
+    let tagRows = "";
+    ADMIN_STATS_TAGS.forEach(tag => {
+      const t = gl.tags[tag];
+      tagRows += '<tr>' +
+        '<td><span class="tl-post-tag admin-stats-tag" data-cat="' + statsEsc(tag) + '">' + statsEsc(tag) + '</span></td>' +
+        '<td>' + statsFmtNum(t.photos) + '장</td>' +
+        '<td>' + statsFmtNum(t.vids) + '개</td>' +
+        '</tr>';
+    });
+
+    // ---- 공백기 TOP 10 ----
+    let gapRows = "";
+    aMain.gaps.forEach((g, i) => {
+      gapRows += '<li class="admin-stats-gap">' +
+        '<span class="admin-stats-gap-rank">' + (i + 1) + '</span>' +
+        '<span class="admin-stats-gap-dates">' + statsShortDate(g.start) + ' ~ ' + statsShortDate(g.end) + '</span>' +
+        '<span class="admin-stats-gap-days">' + g.days + '일</span>' +
+        '</li>';
+    });
+    if (!gapRows) gapRows = '<li class="admin-stats-gap"><span class="admin-stats-gap-dates">공백기 기록이 없어요</span></li>';
+
+    const untaggedNote = (gl.untagged.photos || gl.untagged.vids)
+      ? '태그 없음 사진 ' + statsFmtNum(gl.untagged.photos) + '장 · 영상 ' + statsFmtNum(gl.untagged.vids) + '개'
+      : '';
+
+    let html = '';
+    html += '<div class="admin-stats-status' + (statusWarn ? ' warn' : '') + '"><span class="admin-stats-status-dot"></span><span>' + statsEsc(statusText) + '</span></div>';
+    if (!loadingPk && !hasPk) {
+      html += '<div class="admin-stats-notice">강바 데이터를 불러오지 못해 Glitter 단독 통계만 표시하고 있어요. 잠시 후 다시 열어 보세요.</div>';
+    }
+    html += '<div class="admin-stats-h">핵심 요약</div>';
+    html += '<div class="admin-stats-cards">' + totalCard + mostCard + leastCard + streakCard + dowCard + '</div>';
+    html += '<div class="admin-stats-h">연도별 기록<span class="admin-stats-h-sub">본 날 = Glitter / 강바 합산</span></div>';
+    html += '<table class="admin-stats-table admin-stats-year"><thead><tr>' +
+      '<th>연도</th><th>본 날<small>G / 합산</small></th><th>사진<small>장</small></th><th>트위터 영상<small>개</small></th><th>유튜브<small>개</small></th>' +
+      '</tr></thead><tbody>' + yearRows + totalRow + '</tbody></table>';
+    html += '<div class="admin-stats-h">태그별 분포<span class="admin-stats-h-sub">영상 = 트위터 + 유튜브</span></div>';
+    html += '<table class="admin-stats-table admin-stats-tags"><thead><tr>' +
+      '<th>태그</th><th>사진</th><th>영상</th>' +
+      '</tr></thead><tbody>' + tagRows + '</tbody></table>';
+    html += '<div class="admin-stats-h">최장 공백기 TOP 10<span class="admin-stats-h-sub">' + (hasPk ? '강바 합산 기준' : 'Glitter 단독 기준') + '</span></div>';
+    html += '<ol class="admin-stats-gaps">' + gapRows + '</ol>';
+    html += '<div class="admin-stats-foot">' +
+      '<p>※ 25.12.14 지인 제공 사진 제외</p>' +
+      (untaggedNote ? '<p>※ ' + statsEsc(untaggedNote) + '</p>' : '') +
+      (hasPk ? '<p>※ 강바 합산은 강바 달력(🎞 · 💖) 날짜 기준</p>' : '') +
+      '</div>';
+    body.innerHTML = html;
+  }
+
+  function openAdminStatsModal() {
+    if (!(adminMode && adminAuthed)) return;
+    if (!adminStatsEl) {
+      adminStatsEl = buildAdminStatsModal();
+      document.body.appendChild(adminStatsEl);
+      if (!adminStatsEscBound) {
+        adminStatsEscBound = true;
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape" && adminStatsEl && adminStatsEl.classList.contains("open")) closeAdminStatsModal();
+        });
+      }
+    }
+    adminStatsPk = null;
+    adminStatsEl.hidden = false;
+    adminStatsEl.classList.add("open");
+    renderAdminStats();
+    const seq = ++adminStatsSeq;
+    loadPuppyStats().then(res => {
+      if (seq !== adminStatsSeq) return;
+      adminStatsPk = res;
+      if (adminMode && adminAuthed && adminStatsEl && adminStatsEl.classList.contains("open")) renderAdminStats();
+    }).catch(() => {
+      if (seq !== adminStatsSeq) return;
+      adminStatsPk = false;
+      if (adminMode && adminAuthed && adminStatsEl && adminStatsEl.classList.contains("open")) renderAdminStats();
+    });
   }
 
   function initAdminFlow() {
