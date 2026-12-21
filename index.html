@@ -3430,15 +3430,16 @@ body:not(.edit-mode) .edit-only {
   right: 14px;
   z-index: 2;
 }
-/* hero 우상단: 좋아요 + 공유 */
+/* hero 우상단: 좋아요 + 그 아래 공유 (좁은 화면에서도 코드 줄이 줄바꿈되지 않게 세로로 나란히) */
 .hero-actions {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 2;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
 }
 .hero-actions .like-hero {
   position: static;
@@ -3452,8 +3453,8 @@ body:not(.edit-mode) .edit-only {
   font-size: 10px;
 }
 .like-sm .like-heart { font-size: 11px; }
-/* leave room so the hero pills never sit on the hero-code line */
-.hero-code { padding-right: 96px; }
+/* leave room so the hero like pill never sits on the hero-code line */
+.hero-code { padding-right: 52px; }
 .twvid-meta-right {
   display: inline-flex;
   align-items: center;
@@ -7307,6 +7308,10 @@ const tabBtns = document.querySelectorAll(".tab-btn");
   }
 
   function renderTwVideos() {
+    return keepScrollDuring(() => renderTwVideosRaw());
+  }
+
+  function renderTwVideosRaw() {
     if (!twvidGrid) return;
     updateTwvidFilterCounts();
     let list = twvidFilter === "all"
@@ -8078,7 +8083,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     });
   }
 
+  /* 리렌더로 목록을 비우는 동안 페이지 높이가 줄어 scrollY가 0으로 튀는 것을 막는다 */
+  function keepScrollDuring(fn) {
+    const sx = window.scrollX || window.pageXOffset || 0;
+    const sy = window.scrollY || window.pageYOffset || 0;
+    try {
+      return fn();
+    } finally {
+      try { window.scrollTo(sx, sy); } catch (e) {}
+      try {
+        requestAnimationFrame(() => {
+          try { window.scrollTo(sx, sy); } catch (e) {}
+        });
+      } catch (e) {}
+    }
+  }
+
   function renderTimeline(keepLimit) {
+    return keepScrollDuring(() => renderTimelineRaw(keepLimit));
+  }
+
+  function renderTimelineRaw(keepLimit) {
     if (!tlList) return;
     updateTlFilterCounts();
     if (!keepLimit) tlLimit = TL_PAGE_SIZE;
@@ -9776,17 +9801,19 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     TW_VID_DATA = nextVid;
     TWVID_ALL = buildTwvidAll();
 
-    rebuildTimelineMaps();
-    renderTimelineMonthChips();
-    renderTimeline();
-    renderCalSelectedDay();
-    renderTimelineCalendar();
-    renderTwVideos();
-    renderHomeOnThisDay();
-    if (deepLinkFlashKey && calDayBox) {
-      const fl = calDayBox.querySelector('.tl-day[data-date="' + deepLinkFlashKey + '"]');
-      if (fl) fl.classList.add("tl-day-flash");
-    }
+    keepScrollDuring(() => {
+      rebuildTimelineMaps();
+      renderTimelineMonthChips();
+      renderTimeline();
+      renderCalSelectedDay();
+      renderTimelineCalendar();
+      renderTwVideos();
+      renderHomeOnThisDay();
+      if (deepLinkFlashKey && calDayBox) {
+        const fl = calDayBox.querySelector('.tl-day[data-date="' + deepLinkFlashKey + '"]');
+        if (fl) fl.classList.add("tl-day-flash");
+      }
+    });
   }
 
   function fetchOverrides() {
