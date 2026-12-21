@@ -7460,7 +7460,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       const base = v === "all" ? "전체" : v;
       if (!btn.classList.contains("active")) { btn.textContent = base; return; }
       const c = countFor(v);
-      btn.textContent = base + " (" + c.tweets + " · " + c.photos.toLocaleString() + "장)";
+      btn.textContent = base + " (" + c.photos.toLocaleString() + ")";
     });
   }
 
