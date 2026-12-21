@@ -1,7 +1,7 @@
 {
   "name": "강바 · @puppykmh 아카이브",
   "short_name": "강바",
-  "description": "강바(@puppykmh) · Vlog & Daily Archive",
+  "description": "강바(@puppykmh) · vlog & daily archive",
   "start_url": "/puppykmh/",
   "scope": "/puppykmh/",
   "display": "standalone",

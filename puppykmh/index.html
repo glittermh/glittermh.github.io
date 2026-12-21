@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>강바 · @puppykmh 아카이브</title>
-<meta name="description" content="강바(@puppykmh) · Vlog &amp; Daily Archive">
+<meta name="description" content="강바(@puppykmh) · vlog &amp; daily archive">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://glittermh.com/puppykmh/">
 <meta property="og:title" content="강바 · @puppykmh 아카이브">
-<meta property="og:description" content="강바(@puppykmh) · Vlog &amp; Daily Archive">
+<meta property="og:description" content="강바(@puppykmh) · vlog &amp; daily archive">
 <meta property="og:image" content="https://glittermh.com/puppykmh/profile.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="강바 · @puppykmh 아카이브">
-<meta name="twitter:description" content="강바(@puppykmh) · Vlog &amp; Daily Archive">
+<meta name="twitter:description" content="강바(@puppykmh) · vlog &amp; daily archive">
 <meta name="twitter:image" content="https://glittermh.com/puppykmh/profile.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/puppykmh/favicon-32.png?v=1">
 <link rel="icon" type="image/png" sizes="512x512" href="/puppykmh/favicon-512.png?v=1">
@@ -86,6 +86,10 @@ html, body {
   line-height: 1.5;
   overflow-x: hidden;
 }
+
+/* 강바는 화면의 모든 영어 글자를 소문자로 보여 준다 (입력칸의 입력값 자체는 제외) */
+body { text-transform: lowercase; }
+input, textarea, select { text-transform: none; }
 
 .wrap {
   max-width: 960px;
@@ -2547,16 +2551,16 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
         <img src="profile.jpg?v=1" alt="강바 프로필">
       </div>
       <div class="hero-info">
-        <div class="hero-code">PUPPYKMH · VLOG &amp; DAILY</div>
-        <h1 class="hero-title"><button class="hero-title-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal" aria-label="강바 · Glitter 전환">강바 <span class="hero-caret" aria-hidden="true">▾</span></button></h1>
-        <p class="hero-sub">@puppykmh · Vlog &amp; Daily Archive</p>
+        <div class="hero-code">puppykmh · vlog &amp; daily</div>
+        <h1 class="hero-title"><button class="hero-title-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal" aria-label="강바 · glitter 전환">강바 <span class="hero-caret" aria-hidden="true">▾</span></button></h1>
+        <p class="hero-sub">@puppykmh · vlog &amp; daily archive</p>
       </div>
     </div>
     <div class="hero-pills">
       <a class="pill-link primary" href="https://x.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Twitter</a>
       <a class="pill-link" href="https://www.youtube.com/@puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>YouTube</a>
       <a class="pill-link" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Instagram</a>
-      <a class="pill-link glitter" href="/"><span class="pill-dot"></span>Glitter ↗</a>
+      <a class="pill-link glitter" href="/"><span class="pill-dot"></span>glitter ↗</a>
     </div>
   </header>
 
@@ -2604,7 +2608,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
           <div class="home-visual-meta">
             <div>
               <div class="home-visual-title">브이로그</div>
-              <div class="home-visual-sub">Vlog</div>
+              <div class="home-visual-sub">vlog</div>
             </div>
             <span class="home-visual-arrow" aria-hidden="true">→</span>
           </div>
@@ -2647,11 +2651,11 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       <div class="tl-cal-legend">
         <span class="lg">트위터</span>
         <span class="lg video">유튜브</span>
-        <span class="lg glitter" id="tl-cal-legend-gl">Glitter</span>
+        <span class="lg glitter" id="tl-cal-legend-gl">glitter</span>
       </div>
     </div>
     <div class="gl-toggle-row" role="group" aria-label="달력 보기 방식">
-      <button id="btn-glitter-toggle" class="chip" type="button" aria-pressed="false">💖 Glitter 같이 보기</button>
+      <button id="btn-glitter-toggle" class="chip" type="button" aria-pressed="false">💖 glitter 같이 보기</button>
     </div>
     <div id="cal-day-box" class="tl-list"></div>
   </section>
@@ -2989,13 +2993,13 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   <footer class="site-footer" id="site-footer">
     <div class="footer-row">
       <button id="btn-install-app" class="install-app-btn" type="button">📲 홈 화면에 추가</button>
-      <a class="footer-gl-link" href="/">Glitter로 이동 ↗</a>
+      <a class="footer-gl-link" href="/">glitter로 이동 ↗</a>
     </div>
     <p id="install-app-help" class="install-app-help" hidden></p>
   </footer>
 </div>
 
-<!-- 강바 ↔ Glitter 전환 -->
+<!-- 강바 ↔ glitter 전환 -->
 <div id="switch-modal" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="전환">
   <div class="sheet switch-sheet">
     <div class="switch-head">
@@ -3008,8 +3012,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       <span class="switch-now">현재 페이지</span>
     </div>
     <a class="switch-item glitter" href="/">
-      <img class="switch-ico" src="../avatar.jpg" alt="Glitter 프로필">
-      <span class="switch-txt"><span class="switch-name">Glitter</span><span class="switch-sub">@glitterMH · 민희 아카이브</span></span>
+      <img class="switch-ico" src="../avatar.jpg" alt="glitter 프로필">
+      <span class="switch-txt"><span class="switch-name">glitter</span><span class="switch-sub">@glittermh · 민희 아카이브</span></span>
       <span class="switch-go">이동 →</span>
     </a>
   </div>
@@ -4633,7 +4637,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   /* ---------- share modal (hero "공유") ---------- */
   // 공유 링크는 쿼리(?admin=1 등)와 무관하게 항상 깔끔한 기본 주소
   const SHARE_PAGE_URL = "https://glittermh.com/puppykmh/";
-  const SHARE_PAGE_TEXT = "PUPPYKMH · 강바";
+  const SHARE_PAGE_TEXT = "puppykmh · 강바";
   const shareModal = $("#share-modal");
   const shareOpenBtn = $("#home-share-btn");
   const shareCloseBtn = $("#btn-share-close");
@@ -4715,7 +4719,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     if (navigator.share && typeof navigator.share === "function") {
       shareNativeBtn.hidden = false;
       shareNativeBtn.addEventListener("click", () => {
-        navigator.share({ title: SHARE_PAGE_TEXT, text: SHARE_PAGE_TEXT, url: SHARE_PAGE_URL }).catch(err => {
+        navigator.share({ url: SHARE_PAGE_URL }).catch(err => {
           if (err && err.name === "AbortError") return;
           shareCopyText(SHARE_PAGE_URL).then(ok => {
             const sub = shareNativeBtn.querySelector(".share-item-sub");

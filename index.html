@@ -9506,7 +9506,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       shareNativeBtn.hidden = false;
       shareNativeBtn.addEventListener("click", () => {
         trackEvent("click/share/native");
-        navigator.share({ title: SHARE_PAGE_TEXT, text: SHARE_PAGE_TEXT, url: SHARE_PAGE_URL }).catch(err => {
+        navigator.share({ url: SHARE_PAGE_URL }).catch(err => {
           if (err && err.name === "AbortError") return;
           shareCopyText(SHARE_PAGE_URL).then(ok => {
             const sub = shareNativeBtn.querySelector(".share-item-sub");
