@@ -52,6 +52,18 @@
     else ref = sessionStorage.getItem("glitter_ref_v1") || "";
   } catch (e) {}
   window.__gcRef = ref;
+  // 전용 링크 열람 로그용 탭 세션 id (탭을 닫을 때까지 유지)
+  var sid = "";
+  try {
+    if (ref) {
+      sid = sessionStorage.getItem("glitter_vsid_v1") || "";
+      if (!sid) {
+        sid = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        sessionStorage.setItem("glitter_vsid_v1", sid);
+      }
+    }
+  } catch (e) {}
+  window.__gcSid = sid;
   var isMh = urlMh || ref === "mh";
   var isVip = urlVip || ref === "0917";
   var isFamily = urlFamily || ref === "917";
@@ -8129,7 +8141,48 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 
   // GoatCounter click events (safe no-op if the counter script is unavailable)
   // 전용 링크(?917·?0917 등) 세션이면 경로 앞에 ref917/ · ref0917/ 접두어를 붙인다.
-  function trackEvent(path) {
+  // 전용 링크(?mh·?917·?0917) 세션은 같은 열람 내역을 Worker(glitter-likes) /glitter/visit에도 보낸다.
+  const VISIT_API = "https://glitter-likes.glittermh.workers.dev/glitter/visit";
+  const visitQueue = [];
+  let visitSending = false;
+  function visitBeacon(p) {
+    try {
+      const body = JSON.stringify(p);
+      if (body.length > 900) return;
+      if (navigator.sendBeacon && navigator.sendBeacon(VISIT_API, body)) return;
+      fetch(VISIT_API, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" } }).catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+  function visitFlush() {
+    try {
+      while (visitQueue.length) visitBeacon(visitQueue.shift());
+    } catch (e) { /* ignore */ }
+  }
+  function visitPump() {
+    if (visitSending || !visitQueue.length) return;
+    visitSending = true;
+    const p = visitQueue.shift();
+    fetch(VISIT_API, { method: "POST", body: JSON.stringify(p), keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" } })
+      .catch(() => {})
+      .then(() => { visitSending = false; if (visitQueue.length) visitPump(); });
+  }
+  function visitEnqueue(type, path, label) {
+    try {
+      if (!window.__gcRef || !window.__gcSid || window.__gcSkip) return;
+      if (!path) return;
+      const p = { ref: window.__gcRef, sid: window.__gcSid, type: type, path: String(path).slice(0, 140) };
+      if (label) p.label = String(label).slice(0, 80);
+      visitQueue.push(p);
+      if (visitQueue.length > 20) visitFlush();
+      else visitPump();
+    } catch (e) { /* ignore */ }
+  }
+  window.__glitterVisit = visitEnqueue;
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") visitFlush(); });
+  window.addEventListener("pagehide", visitFlush);
+  if (window.__gcRef && !window.__gcSkip) visitEnqueue("enter", "enter", "");
+
+  function trackEvent(path, label) {
     try {
       if (!path) return;
       if (window.__gcSkip) return;
@@ -8139,6 +8192,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       if (window.goatcounter && typeof window.goatcounter.count === "function") {
         window.goatcounter.count({ path: full, event: true });
       }
+      if (ref) visitEnqueue("event", path, label || "");
     } catch (e) { /* ignore */ }
   }
 
@@ -9887,7 +9941,7 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     twViewerClose.focus({ preventScroll: true });
     const src = String(twFlat[idx].src || "");
     const sm = /(?:^|\/)([^\/]+)\.[A-Za-z0-9]+(?:[?#].*)?$/.exec(src);
-    if (sm && sm[1]) trackEvent("photo/" + sm[1]);
+    if (sm && sm[1]) trackEvent("photo/" + sm[1], (twFlat[idx].tw && twFlat[idx].tw.t) || "");
   }
 
   function closeTwViewer() {
@@ -10462,9 +10516,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const book = PHOTOBOOKS[key] || SGCALENDARS[key] || MINIBOOKS[key];
     if (!book) return;
     const isMini = !!MINIBOOKS[key];
-    if (PHOTOBOOKS[key]) trackEvent("photobook/" + book.year);
-    else if (SGCALENDARS[key]) trackEvent("sg/" + book.year);
-    else if (isMini) trackEvent("minibook/" + book.year);
+    if (PHOTOBOOKS[key]) trackEvent("photobook/" + book.year, book.title);
+    else if (SGCALENDARS[key]) trackEvent("sg/" + book.year, book.title);
+    else if (isMini) trackEvent("minibook/" + book.year, book.title);
     pbBook = book;
     pbIndex = 0;
     pbLastOpened = key;
