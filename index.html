@@ -4478,12 +4478,22 @@ body:not(.edit-mode) .edit-only {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
   background: var(--accent-soft);
   border-top: 1px solid var(--border);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
+}
+.admin-bar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
 }
 .admin-bar[hidden] { display: none; }
 .admin-bar-label { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: -0.01em; }
@@ -4500,10 +4510,10 @@ body:not(.edit-mode) .edit-only {
   cursor: pointer;
 }
 .admin-bar-exit:active { transform: scale(0.96); }
-.admin-bar-stats {
+.admin-bar-stats,
+.admin-bar-comments {
   height: 32px;
-  margin-left: auto;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--bg-elev);
@@ -4515,7 +4525,8 @@ body:not(.edit-mode) .edit-only {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.admin-bar-stats:active { transform: scale(0.96); }
+.admin-bar-stats:active,
+.admin-bar-comments:active { transform: scale(0.96); }
 body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
 
 /* ===== 관리자 전용 📊 민희 통계 모달 (?admin=1 인증 후에만) ===== */
@@ -4785,6 +4796,203 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   .admin-stats-card-val { font-size: 13px; }
   .admin-stats-table { font-size: 11px; }
   .admin-stats-table th { font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .admin-bar { padding-left: 12px; padding-right: 12px; }
+  .admin-bar-label { font-size: 11.5px; }
+  .admin-bar-stats,
+  .admin-bar-comments { padding: 0 9px; font-size: 11.5px; }
+  .admin-bar-exit { padding: 0 11px; }
+}
+
+/* ===== 관리자 전용 💬 댓글 모아보기 모달 (?admin=1 인증 후에만) ===== */
+.admin-cmts-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.admin-cmts-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.admin-cmts-refresh {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.admin-cmts-refresh:active { transform: scale(0.96); }
+.admin-cmts-refresh:disabled { opacity: 0.55; }
+.admin-cmts-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 9px 0 10px;
+}
+.admin-cmts-chip {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-sub);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.admin-cmts-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.admin-cmts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-cmts-card {
+  padding: 10px 11px 9px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+.admin-cmts-card-top {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+}
+.admin-cmts-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFF0F6;
+  color: #D64D83;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.admin-cmts-badge.t-guestbook { background: #FFF6DC; color: #A67C1A; }
+.admin-cmts-badge.t-video { background: #EAF4FF; color: #3D7AB8; }
+.admin-cmts-badge.t-etc { background: #F5EFFF; color: #7A5BB5; }
+.admin-cmts-title {
+  flex: 1 1 120px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.admin-cmts-date {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--text-mute);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.admin-cmts-raw {
+  margin-top: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--text-mute);
+  word-break: break-all;
+}
+.admin-cmts-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+.admin-cmts-nick { color: var(--accent); font-weight: 800; }
+.admin-cmts-time { font-variant-numeric: tabular-nums; }
+.admin-cmts-pin {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--text-mute);
+}
+.admin-cmts-text {
+  margin: 5px 1px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.admin-cmts-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+.admin-cmts-go {
+  height: 30px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.admin-cmts-go:active { transform: scale(0.96); }
+.admin-cmts-del {
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: #D64D83;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.admin-cmts-del:active { transform: scale(0.96); }
+.admin-cmts-del:disabled { opacity: 0.55; }
+.admin-cmts-empty {
+  margin: 20px 4px 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-mute);
+}
+@keyframes admCmtFlash {
+  0% { box-shadow: 0 0 0 0 rgba(242, 125, 169, 0.7); }
+  35% { box-shadow: 0 0 0 7px rgba(242, 125, 169, 0.32); }
+  100% { box-shadow: 0 0 0 0 rgba(242, 125, 169, 0); }
+}
+.adm-cmt-flash {
+  animation: admCmtFlash 1.7s ease;
+  border-radius: 14px;
 }
 
 .tw-admin-bar {
@@ -11538,15 +11746,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     statsBtn.setAttribute("aria-haspopup", "dialog");
     statsBtn.setAttribute("aria-controls", "admin-stats-modal");
     statsBtn.addEventListener("click", openAdminStatsModal);
+    const commentsBtn = document.createElement("button");
+    commentsBtn.id = "admin-bar-comments";
+    commentsBtn.className = "admin-bar-comments";
+    commentsBtn.type = "button";
+    commentsBtn.textContent = "💬 댓글";
+    commentsBtn.setAttribute("aria-haspopup", "dialog");
+    commentsBtn.setAttribute("aria-controls", "admin-comments-modal");
+    commentsBtn.addEventListener("click", openAdminCommentsModal);
     const exit = document.createElement("button");
     exit.id = "admin-bar-exit";
     exit.className = "admin-bar-exit";
     exit.type = "button";
     exit.textContent = "나가기";
     exit.addEventListener("click", exitAdminMode);
+    const actions = document.createElement("div");
+    actions.className = "admin-bar-actions";
+    actions.appendChild(statsBtn);
+    actions.appendChild(commentsBtn);
+    actions.appendChild(exit);
     bar.appendChild(label);
-    bar.appendChild(statsBtn);
-    bar.appendChild(exit);
+    bar.appendChild(actions);
     document.body.appendChild(bar);
     adminBarEl = bar;
   }
@@ -11574,6 +11794,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     adminStatsPk = null;
     if (adminStatsEl && adminStatsEl.parentNode) adminStatsEl.parentNode.removeChild(adminStatsEl);
     adminStatsEl = null;
+    adminCmtSeq += 1;
+    adminCmtLoading = false;
+    adminCmtItems = [];
+    adminCmtError = "";
+    adminCmtKeyCount = 0;
+    adminCmtDescCache = null;
+    if (adminCmtEl && adminCmtEl.parentNode) adminCmtEl.parentNode.removeChild(adminCmtEl);
+    adminCmtEl = null;
     document.body.classList.remove("admin-on");
     applyOverrides();
     refreshCommentAdminUI();
@@ -12090,6 +12318,588 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       adminStatsPk = false;
       if (adminMode && adminAuthed && adminStatsEl && adminStatsEl.classList.contains("open")) renderAdminStats();
     });
+  }
+
+  /* ---------- 관리자 전용 💬 댓글 모아보기 (?admin=1 인증 후에만) ---------- */
+  let adminCmtEl = null;
+  let adminCmtItems = [];
+  let adminCmtKeyCount = 0;
+  let adminCmtFilter = "all";
+  let adminCmtLoading = false;
+  let adminCmtError = "";
+  let adminCmtSeq = 0;
+  let adminCmtEscBound = false;
+  let adminCmtDescCache = null;
+
+  const ADMIN_CMT_CATS = [
+    { id: "all", label: "전체" },
+    { id: "guestbook", label: "방명록" },
+    { id: "photo", label: "사진" },
+    { id: "video", label: "영상" },
+    { id: "etc", label: "기타" },
+  ];
+
+  function adminCmtPad2(n) { return String(n).padStart(2, "0"); }
+  function adminCmtFmtTs(ts) {
+    const d = new Date(Number(ts) || 0);
+    if (!isFinite(d.getTime()) || d.getTime() <= 0) return "";
+    return d.getFullYear() + "." + adminCmtPad2(d.getMonth() + 1) + "." + adminCmtPad2(d.getDate()) + " " + adminCmtPad2(d.getHours()) + ":" + adminCmtPad2(d.getMinutes());
+  }
+  function adminCmtDateFromD(d) {
+    const s = String(d || "");
+    return /^\d{8}$/.test(s) ? s.slice(0, 4) + "." + s.slice(4, 6) + "." + s.slice(6, 8) : "";
+  }
+  function adminCmtTrim(s, max) {
+    const arr = Array.from(String(s == null ? "" : s).replace(/\s+/g, " ").trim());
+    return arr.length > max ? arr.slice(0, max).join("").trim() + "…" : arr.join("");
+  }
+
+  // 댓글 대상(targetKey)을 승연님이 알아보기 쉬운 배지·제목·날짜로 바꾼다.
+  function adminCmtLikeElIn(root, key) {
+    if (!root) return null;
+    const nodes = root.querySelectorAll(".like-pill[data-like-key], .comment-pill[data-comment-key]");
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (el.dataset.likeKey === key || el.dataset.commentKey === key) return el;
+    }
+    return null;
+  }
+  function adminCmtLikeEl(key) { return adminCmtLikeElIn(document, key); }
+  function adminCmtClosestCard(key, sel) {
+    const el = adminCmtLikeEl(key);
+    return el && el.closest ? el.closest(sel) : null;
+  }
+
+  function adminCmtDescribe(key) {
+    const k = String(key || "");
+    if (k === "home") {
+      return { cat: "guestbook", badge: "💌 방명록", title: "홈 방명록", date: "" };
+    }
+
+    // 트위터 사진 댓글: p:tw_<tweetId>
+    if (k.indexOf("p:tw_") === 0) {
+      const id = k.slice(5);
+      const tw = (typeof TW_DATA !== "undefined" && Array.isArray(TW_DATA))
+        ? TW_DATA.find(t => t && String(t.id) === id) : null;
+      if (tw) {
+        return {
+          cat: "photo",
+          badge: "📸 트위터 사진",
+          title: adminCmtTrim(stripRedundantTagPrefix(tw.t || "", twGetCats(tw)), 70) || "트윗 사진",
+          date: adminCmtDateFromD(twCalKey(tw)),
+          tweetId: id,
+        };
+      }
+      return { cat: "photo", badge: "📸 트위터 사진", title: "트윗 사진 " + id, date: "", tweetId: id };
+    }
+
+    // 유튜브 직캠 댓글: v:yt_<videoId>
+    if (k.indexOf("v:yt_") === 0) {
+      const vid = k.slice(5);
+      const cards = (typeof allVidCards !== "undefined" && Array.isArray(allVidCards)) ? allVidCards : [];
+      const card = cards.find(c => ytLikeKey(c) === k);
+      if (card) {
+        const dk = vidDateKey(card);
+        return {
+          cat: "video",
+          badge: "📺 유튜브",
+          title: adminCmtTrim(ytCommentTitle(card), 70) || "유튜브 영상",
+          date: dk ? tlFormatDate(String(dk)) : "",
+        };
+      }
+      return { cat: "video", badge: "📺 유튜브", title: "유튜브 영상 " + vid, date: "" };
+    }
+
+    // 트위터 영상 댓글: v:<stem> (예: 1920672466159997219_1)
+    if (k.indexOf("v:") === 0) {
+      const stem = k.slice(2);
+      const tid = stem.split("_")[0];
+      const entry = (typeof TW_VID_DATA !== "undefined" && Array.isArray(TW_VID_DATA))
+        ? TW_VID_DATA.find(e => e && String(e.id) === tid) : null;
+      if (entry) {
+        const title = adminCmtTrim(stripRedundantTagPrefix(entry.t || "", twvidGetCats(entry)), 70);
+        return {
+          cat: "video",
+          badge: "🎬 트위터 영상",
+          title: title || "트위터 영상",
+          date: tlFormatDate(twCalKey(entry)),
+          twVidStem: stem,
+        };
+      }
+      return { cat: "video", badge: "🎬 트위터 영상", title: "트위터 영상 " + stem, date: "", twVidStem: stem };
+    }
+
+    // 포토북 댓글: p:pb_<YYYY>
+    if (k.indexOf("p:pb_") === 0) {
+      const yr = k.slice(5);
+      let title = yr + " 포토북";
+      const card = document.querySelector('#pb-library .pb-card[data-pb-open="' + yr + '"]');
+      const t = card ? card.querySelector(".pb-card-title") : null;
+      if (t && t.textContent.trim()) title += " · " + t.textContent.trim();
+      return { cat: "photo", badge: "📖 포토북", title: title, date: yr, goType: "pb", year: yr };
+    }
+
+    // 시그 캘린더 댓글: p:sg<YYYY>
+    if (/^p:sg\d{4}$/.test(k)) {
+      const yr = k.slice(4);
+      let title = yr + " 시그 캘린더";
+      const card = document.querySelector('#sgc-library .sgc-card[data-pb-open="sg' + yr + '"]');
+      const t = card ? card.querySelector(".pb-card-title") : null;
+      if (t && t.textContent.trim()) title += " · " + t.textContent.trim();
+      return { cat: "photo", badge: "📅 시그 캘린더", title: title, date: yr, goType: "sg", year: yr };
+    }
+
+    // 프로젝트(시즌그리팅 · 생일카페 · 우치와·슬로건 · etc) 댓글 → 기타
+    if (k.indexOf("p:proj_sg_") === 0) {
+      const yr = k.slice(10);
+      const card = adminCmtClosestCard(k, ".cafe-card") || document.querySelector('#sg-grid .cafe-card[data-year="' + yr + '"]');
+      const ev = card && card.dataset ? (card.dataset.event || "") : "";
+      return { cat: "etc", badge: "🎀 시즌그리팅", title: (yr + " 시즌그리팅" + (ev ? " · " + ev : "")).trim(), date: yr, goType: "project", nfilter: "sg" };
+    }
+    if (k.indexOf("p:proj_cafe_") === 0) {
+      const yr = k.slice(12);
+      const card = adminCmtClosestCard(k, ".cafe-card") || document.querySelector('#cafe-grid .cafe-card[data-year="' + yr + '"]');
+      const ev = card && card.dataset ? (card.dataset.event || "") : "";
+      return { cat: "etc", badge: "🎂 생일카페", title: (yr + " 생일카페" + (ev ? " · " + ev : "")).trim(), date: yr, goType: "project", nfilter: "cafe" };
+    }
+    if (k.indexOf("p:g_") === 0) {
+      const card = adminCmtClosestCard(k, ".goods-card");
+      const yr = card && card.dataset ? (card.dataset.year || "") : "";
+      const nm = card && card.dataset ? (card.dataset.name || "") : "";
+      const concert = card && card.dataset ? (card.dataset.concert || "") : "";
+      const title = [yr, "우치와·슬로건", nm, concert ? "(" + concert + ")" : ""].filter(Boolean).join(" ").trim();
+      return { cat: "etc", badge: "🛍 우치와·슬로건", title: title || "우치와·슬로건", date: yr, goType: "project", nfilter: "goods" };
+    }
+    if (k.indexOf("p:etc-") === 0) {
+      const card = adminCmtClosestCard(k, ".cafe-card");
+      const yr = card && card.dataset ? (card.dataset.year || "") : "";
+      const ev = card && card.dataset ? (card.dataset.event || "") : "";
+      return { cat: "etc", badge: "🧩 프로젝트", title: [yr, ev].filter(Boolean).join(" ") || "프로젝트", date: yr, goType: "project", nfilter: "etc" };
+    }
+
+    return { cat: "etc", badge: "🔗 기타", title: "기타 대상", date: "", goType: "unknown", rawKey: k };
+  }
+
+  function adminCmtDescribeCached(key) {
+    if (!adminCmtDescCache) adminCmtDescCache = new Map();
+    if (!adminCmtDescCache.has(key)) adminCmtDescCache.set(key, adminCmtDescribe(key));
+    return adminCmtDescCache.get(key);
+  }
+
+  function adminCmtCountByCat() {
+    const counts = { all: 0, guestbook: 0, photo: 0, video: 0, etc: 0 };
+    adminCmtItems.forEach(it => {
+      const d = adminCmtDescribeCached(it.key);
+      counts.all += 1;
+      counts[d.cat] = (counts[d.cat] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function adminCmtFlash(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    el.classList.remove("adm-cmt-flash");
+    void el.offsetWidth;
+    el.classList.add("adm-cmt-flash");
+    setTimeout(() => { try { el.classList.remove("adm-cmt-flash"); } catch (e) {} }, 2200);
+  }
+
+  // 보러 가기: 모달을 닫고 해당 탭·카드·댓글창으로 이동한다.
+  function adminCmtGo(item) {
+    if (!item) return;
+    const key = item.key;
+    const d = adminCmtDescribeCached(key);
+    closeAdminCommentsModal();
+
+    if (d.cat === "guestbook") {
+      setTab("home");
+      const card = document.getElementById("home-guestbook-card");
+      if (card) { try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+      setTimeout(() => { openCommentModal("home", "💌 방명록"); }, 80);
+      return;
+    }
+
+    // 트위터 사진: 사진 → 트위터 탭의 사진 뷰어를 이 트윗의 첫 사진으로 연다.
+    if (d.tweetId) {
+      setTab("photos");
+      if (typeof applyPhotoFilter === "function") applyPhotoFilter("twitter");
+      const tw = (typeof TW_DATA !== "undefined" && Array.isArray(TW_DATA))
+        ? TW_DATA.find(t => t && String(t.id) === d.tweetId) : null;
+      const idx = twFlat.findIndex(it => it && it.tw && String(it.tw.id) === d.tweetId);
+      if (idx >= 0) { openTwViewer(idx); return; }
+      if (tw) {
+        const ck = twCalKey(tw);
+        if (/^\d{8}$/.test(ck)) { openCalendarDate(ck); return; }
+      }
+      showAdminToast("이 트윗을 찾지 못했어요.");
+      return;
+    }
+
+    // 유튜브 직캠: 영상 → 유튜브 탭, 필터/검색 초기화 후 해당 카드까지 펼쳐 스크롤
+    if (key.indexOf("v:yt_") === 0) {
+      setTab("videos");
+      applyVideoTab("youtube");
+      clearVidSearch();
+      vFilter = "all";
+      vSort = "latest";
+      document.querySelectorAll("[data-vfilter]").forEach(b => b.classList.toggle("active", b.dataset.vfilter === "all"));
+      syncVidSortChips();
+      const idx = allVidCards.findIndex(c => ytLikeKey(c) === key);
+      vLimit = Math.max(VID_PAGE_SIZE, idx >= 0 ? idx + 1 : allVidCards.length);
+      renderVideos();
+      const pill = adminCmtLikeElIn(document.getElementById("vid-grid"), key);
+      const card = (pill && pill.closest) ? pill.closest(".vid-card") : (idx >= 0 ? allVidCards[idx] : null);
+      if (card) { adminCmtFlash(card); return; }
+      showAdminToast("이 영상을 찾지 못했어요.");
+      return;
+    }
+
+    // 트위터 영상: 영상 → 트위터 탭, 필터/정렬 초기화 후 해당 카드까지 펼쳐 스크롤
+    if (d.twVidStem) {
+      setTab("videos");
+      applyVideoTab("twitter");
+      twvidFilter = "all";
+      twvidCat = "all";
+      twvidSort = "latest";
+      document.querySelectorAll("[data-twvfilter]").forEach(b => b.classList.toggle("active", b.dataset.twvfilter === "all"));
+      document.querySelectorAll("[data-twvcat]").forEach(b => b.classList.toggle("active", b.dataset.twvcat === "all"));
+      document.querySelectorAll("[data-twvsort]").forEach(b => {
+        const on = b.dataset.twvsort === "latest";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      let idx = -1;
+      if (typeof TWVID_ALL !== "undefined" && Array.isArray(TWVID_ALL)) {
+        TWVID_ALL.forEach((x, i) => { if (x && x.vid && likeStemKey("v:", x.vid.v) === key) idx = i; });
+      }
+      twvidLimit = idx >= 0 ? Math.max(TWVID_PAGE_SIZE, idx + 1) : (TWVID_ALL ? TWVID_ALL.length : TWVID_PAGE_SIZE);
+      renderTwVideos();
+      const pill = adminCmtLikeElIn(document.getElementById("twvid-grid"), key);
+      const card = (pill && pill.closest) ? pill.closest(".twvid-card") : null;
+      if (card) { adminCmtFlash(card); return; }
+      showAdminToast("이 영상을 찾지 못했어요.");
+      return;
+    }
+
+    // 포토북 · 시그 캘린더: 사진 탭의 해당 서브탭에서 카드로 스크롤
+    if (d.goType === "pb" || d.goType === "sg") {
+      setTab("photos");
+      applyPhotoFilter(d.goType === "sg" ? "sg" : "photobook");
+      const sel = d.goType === "sg"
+        ? '#sgc-library .sgc-card[data-pb-open="sg' + d.year + '"]'
+        : '#pb-library .pb-card[data-pb-open="' + d.year + '"]';
+      const card = document.querySelector(sel);
+      if (card) { adminCmtFlash(card); return; }
+      showAdminToast("이 카드를 찾지 못했어요.");
+      return;
+    }
+
+    // 프로젝트(시즌그리팅 · 생일카페 · 우치와·슬로건 · etc): 프로젝트 탭의 해당 서브탭에서 카드로 스크롤
+    if (d.goType === "project") {
+      setTab("notices");
+      applyNoticeFilter(d.nfilter || "etc");
+      const card = adminCmtClosestCard(key, ".cafe-card") || adminCmtClosestCard(key, ".goods-card");
+      if (card) { adminCmtFlash(card); return; }
+      showAdminToast("이 카드를 찾지 못했어요.");
+      return;
+    }
+
+    // 알 수 없는 키: 같은 키의 버튼이 화면에 있으면 그 카드로 이동
+    const el = adminCmtLikeEl(key);
+    if (el) {
+      const panel = el.closest ? el.closest(".panel") : null;
+      if (panel && panel.id.indexOf("tab-") === 0) setTab(panel.id.slice(4));
+      const card = el.closest ? (el.closest(".cafe-card, .goods-card, .twvid-card, .vid-card, .pb-card, .sgc-card, .tl-day") || el) : el;
+      adminCmtFlash(card);
+      return;
+    }
+    showAdminToast("이 댓글이 달린 곳을 찾지 못했어요. (키: " + adminCmtTrim(key, 30) + ")");
+  }
+
+  function adminCmtBuildCard(it) {
+    const d = adminCmtDescribeCached(it.key);
+    const card = document.createElement("article");
+    card.className = "admin-cmts-card";
+    card.dataset.id = it.id;
+    card.dataset.key = it.key;
+
+    const top = document.createElement("div");
+    top.className = "admin-cmts-card-top";
+    const badge = document.createElement("span");
+    badge.className = "admin-cmts-badge t-" + d.cat;
+    badge.textContent = d.badge;
+    const title = document.createElement("span");
+    title.className = "admin-cmts-title";
+    title.textContent = d.title || "댓글";
+    top.appendChild(badge);
+    top.appendChild(title);
+    if (d.date) {
+      const date = document.createElement("span");
+      date.className = "admin-cmts-date";
+      date.textContent = d.date;
+      top.appendChild(date);
+    }
+    card.appendChild(top);
+
+    if (d.goType === "unknown") {
+      const raw = document.createElement("div");
+      raw.className = "admin-cmts-raw";
+      raw.textContent = "key: " + it.key;
+      card.appendChild(raw);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "admin-cmts-meta";
+    const nick = document.createElement("span");
+    nick.className = "admin-cmts-nick";
+    nick.textContent = it.nick || "익명";
+    const time = document.createElement("span");
+    time.className = "admin-cmts-time";
+    time.textContent = adminCmtFmtTs(it.ts);
+    meta.appendChild(nick);
+    meta.appendChild(time);
+    if (it.hasPin) {
+      const pin = document.createElement("span");
+      pin.className = "admin-cmts-pin";
+      pin.textContent = "🔒 비번";
+      meta.appendChild(pin);
+    }
+    card.appendChild(meta);
+
+    const text = document.createElement("p");
+    text.className = "admin-cmts-text";
+    text.textContent = it.text || "";
+    card.appendChild(text);
+
+    const actions = document.createElement("div");
+    actions.className = "admin-cmts-actions";
+    const go = document.createElement("button");
+    go.type = "button";
+    go.className = "admin-cmts-go";
+    go.textContent = "보러 가기";
+    go.setAttribute("aria-label", "댓글이 달린 곳으로 이동");
+    go.addEventListener("click", () => adminCmtGo(it));
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "admin-cmts-del";
+    del.textContent = "삭제";
+    del.setAttribute("aria-label", "댓글 삭제");
+    del.addEventListener("click", () => adminCmtDelete(it, del));
+    actions.appendChild(go);
+    actions.appendChild(del);
+    card.appendChild(actions);
+    return card;
+  }
+
+  async function adminCmtDelete(it, btn) {
+    if (!it || (btn && btn.disabled)) return;
+    if (!(adminMode && adminAuthed && adminPass)) { showAdminPassModal(); return; }
+    const d = adminCmtDescribeCached(it.key);
+    const targetLabel = d.title || d.badge || it.key;
+    let ok = false;
+    try {
+      ok = window.confirm("이 댓글을 삭제할까요?\n\n" + (it.nick || "익명") + " · " + adminCmtTrim(it.text || "", 60) + "\n→ " + targetLabel);
+    } catch (e) { ok = false; }
+    if (!ok) return;
+    if (btn) btn.disabled = true;
+    const res = await commentDelete(
+      { id: it.id, nick: it.nick, text: it.text, ts: it.ts, hasPin: it.hasPin },
+      {
+        key: it.key,
+        onRemoved: id => {
+          adminCmtItems = adminCmtItems.filter(x => !(x.key === it.key && x.id === id));
+          adminCmtRender();
+        },
+      }
+    );
+    if (res && res.ok) return;
+    if (btn && btn.isConnected) btn.disabled = false;
+    if (res && res.error === "admin") closeAdminCommentsModal();
+  }
+
+  function adminCmtRender() {
+    if (!adminCmtEl) return;
+    const body = adminCmtEl.querySelector("#admin-cmts-body");
+    if (!body) return;
+    body.textContent = "";
+    const refreshBtn = adminCmtEl.querySelector("#admin-cmts-refresh");
+    if (refreshBtn) refreshBtn.disabled = adminCmtLoading;
+
+    const status = document.createElement("div");
+    status.className = "admin-stats-status" + (adminCmtError ? " warn" : "");
+    const dot = document.createElement("span");
+    dot.className = "admin-stats-status-dot";
+    const stTxt = document.createElement("span");
+    status.appendChild(dot);
+    status.appendChild(stTxt);
+    const counts = adminCmtCountByCat();
+    if (adminCmtLoading) stTxt.textContent = "댓글을 불러오는 중…";
+    else if (adminCmtError) stTxt.textContent = adminCmtError;
+    else stTxt.textContent = "전체 " + counts.all + "개 · " + adminCmtKeyCount + "곳에 달림 · 최신순";
+    body.appendChild(status);
+
+    if (adminCmtLoading && !adminCmtItems.length) {
+      const loading = document.createElement("p");
+      loading.className = "admin-cmts-empty";
+      loading.textContent = "불러오는 중…";
+      body.appendChild(loading);
+      return;
+    }
+    if (adminCmtError && !adminCmtItems.length) {
+      const errEl = document.createElement("p");
+      errEl.className = "admin-cmts-empty";
+      errEl.textContent = adminCmtError + " 새로고침을 눌러 다시 시도해 주세요.";
+      body.appendChild(errEl);
+      return;
+    }
+
+    const chips = document.createElement("div");
+    chips.className = "admin-cmts-chips";
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", "댓글 분류");
+    ADMIN_CMT_CATS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "admin-cmts-chip" + (adminCmtFilter === c.id ? " active" : "");
+      b.textContent = c.label + " (" + (counts[c.id] || 0) + ")";
+      b.setAttribute("aria-pressed", adminCmtFilter === c.id ? "true" : "false");
+      b.addEventListener("click", () => { adminCmtFilter = c.id; adminCmtRender(); });
+      chips.appendChild(b);
+    });
+    body.appendChild(chips);
+
+    const filtered = adminCmtItems.filter(it => adminCmtFilter === "all" || adminCmtDescribeCached(it.key).cat === adminCmtFilter);
+    if (!filtered.length) {
+      const em = document.createElement("p");
+      em.className = "admin-cmts-empty";
+      em.textContent = adminCmtItems.length ? "이 분류에는 댓글이 없어요." : "아직 달린 댓글이 없어요.";
+      body.appendChild(em);
+      return;
+    }
+    const list = document.createElement("div");
+    list.className = "admin-cmts-list";
+    filtered.forEach(it => list.appendChild(adminCmtBuildCard(it)));
+    body.appendChild(list);
+  }
+
+  function buildAdminCommentsModal() {
+    const back = document.createElement("div");
+    back.id = "admin-comments-modal";
+    back.className = "admin-stats-backdrop";
+    back.hidden = true;
+    back.setAttribute("role", "dialog");
+    back.setAttribute("aria-modal", "true");
+    back.setAttribute("aria-labelledby", "admin-comments-title");
+    back.addEventListener("click", e => { if (e.target === back) closeAdminCommentsModal(); });
+    const sheet = document.createElement("div");
+    sheet.className = "admin-stats-sheet admin-cmts-sheet";
+    sheet.addEventListener("click", e => e.stopPropagation());
+    const head = document.createElement("div");
+    head.className = "admin-stats-head";
+    const title = document.createElement("h3");
+    title.id = "admin-comments-title";
+    title.textContent = "💬 댓글 모아보기";
+    const tools = document.createElement("div");
+    tools.className = "admin-cmts-tools";
+    const refresh = document.createElement("button");
+    refresh.id = "admin-cmts-refresh";
+    refresh.type = "button";
+    refresh.className = "admin-cmts-refresh";
+    refresh.textContent = "새로고침";
+    refresh.setAttribute("aria-label", "댓글 새로고침");
+    refresh.addEventListener("click", () => adminCmtLoad(true));
+    const close = document.createElement("button");
+    close.id = "admin-cmts-close";
+    close.className = "acc-close";
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "닫기");
+    close.addEventListener("click", closeAdminCommentsModal);
+    tools.appendChild(refresh);
+    tools.appendChild(close);
+    head.appendChild(title);
+    head.appendChild(tools);
+    const body = document.createElement("div");
+    body.id = "admin-cmts-body";
+    sheet.appendChild(head);
+    sheet.appendChild(body);
+    back.appendChild(sheet);
+    return back;
+  }
+
+  async function adminCmtLoad(isRefresh) {
+    if (!(adminMode && adminAuthed && adminPass)) return;
+    if (adminCmtLoading) return;
+    adminCmtLoading = true;
+    adminCmtError = "";
+    adminCmtRender();
+    const seq = ++adminCmtSeq;
+    try {
+      const r = await fetch(ADMIN_API + "/comments/all", {
+        method: "GET",
+        cache: "no-store",
+        headers: { "X-Admin-Pass": adminPass },
+      });
+      if (seq !== adminCmtSeq) return;
+      if (r.status === 401 || r.status === 403) {
+        adminAuthed = false;
+        adminPass = "";
+        try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (e) {}
+        adminCmtLoading = false;
+        closeAdminCommentsModal();
+        refreshCommentAdminUI();
+        showAdminPassModal("비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+        return;
+      }
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const data = await r.json();
+      if (seq !== adminCmtSeq) return;
+      if (!data || !data.ok || !Array.isArray(data.items)) throw new Error("bad response");
+      adminCmtItems = data.items
+        .filter(x => x && typeof x.key === "string" && typeof x.id === "string")
+        .map(x => ({ key: x.key, id: x.id, nick: x.nick || "익명", text: x.text || "", ts: Number(x.ts) || 0, hasPin: !!x.hasPin }));
+      adminCmtItems.sort((a, b) => (b.ts - a.ts) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+      adminCmtKeyCount = Number(data.keyCount) || 0;
+      adminCmtDescCache = null;
+      adminCmtLoading = false;
+      adminCmtRender();
+      if (isRefresh) showAdminToast("새로 불러왔어요!");
+    } catch (e) {
+      if (seq !== adminCmtSeq) return;
+      adminCmtLoading = false;
+      adminCmtError = "댓글을 불러오지 못했어요.";
+      adminCmtRender();
+    }
+  }
+
+  function openAdminCommentsModal() {
+    if (!(adminMode && adminAuthed && adminPass)) { showAdminPassModal(); return; }
+    if (!adminCmtEl) {
+      adminCmtEl = buildAdminCommentsModal();
+      document.body.appendChild(adminCmtEl);
+      if (!adminCmtEscBound) {
+        adminCmtEscBound = true;
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape" && adminCmtEl && adminCmtEl.classList.contains("open")) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeAdminCommentsModal();
+          }
+        }, true);
+      }
+    }
+    adminCmtFilter = "all";
+    adminCmtDescCache = null;
+    adminCmtEl.hidden = false;
+    adminCmtEl.classList.add("open");
+    adminCmtLoad(false);
+  }
+
+  function closeAdminCommentsModal() {
+    if (!adminCmtEl) return;
+    adminCmtEl.classList.remove("open");
+    adminCmtEl.hidden = true;
   }
 
   function initAdminFlow() {
