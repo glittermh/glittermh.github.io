@@ -760,6 +760,7 @@ input, textarea, select { text-transform: none; }
 
 /* ===== Calendar ===== */
 .tl-cal-card {
+  position: relative;
   background: var(--bg-elev);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -794,68 +795,101 @@ input, textarea, select { text-transform: none; }
 }
 
 .tl-cal-title:hover { background: var(--bg-soft); }
-.tl-cal-title .caret { font-size: 11px; color: var(--accent-strong); }
+.tl-cal-title .caret { font-size: 11px; color: var(--accent-strong); transition: transform 0.18s ease; }
+.tl-cal-title[aria-expanded="true"] { background: var(--bg-soft); }
+.tl-cal-title[aria-expanded="true"] .caret { transform: rotate(180deg); }
 
+/* 연·월 점프 팝오버 */
 .tl-cal-picker {
-  margin-top: 8px;
-  margin-bottom: 10px;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--bg-soft);
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  z-index: 30;
+  width: min(300px, calc(100% - 28px));
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--bg-elev);
   border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(110, 181, 247, 0.22);
+  transform: translateX(-50%);
+  animation: calPickerIn 0.16s ease-out;
 }
-
+.tl-cal-picker[hidden] { display: none; }
+@keyframes calPickerIn {
+  from { opacity: 0; transform: translate(-50%, -4px) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
 .tl-cal-pick-years {
   display: flex;
-  gap: 6px;
-  margin-bottom: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
-
-.tl-cal-pick-yr {
-  flex: 1;
-  padding: 6px 0;
-  border: 1px solid var(--border);
+.tl-cal-pick-arrow {
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border-radius: 999px;
-  background: var(--bg-elev);
-  color: var(--text-sub);
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
   cursor: pointer;
 }
-
-.tl-cal-pick-yr.active {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: #fff;
+.tl-cal-pick-arrow:active { transform: scale(0.94); }
+.tl-cal-pick-arrow:disabled { opacity: 0.3; cursor: default; }
+.tl-cal-pick-year {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
 }
-
 .tl-cal-pick-months {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
-
 .tl-cal-pick-mo {
-  padding: 7px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 0 6px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--bg-elev);
+  background: var(--bg-soft);
   color: var(--text-mute);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.1;
   cursor: pointer;
 }
-
+.tl-cal-pick-mo:not(:disabled):hover { border-color: var(--accent-strong); }
+.tl-cal-pick-mo .mo-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
 .tl-cal-pick-mo.has-data { color: var(--text); font-weight: 700; }
-
+.tl-cal-pick-mo.has-data .mo-dot { opacity: 1; }
+.tl-cal-pick-mo.out-range { opacity: 0.32; cursor: default; }
 .tl-cal-pick-mo.active {
   background: var(--accent-strong);
   border-color: var(--accent-strong);
   color: #fff;
   font-weight: 800;
 }
+.tl-cal-pick-mo.active .mo-dot { background: #fff; }
 
 .tl-cal-nav {
   width: 44px;
@@ -890,6 +924,22 @@ input, textarea, select { text-transform: none; }
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
+  touch-action: pan-y;
+}
+.tl-cal-grid.cal-slide-next { animation: calSlideNext 0.22s ease-out; }
+.tl-cal-grid.cal-slide-prev { animation: calSlidePrev 0.22s ease-out; }
+@keyframes calSlideNext {
+  from { opacity: 0.3; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes calSlidePrev {
+  from { opacity: 0.3; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-cal-picker { animation: none; }
+  .tl-cal-grid.cal-slide-next, .tl-cal-grid.cal-slide-prev { animation: none; }
+  .tl-cal-title .caret { transition: none; }
 }
 
 .tl-cal-pad { aspect-ratio: 1 / 1; min-height: 36px; }
@@ -2688,10 +2738,10 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     <div class="tl-cal-card">
       <div class="tl-cal-top">
         <button id="tl-cal-prev" class="tl-cal-nav" type="button" aria-label="이전 달">‹</button>
-        <button class="tl-cal-title" id="tl-cal-title" type="button" aria-expanded="false">2026. 12 <span class="caret">▾</span></button>
+        <button class="tl-cal-title" id="tl-cal-title" type="button" aria-haspopup="dialog" aria-controls="tl-cal-picker" aria-expanded="false">2026년 12월 <span class="caret">▾</span></button>
         <button id="tl-cal-next" class="tl-cal-nav" type="button" aria-label="다음 달">›</button>
       </div>
-      <div id="tl-cal-picker" class="tl-cal-picker" hidden></div>
+      <div id="tl-cal-picker" class="tl-cal-picker" role="dialog" aria-label="연·월 선택" hidden></div>
       <div class="tl-cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div id="tl-cal-grid" class="tl-cal-grid" role="grid" aria-label="날짜별 달력"></div>
       <div class="tl-cal-legend">
@@ -4389,7 +4439,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
 
   /* ---------- calendar rendering ---------- */
   function renderTimelineCalendar() {
-    tlCalTitle.innerHTML = tlCalState.y + ". " + pad2(tlCalState.m) + ' <span class="caret">▾</span>';
+    tlCalTitle.innerHTML = tlCalState.y + "년 " + tlCalState.m + "월" + ' <span class="caret">▾</span>';
     const cur = tlCalState.y * 100 + tlCalState.m;
     tlCalPrev.disabled = cur <= TL_MIN;
     tlCalNext.disabled = cur >= TL_MAX;
@@ -4461,9 +4511,17 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     calDayBox.appendChild(buildDayCard(tlSelectedKey));
   }
 
+  function tlSlideGrid(dir) {
+    if (!tlCalGrid) return;
+    tlCalGrid.classList.remove("cal-slide-next", "cal-slide-prev");
+    void tlCalGrid.offsetWidth;
+    tlCalGrid.classList.add(dir >= 0 ? "cal-slide-next" : "cal-slide-prev");
+  }
+
   function tlStepMonth(delta) {
     const minIdx = Math.floor(TL_MIN / 100) * 12 + ((TL_MIN % 100) - 1);
     const maxIdx = Math.floor(TL_MAX / 100) * 12 + ((TL_MAX % 100) - 1);
+    const prevYm = tlCalState.y * 100 + tlCalState.m;
     let idx = tlCalState.y * 12 + (tlCalState.m - 1) + delta;
     if (idx < minIdx) idx = minIdx;
     if (idx > maxIdx) idx = maxIdx;
@@ -4473,55 +4531,178 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     deepLinkDayKey = "";
     renderCalSelectedDay();
     renderTimelineCalendar();
+    tlSlideGrid(tlCalState.y * 100 + tlCalState.m >= prevYm ? 1 : -1);
   }
 
+  const CAL_MIN_Y = Math.floor(TL_MIN / 100);
+  const CAL_MAX_Y = Math.floor(TL_MAX / 100);
+  function closeCalPicker() {
+    if (!tlCalPicker || tlCalPicker.hidden) return;
+    tlCalPicker.hidden = true;
+    if (tlCalTitle) tlCalTitle.setAttribute("aria-expanded", "false");
+  }
   function renderCalPicker() {
     tlCalPicker.innerHTML = "";
+    const dataYms = new Set();
+    TW_BY_DATE.forEach((_, k) => dataYms.add(String(k).slice(0, 6)));
+    YT_BY_DATE.forEach((_, k) => dataYms.add(String(k).slice(0, 6)));
+    if (glOverlayOn && glData) glData.keys.forEach(k => dataYms.add(String(k).slice(0, 6)));
+
     const yrRow = document.createElement("div");
     yrRow.className = "tl-cal-pick-years";
-    [2026, 2025, 2024, 2023].forEach(yr => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "tl-cal-pick-yr" + (yr === tlPickYear ? " active" : "");
-      b.textContent = String(yr);
-      b.addEventListener("click", () => { tlPickYear = yr; renderCalPicker(); });
-      yrRow.appendChild(b);
+    const prevY = document.createElement("button");
+    prevY.type = "button";
+    prevY.className = "tl-cal-pick-arrow";
+    prevY.setAttribute("aria-label", "이전 해");
+    prevY.textContent = "‹";
+    prevY.disabled = tlPickYear <= CAL_MIN_Y;
+    prevY.addEventListener("click", () => {
+      if (tlPickYear <= CAL_MIN_Y) return;
+      tlPickYear -= 1;
+      renderCalPicker();
     });
+    const yrLabel = document.createElement("span");
+    yrLabel.className = "tl-cal-pick-year";
+    yrLabel.textContent = tlPickYear + "년";
+    const nextY = document.createElement("button");
+    nextY.type = "button";
+    nextY.className = "tl-cal-pick-arrow";
+    nextY.setAttribute("aria-label", "다음 해");
+    nextY.textContent = "›";
+    nextY.disabled = tlPickYear >= CAL_MAX_Y;
+    nextY.addEventListener("click", () => {
+      if (tlPickYear >= CAL_MAX_Y) return;
+      tlPickYear += 1;
+      renderCalPicker();
+    });
+    yrRow.appendChild(prevY);
+    yrRow.appendChild(yrLabel);
+    yrRow.appendChild(nextY);
     tlCalPicker.appendChild(yrRow);
+
     const moGrid = document.createElement("div");
     moGrid.className = "tl-cal-pick-months";
     for (let m = 1; m <= 12; m++) {
       const ym = tlPickYear + pad2(m);
-      let hasData = false;
-      TW_BY_DATE.forEach((_, k) => { if (k.slice(0, 6) === ym) hasData = true; });
-      YT_BY_DATE.forEach((_, k) => { if (k.slice(0, 6) === ym) hasData = true; });
-      if (glOverlayOn && glData) glData.keys.forEach(k => { if (k.slice(0, 6) === ym) hasData = true; });
+      const ymNum = tlPickYear * 100 + m;
+      const inRange = ymNum >= TL_MIN && ymNum <= TL_MAX;
+      const hasData = dataYms.has(ym);
+      const isActive = tlPickYear === tlCalState.y && m === tlCalState.m;
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "tl-cal-pick-mo" + (hasData ? " has-data" : "") + (tlPickYear === tlCalState.y && m === tlCalState.m ? " active" : "");
-      b.textContent = m + "월";
+      b.className = "tl-cal-pick-mo" + (hasData ? " has-data" : "") + (isActive ? " active" : "") + (inRange ? "" : " out-range");
+      b.disabled = !inRange;
+      b.dataset.ym = ym;
+      b.setAttribute("aria-label", tlPickYear + "년 " + m + "월" + (hasData ? " · 기록 있음" : ""));
+      if (isActive) b.setAttribute("aria-current", "date");
+      const lab = document.createElement("span");
+      lab.textContent = m + "월";
+      const dot = document.createElement("i");
+      dot.className = "mo-dot";
+      b.appendChild(lab);
+      b.appendChild(dot);
       b.addEventListener("click", () => {
+        if (!inRange) return;
+        const prevYm = tlCalState.y * 100 + tlCalState.m;
         tlCalState.y = tlPickYear;
         tlCalState.m = m;
         tlSelectedKey = "";
         deepLinkDayKey = "";
-        tlCalPicker.hidden = true;
-        tlCalTitle.setAttribute("aria-expanded", "false");
+        closeCalPicker();
         renderCalSelectedDay();
         renderTimelineCalendar();
+        tlSlideGrid(ymNum >= prevYm ? 1 : -1);
       });
       moGrid.appendChild(b);
     }
     tlCalPicker.appendChild(moGrid);
   }
+  function openCalPicker() {
+    tlPickYear = tlCalState.y;
+    renderCalPicker();
+    tlCalPicker.hidden = false;
+    tlCalTitle.setAttribute("aria-expanded", "true");
+  }
   tlCalTitle.addEventListener("click", () => {
-    const open = tlCalPicker.hidden;
-    tlCalPicker.hidden = !open;
-    tlCalTitle.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) { tlPickYear = tlCalState.y; renderCalPicker(); }
+    if (tlCalPicker.hidden) openCalPicker();
+    else closeCalPicker();
   });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" || e.key === "Esc") closeCalPicker();
+  });
+  document.addEventListener("pointerdown", e => {
+    if (tlCalPicker.hidden) return;
+    const t = e.target;
+    if (tlCalPicker.contains(t) || tlCalTitle.contains(t)) return;
+    closeCalPicker();
+  }, true);
   tlCalPrev.addEventListener("click", () => tlStepMonth(-1));
   tlCalNext.addEventListener("click", () => tlStepMonth(1));
+
+  /* 달력 좌우 스와이프: 왼쪽 → 다음 달, 오른쪽 → 이전 달 */
+  const tlCalCard = tlCalGrid.closest(".tl-cal-card");
+  if (tlCalCard) {
+    let calTouch = null;
+    let calSwipeAt = 0;
+    const calFindTouch = (list, id) => {
+      for (let i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i];
+      return null;
+    };
+    const calSwipeIgnored = target => {
+      if (!target || !target.closest) return true;
+      if (target.closest(".tl-cal-picker, .tl-cal-top")) return true;
+      if (target.closest("input, textarea, select, a, [contenteditable]")) return true;
+      const btn = target.closest("button");
+      if (btn && !btn.classList.contains("tl-cal-day")) return true;
+      let el = target;
+      while (el && el !== tlCalCard) {
+        const cs = window.getComputedStyle(el);
+        if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && el.scrollWidth > el.clientWidth + 1) return true;
+        el = el.parentElement;
+      }
+      return false;
+    };
+    tlCalCard.addEventListener("touchstart", e => {
+      calTouch = null;
+      if (e.touches.length !== 1) return;
+      if (!tlCalPicker.hidden) return;
+      if (calSwipeIgnored(e.target)) return;
+      const t = e.touches[0];
+      calTouch = { id: t.identifier, x: t.clientX, y: t.clientY, axis: null };
+    }, { passive: true });
+    tlCalCard.addEventListener("touchmove", e => {
+      if (!calTouch) return;
+      const t = calFindTouch(e.touches, calTouch.id);
+      if (!t) return;
+      const dx = t.clientX - calTouch.x;
+      const dy = t.clientY - calTouch.y;
+      if (calTouch.axis === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        calTouch.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? "h" : "v";
+      }
+      if (calTouch.axis === "v") calTouch = null;
+    }, { passive: true });
+    tlCalCard.addEventListener("touchend", e => {
+      if (!calTouch) return;
+      const t = calFindTouch(e.changedTouches, calTouch.id);
+      const st = calTouch;
+      calTouch = null;
+      if (!t || st.axis === "v") return;
+      const dx = t.clientX - st.x;
+      const dy = t.clientY - st.y;
+      if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        calSwipeAt = Date.now();
+        tlStepMonth(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+    tlCalCard.addEventListener("touchcancel", () => { calTouch = null; }, { passive: true });
+    tlCalCard.addEventListener("click", e => {
+      if (Date.now() - calSwipeAt < 450 && e.target.closest && e.target.closest(".tl-cal-day")) {
+        calSwipeAt = 0;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
 
   calDayBox.addEventListener("click", e => {
     const glBtn = e.target.closest ? e.target.closest(".tl-photo[data-glflat]") : null;
@@ -5117,7 +5298,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     const overlays = [
       { id: "tw-viewer", isOpen: el => !el.hidden, close: () => { const b = $("#tw-viewer-close"); if (b) b.click(); } },
       { id: "switch-modal", isOpen: el => el.classList.contains("open"), close: () => { const b = $("#btn-switch-close"); if (b) b.click(); } },
-      { id: "share-modal", isOpen: el => el.classList.contains("open"), close: () => { const b = $("#btn-share-close"); if (b) b.click(); } }
+      { id: "share-modal", isOpen: el => el.classList.contains("open"), close: () => { const b = $("#btn-share-close"); if (b) b.click(); } },
+      { id: "tl-cal-picker", isOpen: el => !el.hidden, close: () => { const b = $("#tl-cal-title"); if (b) b.click(); } }
     ];
     const openState = new Map();
     overlays.forEach(o => {
