@@ -42,12 +42,14 @@
   var urlMh = (qs === '?mh' || /(?:^|[?&])mh(?:=1)?(?:&|$)/.test(qs));
   var urlVip = (qs === '?0917' || qs.indexOf('0917') !== -1 || qs.indexOf('m=1') !== -1);
   var urlFamily = (qs === '?917' || /(?:^|[?&])917(?:&|$)/.test(qs) || qs.indexOf('welcome') !== -1);
-  // 전용 유입 파라미터(?mh·?917·?0917·?m=1·?welcome)로 들어온 세션은 탭을 닫을 때까지 sessionStorage에 표시해 둔다.
+  var urlJr = (qs === '?jr' || /(?:^|[?&])jr(?:=1)?(?:&|$)/.test(qs));
+  // 전용 유입 파라미터(?mh·?917·?0917·?jr·?m=1·?welcome)로 들어온 세션은 탭을 닫을 때까지 sessionStorage에 표시해 둔다.
   var ref = "";
   try {
     if (urlMh) ref = "mh";
     else if (urlFamily) ref = "917";
     else if (urlVip) ref = "0917";
+    else if (urlJr) ref = "jr";
     if (ref) sessionStorage.setItem("glitter_ref_v1", ref);
     else ref = sessionStorage.getItem("glitter_ref_v1") || "";
   } catch (e) {}
@@ -67,22 +69,23 @@
   var isMh = urlMh || ref === "mh";
   var isVip = urlVip || ref === "0917";
   var isFamily = urlFamily || ref === "917";
+  var isJr = urlJr || ref === "jr";
   // ?me=1 self-exclusion skips ordinary visits/clicks, but VIP link tests still count.
-  var skipGc = skipSelf && !isMh && !isVip && !isFamily;
-  window.__gcVipSession = isMh || isVip || isFamily;
+  var skipGc = skipSelf && !isMh && !isVip && !isFamily && !isJr;
+  window.__gcVipSession = isMh || isVip || isFamily || isJr;
   window.__gcSkip = skipGc;
   window.goatcounter = {
     no_onload: skipGc,
-    path: function(p) { return isMh ? '/mh-vip' : (isVip ? '/minhee-vip' : (isFamily ? '/family-vip' : p)); }
+    path: function(p) { return isMh ? '/mh-vip' : (isVip ? '/minhee-vip' : (isFamily ? '/family-vip' : (isJr ? '/jr-vip' : p))); }
   };
-  if (urlMh || urlVip || urlFamily || me === "1" || me === "0") {
+  if (urlMh || urlVip || urlFamily || urlJr || me === "1" || me === "0") {
     if (history.replaceState) {
       // 전용 유입 파라미터만 주소창에서 지우고, 달력 딕링크(tab·date) 같은 다른 파라미터는 남긴다.
       var kept = [];
       var pairs = qs.replace(/^\?/, "").split("&").filter(Boolean);
       for (var i = 0; i < pairs.length; i++) {
         var key = pairs[i].split("=")[0];
-        if (key === "me" || key === "mh" || key === "917" || key === "0917" || key === "m" || key === "welcome") continue;
+        if (key === "me" || key === "mh" || key === "917" || key === "0917" || key === "jr" || key === "m" || key === "welcome") continue;
         kept.push(pairs[i]);
       }
       history.replaceState(null, '', location.pathname + (kept.length ? '?' + kept.join('&') : '') + (location.hash || ''));

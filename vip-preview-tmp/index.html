@@ -28,6 +28,7 @@
   --b-mh-bg: #FFE1EC; --b-mh-fg: #A32E5F;
   --b-917-bg: #ECE8FF; --b-917-fg: #5746B0;
   --b-0917-bg: #FFF0DC; --b-0917-fg: #8C5716;
+  --b-jr-bg: #E4F7F1; --b-jr-fg: #1F6B58;
   --tab-on-bg: #F27DA9; --tab-on-fg: #3B1626;
 }
 
@@ -47,6 +48,7 @@
     --b-mh-bg: rgba(247, 154, 192, 0.18); --b-mh-fg: #FFC2D8;
     --b-917-bg: rgba(150, 135, 255, 0.18); --b-917-fg: #C9C0FF;
     --b-0917-bg: rgba(255, 190, 110, 0.16); --b-0917-fg: #FFD9AA;
+    --b-jr-bg: rgba(120, 220, 190, 0.18); --b-jr-fg: #A8E8D4;
     --tab-on-bg: #F79AC0; --tab-on-fg: #2A101B;
   }
 }
@@ -296,6 +298,7 @@ h1 {
 .b-mh { background: var(--b-mh-bg); color: var(--b-mh-fg); }
 .b-917 { background: var(--b-917-bg); color: var(--b-917-fg); }
 .b-0917 { background: var(--b-0917-bg); color: var(--b-0917-fg); }
+.b-jr { background: var(--b-jr-bg); color: var(--b-jr-fg); }
 
 .ev-list {
   list-style: none;
@@ -428,7 +431,7 @@ h1 {
 }
 </style>
 <script>
-window.initialData = {"byRef": {"0917": 7, "917": 5, "all": 20, "mh": 8}, "ok": true, "sessions": [{"count": 7, "events": [{"path": "tab/home", "ts": "2026-12-22T01:09:40.368Z", "type": "event"}, {"path": "enter", "ts": "2026-12-22T01:09:40.413Z", "type": "enter"}, {"path": "tab/calendar", "ts": "2026-12-22T01:09:40.478Z", "type": "event"}, {"path": "click/like/p:tw_1", "ts": "2026-12-22T01:09:40.496Z", "type": "event"}, {"label": "오늘 민희 너무 예뽀", "path": "photo/tw-photos_12345", "ts": "2026-12-22T01:09:40.546Z", "type": "event"}, {"path": "click/timeline/photo", "ts": "2026-12-22T01:09:40.549Z", "type": "event"}, {"path": "click/hero/계정+", "ts": "2026-12-22T01:09:40.715Z", "type": "event"}], "firstTs": "2026-12-22T01:09:40.368Z", "lastTs": "2026-12-22T01:09:40.715Z", "ref": "0917", "views": 6}, {"count": 5, "events": [{"path": "enter", "ts": "2026-12-22T01:09:40.214Z", "type": "enter"}, {"label": "My Universe", "path": "sg/sg2025", "ts": "2026-12-22T01:09:40.235Z", "type": "event"}, {"path": "tab/videos", "ts": "2026-12-22T01:09:40.266Z", "type": "event"}, {"path": "tab/photos", "ts": "2026-12-22T01:09:40.321Z", "type": "event"}, {"path": "tab/home", "ts": "2026-12-22T01:09:40.335Z", "type": "event"}], "firstTs": "2026-12-22T01:09:40.214Z", "lastTs": "2026-12-22T01:09:40.335Z", "ref": "917", "views": 4}, {"count": 8, "events": [{"label": "9회말 17아웃", "path": "photobook/2026", "ts": "2026-12-22T01:09:39.942Z", "type": "event"}, {"path": "tab/project", "ts": "2026-12-22T01:09:39.947Z", "type": "event"}, {"path": "tab/calendar", "ts": "2026-12-22T01:09:39.948Z", "type": "event"}, {"path": "tab/project/cafe", "ts": "2026-12-22T01:09:39.961Z", "type": "event"}, {"path": "enter", "ts": "2026-12-22T01:09:39.961Z", "type": "enter"}, {"path": "tab/photos", "ts": "2026-12-22T01:09:39.968Z", "type": "event"}, {"label": "9회말17아웃", "path": "photo/2129142143289577860_1", "ts": "2026-12-22T01:09:39.969Z", "type": "event"}, {"path": "tab/photos/twitter", "ts": "2026-12-22T01:09:40.072Z", "type": "event"}], "firstTs": "2026-12-22T01:09:39.942Z", "lastTs": "2026-12-22T01:09:40.072Z", "ref": "mh", "views": 7}], "totalAll": 20};
+window.initialData = {"byRef": {"0917": 7, "917": 5, "all": 26, "jr": 6, "mh": 8}, "ok": true, "sessions": [{"count": 6, "events": [{"path": "enter", "ts": "2026-12-22T01:13:58.141Z", "type": "enter"}, {"path": "tab/photos", "ts": "2026-12-22T01:13:58.611Z", "type": "event"}, {"path": "tab/photos/twitter", "ts": "2026-12-22T01:13:59.100Z", "type": "event"}, {"label": "Happy Minhee Day", "path": "photobook/2025", "ts": "2026-12-22T01:13:59.526Z", "type": "event"}, {"path": "tab/videos", "ts": "2026-12-22T01:13:59.997Z", "type": "event"}, {"path": "tab/videos/youtube", "ts": "2026-12-22T01:14:00.449Z", "type": "event"}], "firstTs": "2026-12-22T01:13:58.141Z", "lastTs": "2026-12-22T01:14:00.449Z", "ref": "jr", "views": 5}, {"count": 7, "events": [{"path": "tab/home", "ts": "2026-12-22T01:09:40.368Z", "type": "event"}, {"path": "enter", "ts": "2026-12-22T01:09:40.413Z", "type": "enter"}, {"path": "tab/calendar", "ts": "2026-12-22T01:09:40.478Z", "type": "event"}, {"path": "click/like/p:tw_1", "ts": "2026-12-22T01:09:40.496Z", "type": "event"}, {"label": "오늘 민희 너무 예뽀", "path": "photo/tw-photos_12345", "ts": "2026-12-22T01:09:40.546Z", "type": "event"}, {"path": "click/timeline/photo", "ts": "2026-12-22T01:09:40.549Z", "type": "event"}, {"path": "click/hero/계정+", "ts": "2026-12-22T01:09:40.715Z", "type": "event"}], "firstTs": "2026-12-22T01:09:40.368Z", "lastTs": "2026-12-22T01:09:40.715Z", "ref": "0917", "views": 6}, {"count": 5, "events": [{"path": "enter", "ts": "2026-12-22T01:09:40.214Z", "type": "enter"}, {"label": "My Universe", "path": "sg/sg2025", "ts": "2026-12-22T01:09:40.235Z", "type": "event"}, {"path": "tab/videos", "ts": "2026-12-22T01:09:40.266Z", "type": "event"}, {"path": "tab/photos", "ts": "2026-12-22T01:09:40.321Z", "type": "event"}, {"path": "tab/home", "ts": "2026-12-22T01:09:40.335Z", "type": "event"}], "firstTs": "2026-12-22T01:09:40.214Z", "lastTs": "2026-12-22T01:09:40.335Z", "ref": "917", "views": 4}, {"count": 8, "events": [{"label": "9회말 17아웃", "path": "photobook/2026", "ts": "2026-12-22T01:09:39.942Z", "type": "event"}, {"path": "tab/project", "ts": "2026-12-22T01:09:39.947Z", "type": "event"}, {"path": "tab/calendar", "ts": "2026-12-22T01:09:39.948Z", "type": "event"}, {"path": "tab/project/cafe", "ts": "2026-12-22T01:09:39.961Z", "type": "event"}, {"path": "enter", "ts": "2026-12-22T01:09:39.961Z", "type": "enter"}, {"path": "tab/photos", "ts": "2026-12-22T01:09:39.968Z", "type": "event"}, {"label": "9회말17아웃", "path": "photo/2129142143289577860_1", "ts": "2026-12-22T01:09:39.969Z", "type": "event"}, {"path": "tab/photos/twitter", "ts": "2026-12-22T01:09:40.072Z", "type": "event"}], "firstTs": "2026-12-22T01:09:39.942Z", "lastTs": "2026-12-22T01:09:40.072Z", "ref": "mh", "views": 7}], "totalAll": 26};
 var __origFetch = window.fetch ? window.fetch.bind(window) : null;
 window.fetch = function(url, opts){
   if (String(url).indexOf("api/") === 0) {
@@ -445,7 +448,7 @@ window.fetch = function(url, opts){
       <h1><span class="brand">Glitter</span> 민희 열람 기록</h1>
       <button id="refresh" class="refresh" type="button" aria-label="새로고침">새로고침</button>
     </div>
-    <p class="hero-sub">?mh · ?917 · ?0917 링크로 들어온 사람들이 본 것을 한국 시간으로 보여 줘요</p>
+    <p class="hero-sub">?mh · ?917 · ?0917 · ?jr 링크로 들어온 사람들이 본 것을 한국 시간으로 보여 줘요</p>
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="전용 링크별 보기">
@@ -453,6 +456,7 @@ window.fetch = function(url, opts){
     <button class="tab" type="button" role="tab" aria-selected="false" data-ref="mh">민희 <span class="q">?mh</span> <span class="tab-n" data-n="mh"></span></button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-ref="917">가족 <span class="q">?917</span> <span class="tab-n" data-n="917"></span></button>
     <button class="tab" type="button" role="tab" aria-selected="false" data-ref="0917">원래 <span class="q">?0917</span> <span class="tab-n" data-n="0917"></span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="jr">찌롱 <span class="q">?jr</span> <span class="tab-n" data-n="jr"></span></button>
   </nav>
 
   <section class="summary" aria-label="요약">
@@ -490,6 +494,11 @@ window.fetch = function(url, opts){
       <a class="mini-btn" href="https://glittermh.com/?0917" target="_blank" rel="noopener">열기</a>
       <p class="link-url">https://glittermh.com/?0917</p>
     </div>
+    <div class="link-row">
+      <span class="ref-badge b-jr">찌롱 <i>?jr</i></span>
+      <a class="mini-btn" href="https://glittermh.com/?jr" target="_blank" rel="noopener">열기</a>
+      <p class="link-url">https://glittermh.com/?jr</p>
+    </div>
   </section>
 
   <p class="foot">최근 1,000건까지 쌓여요 · 모두 한국 시간(KST) · 새 기록은 잠시 뒤에 보여요</p>
@@ -502,7 +511,8 @@ window.fetch = function(url, opts){
   var REF_META = {
     "mh": { name: "민희", q: "?mh", cls: "b-mh" },
     "917": { name: "가족", q: "?917", cls: "b-917" },
-    "0917": { name: "원래", q: "?0917", cls: "b-0917" }
+    "0917": { name: "원래", q: "?0917", cls: "b-0917" },
+    "jr": { name: "찌롱", q: "?jr", cls: "b-jr" }
   };
   var WD = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -662,7 +672,7 @@ window.fetch = function(url, opts){
 
   function renderTabsCounts(payload) {
     var all = sessionsOf(payload, "all");
-    var counts = { all: all.length, mh: 0, "917": 0, "0917": 0 };
+    var counts = { all: all.length, mh: 0, "917": 0, "0917": 0, jr: 0 };
     all.forEach(function (s) { if (counts[s.ref] != null) counts[s.ref] += 1; });
     document.querySelectorAll(".tab").forEach(function (btn) {
       var ref = btn.getAttribute("data-ref");
@@ -713,7 +723,7 @@ window.fetch = function(url, opts){
       sessionsEl.innerHTML = "";
       noticeEl.innerHTML = '<div class="notice">' +
         '<p class="notice-title">아직 새 기록이 없어요!</p>' +
-        '<p class="notice-text">지금부터 <b>?mh</b> · <b>?917</b> · <b>?0917</b>로 들어오면<br>여기에 몇 시 몇 분, 어떤 순서로 봤는지 자동으로 쌓여요 💗</p>' +
+        '<p class="notice-text">지금부터 <b>?mh</b> · <b>?917</b> · <b>?0917</b> · <b>?jr</b>로 들어오면<br>여기에 몇 시 몇 분, 어떤 순서로 봤는지 자동으로 쌓여요 💗</p>' +
         '</div>';
       return;
     }
@@ -783,7 +793,7 @@ window.fetch = function(url, opts){
   function init() {
     try {
       var saved = sessionStorage.getItem("glitter_vip_log_ref");
-      if (saved === "all" || saved === "mh" || saved === "917" || saved === "0917") state.ref = saved;
+      if (saved === "all" || saved === "mh" || saved === "917" || saved === "0917" || saved === "jr") state.ref = saved;
     } catch (e) {}
     bind();
     if (window.initialData && typeof window.initialData === "object") {
