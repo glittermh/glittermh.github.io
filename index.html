@@ -12577,7 +12577,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       renderTwVideos();
       const pill = adminCmtLikeElIn(document.getElementById("twvid-grid"), key);
       const card = (pill && pill.closest) ? pill.closest(".twvid-card") : null;
-      if (card) { adminCmtFlash(card); return; }
+      // renderTwVideos()의 keepScrollDuring가 다음 프레임에 스크롤을 되돌리므로 그 뒤에 스크롤·강조한다.
+      if (card) { setTimeout(() => adminCmtFlash(card), 90); return; }
       showAdminToast("이 영상을 찾지 못했어요.");
       return;
     }
