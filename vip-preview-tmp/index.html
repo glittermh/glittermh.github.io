@@ -143,7 +143,7 @@ h1 {
 /* ---------- 탭 ---------- */
 .tabs {
   display: flex;
-  gap: 8px;
+  gap: 5px;
   overflow-x: auto;
   padding: 2px 2px 4px;
   margin: 0 -2px;
@@ -157,15 +157,15 @@ h1 {
   appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   min-height: 42px;
-  padding: 0 13px;
+  padding: 0 9px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--sub);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -176,17 +176,9 @@ h1 {
   font-family: "DM Sans", Pretendard, sans-serif;
   font-style: italic;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 10.5px;
   opacity: 0.8;
 }
-.tab .tab-n {
-  font-family: "DM Sans", Pretendard, sans-serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 12.5px;
-  opacity: 0.85;
-}
-.tab .tab-n:empty { display: none; }
 .tab.active {
   background: var(--tab-on-bg);
   border-color: transparent;
@@ -261,21 +253,35 @@ h1 {
 }
 
 .s-head {
+  margin: 0;
+}
+
+.s-meta {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
+.s-views {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.s-views .num {
+  font-size: 14px;
+  color: var(--accent-strong);
+}
+
 .s-title {
-  margin: 0;
-  font-size: 14.5px;
+  margin: 5px 0 0;
+  font-size: 15px;
   font-weight: 800;
   line-height: 1.4;
   letter-spacing: -0.005em;
 }
-
-.s-title .s-views { font-weight: 700; }
 
 .ref-badge {
   flex-shrink: 0;
@@ -452,11 +458,11 @@ window.fetch = function(url, opts){
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="전용 링크별 보기">
-    <button class="tab active" type="button" role="tab" aria-selected="true" data-ref="all">전체 <span class="tab-n" data-n="all"></span></button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="mh">민희 <span class="q">?mh</span> <span class="tab-n" data-n="mh"></span></button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="917">가족 <span class="q">?917</span> <span class="tab-n" data-n="917"></span></button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="0917">원래 <span class="q">?0917</span> <span class="tab-n" data-n="0917"></span></button>
-    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="jr">찌롱 <span class="q">?jr</span> <span class="tab-n" data-n="jr"></span></button>
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-ref="all">전체</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="mh">민희 <span class="q">?mh</span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="917">가족 <span class="q">?917</span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="0917">원래 <span class="q">?0917</span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="jr">찌롱 <span class="q">?jr</span></button>
   </nav>
 
   <section class="summary" aria-label="요약">
@@ -587,7 +593,7 @@ window.fetch = function(url, opts){
     if (PATH_MAP[path]) return { name: PATH_MAP[path], label: "" };
     var m;
     if ((m = /^photobook\/(\d{4})$/.exec(path))) return { name: m[1] + " 포토북", label: label };
-    if ((m = /^sg\/(\d{4})$/.exec(path))) return { name: m[1] + " 시즌그리팅", label: label };
+    if ((m = /^sg\/(?:sg)?(\d{4})$/.exec(path))) return { name: m[1] + " 시즌그리팅", label: label };
     if ((m = /^minibook\/(\d{4})$/.exec(path))) return { name: m[1] + " 미니북", label: label };
     if (path.indexOf("photo/") === 0) return { name: "사진 보기", label: label };
 
@@ -635,8 +641,9 @@ window.fetch = function(url, opts){
     var rows = events.filter(function (e) { return e && e.type !== "enter"; });
     var views = rows.length;
     var head = '<header class="s-head">' +
-      '<h2 class="s-title">' + fmtDateHtml(s.firstTs) + ' 접속 · <span class="s-views"><span class="num">' + views + '</span>개 열람</span></h2>' +
-      '<span class="ref-badge ' + esc(meta.cls) + '">' + esc(meta.name) + (meta.q ? ' <i>' + esc(meta.q) + '</i>' : '') + '</span>' +
+      '<div class="s-meta"><span class="ref-badge ' + esc(meta.cls) + '">' + esc(meta.name) + (meta.q ? ' <i>' + esc(meta.q) + '</i>' : '') + '</span>' +
+      '<span class="s-views"><span class="num">' + views + '</span>개 열람</span></div>' +
+      '<h2 class="s-title">' + fmtDateHtml(s.firstTs) + ' 접속</h2>' +
       '</header>';
     var body;
     if (!rows.length) {
@@ -670,16 +677,9 @@ window.fetch = function(url, opts){
     $("stat-last").innerHTML = latest ? fmtDateHtml(latest) : "—";
   }
 
-  function renderTabsCounts(payload) {
-    var all = sessionsOf(payload, "all");
-    var counts = { all: all.length, mh: 0, "917": 0, "0917": 0, jr: 0 };
-    all.forEach(function (s) { if (counts[s.ref] != null) counts[s.ref] += 1; });
+  function renderTabsActive() {
     document.querySelectorAll(".tab").forEach(function (btn) {
-      var ref = btn.getAttribute("data-ref");
-      var n = counts[ref] || 0;
-      var el = btn.querySelector(".tab-n");
-      if (el) el.textContent = n > 0 ? String(n) : "";
-      var active = ref === state.ref;
+      var active = btn.getAttribute("data-ref") === state.ref;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
@@ -710,13 +710,13 @@ window.fetch = function(url, opts){
         '<p class="notice-text">' + esc(errorCopy(payload.error)) + '</p>' +
         '<button class="retry" type="button" data-action="retry">다시 불러오기</button>' +
         '</div>';
-      renderTabsCounts(payload);
+      renderTabsActive();
       return;
     }
 
     var allSessions = sessionsOf(payload, "all");
     var list = sessionsOf(payload, state.ref);
-    renderTabsCounts(payload);
+    renderTabsActive();
     renderSummary(payload, state.ref);
 
     if (!allSessions.length) {
