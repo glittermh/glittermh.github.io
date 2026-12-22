@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>민희 열람 기록</title>
+<style>
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dmsans-italic-700-latin.woff") format("woff");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #FFF8FA;
+  --card: #FFFFFF;
+  --soft: #FFEFF4;
+  --text: #2A1D24;
+  --sub: #765B67;
+  --mute: #836470;
+  --line: rgba(242, 125, 169, 0.20);
+  --accent: #F27DA9;
+  --accent-strong: #C2416F;
+  --accent-soft: #FFE8F0;
+  --shadow: 0 6px 24px rgba(242, 125, 169, 0.10);
+  --b-mh-bg: #FFE1EC; --b-mh-fg: #A32E5F;
+  --b-917-bg: #ECE8FF; --b-917-fg: #5746B0;
+  --b-0917-bg: #FFF0DC; --b-0917-fg: #8C5716;
+  --tab-on-bg: #F27DA9; --tab-on-fg: #3B1626;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181115;
+    --card: #23191F;
+    --soft: #2F2129;
+    --text: #FFF5F8;
+    --sub: #D6B8C4;
+    --mute: #B79AA7;
+    --line: rgba(255, 255, 255, 0.10);
+    --accent: #F79AC0;
+    --accent-strong: #F79AC0;
+    --accent-soft: rgba(247, 154, 192, 0.16);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --b-mh-bg: rgba(247, 154, 192, 0.18); --b-mh-fg: #FFC2D8;
+    --b-917-bg: rgba(150, 135, 255, 0.18); --b-917-fg: #C9C0FF;
+    --b-0917-bg: rgba(255, 190, 110, 0.16); --b-0917-fg: #FFD9AA;
+    --tab-on-bg: #F79AC0; --tab-on-fg: #2A101B;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 18px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+.num {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 헤더 ---------- */
+.hero { padding: 4px 2px 12px; }
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.brand {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent-strong);
+  font-size: 1.06em;
+  margin-right: 2px;
+}
+
+.hero-sub {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.refresh {
+  flex-shrink: 0;
+  appearance: none;
+  border: 0;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+
+.refresh:active { transform: scale(0.96); }
+.refresh[disabled] { opacity: 0.55; cursor: default; }
+.refresh.is-busy::after {
+  content: "…";
+}
+
+/* ---------- 탭 ---------- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  margin: 0 -2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 0 0 auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--sub);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background-color 140ms ease-out, color 140ms ease-out;
+}
+.tab:active { transform: scale(0.96); }
+.tab .q {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.tab .tab-n {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+.tab .tab-n:empty { display: none; }
+.tab.active {
+  background: var(--tab-on-bg);
+  border-color: transparent;
+  color: var(--tab-on-fg);
+  font-weight: 800;
+}
+
+/* ---------- 요약 ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 14px 11px;
+  min-width: 0;
+}
+
+.stat-last { grid-column: 1 / -1; }
+
+.stat-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-bottom: 3px;
+}
+
+.stat-val {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stat-val .big {
+  font-size: 27px;
+  line-height: 1.05;
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+}
+
+.stat-val .unit { font-size: 12.5px; color: var(--sub); font-weight: 600; }
+
+.stat-when { font-size: 14px; flex-wrap: wrap; }
+
+/* ---------- 세션 카드 ---------- */
+.sessions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 680px) {
+  .sessions { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); align-items: start; }
+}
+
+.session {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px 15px 10px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.s-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.s-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.s-title .s-views { font-weight: 700; }
+
+.ref-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.ref-badge i {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11px;
+}
+.b-mh { background: var(--b-mh-bg); color: var(--b-mh-fg); }
+.b-917 { background: var(--b-917-bg); color: var(--b-917-fg); }
+.b-0917 { background: var(--b-0917-bg); color: var(--b-0917-fg); }
+
+.ev-list {
+  list-style: none;
+  margin: 9px 0 0;
+  padding: 0;
+}
+
+.ev {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.ev-t {
+  font-size: 11.5px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.ev-body { min-width: 0; }
+.ev-name { font-weight: 600; }
+.ev-label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.s-none {
+  margin: 8px 0 2px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+/* ---------- 빈 상태 · 오류 ---------- */
+.notice {
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.notice-title { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+.notice-text { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.6; }
+.notice .retry {
+  margin-top: 14px;
+  appearance: none;
+  border: 0;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--tab-on-fg);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.notice .retry:active { transform: scale(0.97); }
+
+/* ---------- 전용 링크 ---------- */
+.links {
+  margin-top: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px 15px 10px;
+}
+
+.links-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sub);
+}
+
+.link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 7px 0;
+}
+
+.link-row .ref-badge { justify-self: start; }
+
+.link-url {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.mini-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--sub);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.mini-btn:active { transform: scale(0.96); }
+
+.foot {
+  margin: 16px 2px 0;
+  font-size: 11.5px;
+  color: var(--mute);
+  text-align: center;
+}
+</style>
+<script>
+window.initialData = {"byRef": {"0917": 7, "917": 5, "all": 20, "mh": 8}, "ok": true, "sessions": [{"count": 7, "events": [{"path": "tab/home", "ts": "2026-12-22T01:09:40.368Z", "type": "event"}, {"path": "enter", "ts": "2026-12-22T01:09:40.413Z", "type": "enter"}, {"path": "tab/calendar", "ts": "2026-12-22T01:09:40.478Z", "type": "event"}, {"path": "click/like/p:tw_1", "ts": "2026-12-22T01:09:40.496Z", "type": "event"}, {"label": "오늘 민희 너무 예뽀", "path": "photo/tw-photos_12345", "ts": "2026-12-22T01:09:40.546Z", "type": "event"}, {"path": "click/timeline/photo", "ts": "2026-12-22T01:09:40.549Z", "type": "event"}, {"path": "click/hero/계정+", "ts": "2026-12-22T01:09:40.715Z", "type": "event"}], "firstTs": "2026-12-22T01:09:40.368Z", "lastTs": "2026-12-22T01:09:40.715Z", "ref": "0917", "views": 6}, {"count": 5, "events": [{"path": "enter", "ts": "2026-12-22T01:09:40.214Z", "type": "enter"}, {"label": "My Universe", "path": "sg/sg2025", "ts": "2026-12-22T01:09:40.235Z", "type": "event"}, {"path": "tab/videos", "ts": "2026-12-22T01:09:40.266Z", "type": "event"}, {"path": "tab/photos", "ts": "2026-12-22T01:09:40.321Z", "type": "event"}, {"path": "tab/home", "ts": "2026-12-22T01:09:40.335Z", "type": "event"}], "firstTs": "2026-12-22T01:09:40.214Z", "lastTs": "2026-12-22T01:09:40.335Z", "ref": "917", "views": 4}, {"count": 8, "events": [{"label": "9회말 17아웃", "path": "photobook/2026", "ts": "2026-12-22T01:09:39.942Z", "type": "event"}, {"path": "tab/project", "ts": "2026-12-22T01:09:39.947Z", "type": "event"}, {"path": "tab/calendar", "ts": "2026-12-22T01:09:39.948Z", "type": "event"}, {"path": "tab/project/cafe", "ts": "2026-12-22T01:09:39.961Z", "type": "event"}, {"path": "enter", "ts": "2026-12-22T01:09:39.961Z", "type": "enter"}, {"path": "tab/photos", "ts": "2026-12-22T01:09:39.968Z", "type": "event"}, {"label": "9회말17아웃", "path": "photo/2129142143289577860_1", "ts": "2026-12-22T01:09:39.969Z", "type": "event"}, {"path": "tab/photos/twitter", "ts": "2026-12-22T01:09:40.072Z", "type": "event"}], "firstTs": "2026-12-22T01:09:39.942Z", "lastTs": "2026-12-22T01:09:40.072Z", "ref": "mh", "views": 7}], "totalAll": 20};
+var __origFetch = window.fetch ? window.fetch.bind(window) : null;
+window.fetch = function(url, opts){
+  if (String(url).indexOf("api/") === 0) {
+    return Promise.resolve(new Response(JSON.stringify(window.initialData), {status: 200, headers: {"Content-Type": "application/json"}}));
+  }
+  return __origFetch ? __origFetch(url, opts) : Promise.reject(new Error("no fetch"));
+};
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-row">
+      <h1><span class="brand">Glitter</span> 민희 열람 기록</h1>
+      <button id="refresh" class="refresh" type="button" aria-label="새로고침">새로고침</button>
+    </div>
+    <p class="hero-sub">?mh · ?917 · ?0917 링크로 들어온 사람들이 본 것을 한국 시간으로 보여 줘요</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="전용 링크별 보기">
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-ref="all">전체 <span class="tab-n" data-n="all"></span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="mh">민희 <span class="q">?mh</span> <span class="tab-n" data-n="mh"></span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="917">가족 <span class="q">?917</span> <span class="tab-n" data-n="917"></span></button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-ref="0917">원래 <span class="q">?0917</span> <span class="tab-n" data-n="0917"></span></button>
+  </nav>
+
+  <section class="summary" aria-label="요약">
+    <div class="stat">
+      <span class="stat-label">방문 세션</span>
+      <span class="stat-val"><span class="num big" id="stat-sessions">0</span><span class="unit">번</span></span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">열람 항목</span>
+      <span class="stat-val"><span class="num big" id="stat-views">0</span><span class="unit">개</span></span>
+    </div>
+    <div class="stat stat-last">
+      <span class="stat-label">최근 방문</span>
+      <span class="stat-val stat-when" id="stat-last">—</span>
+    </div>
+  </section>
+
+  <div id="sessions" class="sessions" aria-live="polite"></div>
+  <div id="notice"></div>
+
+  <section class="links" aria-label="전용 링크">
+    <h2 class="links-title">전용 링크</h2>
+    <div class="link-row">
+      <span class="ref-badge b-mh">민희 <i>?mh</i></span>
+      <a class="mini-btn" href="https://glittermh.com/?mh" target="_blank" rel="noopener">열기</a>
+      <p class="link-url">https://glittermh.com/?mh</p>
+    </div>
+    <div class="link-row">
+      <span class="ref-badge b-917">가족 <i>?917</i></span>
+      <a class="mini-btn" href="https://glittermh.com/?917" target="_blank" rel="noopener">열기</a>
+      <p class="link-url">https://glittermh.com/?917</p>
+    </div>
+    <div class="link-row">
+      <span class="ref-badge b-0917">원래 <i>?0917</i></span>
+      <a class="mini-btn" href="https://glittermh.com/?0917" target="_blank" rel="noopener">열기</a>
+      <p class="link-url">https://glittermh.com/?0917</p>
+    </div>
+  </section>
+
+  <p class="foot">최근 1,000건까지 쌓여요 · 모두 한국 시간(KST) · 새 기록은 잠시 뒤에 보여요</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var REF_META = {
+    "mh": { name: "민희", q: "?mh", cls: "b-mh" },
+    "917": { name: "가족", q: "?917", cls: "b-917" },
+    "0917": { name: "원래", q: "?0917", cls: "b-0917" }
+  };
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  var state = { payload: null, ref: "all", loading: false, loadingFirst: false };
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ---------- 한국 시간(KST) ---------- */
+  function kst(iso) {
+    var t = Date.parse(iso);
+    if (!isFinite(t)) return null;
+    var d = new Date(t + 9 * 3600 * 1000);
+    return {
+      y: d.getUTCFullYear(),
+      m: d.getUTCMonth() + 1,
+      d: d.getUTCDate(),
+      wd: d.getUTCDay(),
+      h: d.getUTCHours(),
+      mi: d.getUTCMinutes()
+    };
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function fmtDateHtml(iso) {
+    var p = kst(iso);
+    if (!p) return esc(iso || "");
+    var ap = p.h < 12 ? "오전" : "오후";
+    var h12 = p.h % 12 || 12;
+    return '<span class="num">' + p.m + '</span>월 <span class="num">' + p.d + '</span>일(' + WD[p.wd] + ') ' +
+      ap + ' <span class="num">' + h12 + ":" + pad2(p.mi) + "</span>";
+  }
+
+  function fmtTimeHtml(iso) {
+    var p = kst(iso);
+    if (!p) return "";
+    var ap = p.h < 12 ? "오전" : "오후";
+    var h12 = p.h % 12 || 12;
+    return ap + ' <span class="num">' + h12 + ":" + pad2(p.mi) + "</span>";
+  }
+
+  /* ---------- 경로 → 한글 이름 ---------- */
+  var PATH_MAP = {
+    "tab/home": "홈",
+    "tab/videos": "영상",
+    "tab/videos/youtube": "유튜브 영상",
+    "tab/videos/twitter": "트위터 영상",
+    "tab/photos": "사진",
+    "tab/photos/twitter": "트위터 사진",
+    "tab/photos/photobook": "포토북",
+    "tab/photos/sg": "시즌그리팅",
+    "tab/project": "프로젝트",
+    "tab/project/sg": "프로젝트 · 시즌그리팅",
+    "tab/project/goods": "프로젝트 · 굿즈",
+    "tab/project/cafe": "프로젝트 · 생일카페",
+    "tab/project/etc": "프로젝트 · etc",
+    "tab/calendar": "달력"
+  };
+
+  function describeEvent(ev) {
+    var path = String(ev && ev.path || "");
+    var label = ev && ev.label ? String(ev.label) : "";
+    if (PATH_MAP[path]) return { name: PATH_MAP[path], label: "" };
+    var m;
+    if ((m = /^photobook\/(\d{4})$/.exec(path))) return { name: m[1] + " 포토북", label: label };
+    if ((m = /^sg\/(\d{4})$/.exec(path))) return { name: m[1] + " 시즌그리팅", label: label };
+    if ((m = /^minibook\/(\d{4})$/.exec(path))) return { name: m[1] + " 미니북", label: label };
+    if (path.indexOf("photo/") === 0) return { name: "사진 보기", label: label };
+
+    if (path === "click/like/" || path.indexOf("click/like/") === 0) return { name: "좋아요 누름", label: "" };
+    if (path === "click/comment/home") return { name: "방명록 열어 봄", label: "" };
+    if (path.indexOf("click/comment/") === 0) return { name: "댓글 창 열어 봄", label: "" };
+    if (path.indexOf("click/home/otd/") === 0) return { name: "홈 · 오늘의 추억", label: "" };
+    if (path === "click/home/now-more") return { name: "홈 · 진행 중 더 보기", label: "" };
+    if (path === "click/home/now-poster") return { name: "홈 · 진행 중 포스터", label: "" };
+    if (path === "click/home/more-videos") return { name: "홈 · 영상 더 보기", label: "" };
+    if (path.indexOf("click/home/") === 0) return { name: "홈에서 둘러보기", label: "" };
+    if (path === "click/hero/share") return { name: "공유 버튼", label: "" };
+    if (path === "click/hero/switch") return { name: "계정 전환", label: "" };
+    if (path === "click/hero/계정+") return { name: "계정 더 보기", label: "" };
+    if (path.indexOf("click/hero/") === 0) return { name: "프로필에서 둘러보기", label: "" };
+    if (path === "click/share/x") return { name: "X로 공유", label: "" };
+    if (path === "click/share/copy-link") return { name: "링크 복사", label: "" };
+    if (path === "click/share/native") return { name: "공유 시트 열기", label: "" };
+    if (path === "click/accounts/open") return { name: "계정 목록 열기", label: "" };
+    if (path.indexOf("click/account/") === 0) return { name: "계정으로 이동", label: "" };
+    if (path === "click/install-app") return { name: "홈 화면에 추가 누름", label: "" };
+    if (path === "click/install-app/installed") return { name: "홈 화면에 추가함", label: "" };
+    if (path === "click/timeline/photo" || path === "click/calendar/photo") return { name: "달력 · 사진 보기", label: "" };
+    if (path === "click/timeline/video" || path === "click/calendar/video") return { name: "달력 · 영상 보기", label: "" };
+    if (path === "click/calendar/copy-link") return { name: "달력 · 날짜 링크 복사", label: "" };
+    if (path.indexOf("click/timeline/") === 0 || path.indexOf("click/calendar/") === 0) return { name: "달력에서 둘러보기", label: "" };
+    if (path.indexOf("click/youtube/sort/") === 0) return { name: "유튜브 정렬", label: "" };
+    if (path.indexOf("click/twvideo/") === 0) return { name: "트위터 영상 필터", label: "" };
+    if (path.indexOf("click/video/") === 0) return { name: "영상 보기", label: "" };
+    if (path === "click/sg/2027-form") return { name: "2027 시즌그리팅 신청서", label: "" };
+    if (path.indexOf("click/") === 0) return { name: path.slice(6), label: "" };
+    return { name: path, label: label };
+  }
+
+  /* ---------- 그리기 ---------- */
+  function sessionsOf(payload, ref) {
+    var list = payload && Array.isArray(payload.sessions) ? payload.sessions : [];
+    if (ref === "all") return list;
+    return list.filter(function (s) { return s && s.ref === ref; });
+  }
+
+  function renderSession(s) {
+    var meta = REF_META[s.ref] || { name: s.ref, q: "", cls: "" };
+    var events = Array.isArray(s.events) ? s.events : [];
+    var rows = events.filter(function (e) { return e && e.type !== "enter"; });
+    var views = rows.length;
+    var head = '<header class="s-head">' +
+      '<h2 class="s-title">' + fmtDateHtml(s.firstTs) + ' 접속 · <span class="s-views"><span class="num">' + views + '</span>개 열람</span></h2>' +
+      '<span class="ref-badge ' + esc(meta.cls) + '">' + esc(meta.name) + (meta.q ? ' <i>' + esc(meta.q) + '</i>' : '') + '</span>' +
+      '</header>';
+    var body;
+    if (!rows.length) {
+      body = '<p class="s-none">들어왔지만 아직 아무것도 누르지 않았어요</p>';
+    } else {
+      body = '<ol class="ev-list">' + rows.map(function (ev) {
+        var d = describeEvent(ev);
+        return '<li class="ev"><span class="ev-t">' + fmtTimeHtml(ev.ts) + '</span>' +
+          '<span class="ev-body"><span class="ev-name">' + esc(d.name) + '</span>' +
+          (d.label ? '<span class="ev-label">' + esc(d.label) + '</span>' : '') +
+          '</span></li>';
+      }).join("") + '</ol>';
+    }
+    return '<article class="session">' + head + body + '</article>';
+  }
+
+  function renderSummary(payload, ref) {
+    var list = sessionsOf(payload, ref);
+    var views = 0;
+    var latest = "";
+    list.forEach(function (s) {
+      views += Number(s.views) || 0;
+      if (s.lastTs && (!latest || s.lastTs > latest)) latest = s.lastTs;
+      (s.events || []).forEach(function (e) {
+        if (e && e.ts && (!latest || e.ts > latest) && e.type !== "enter") latest = e.ts;
+      });
+      if (s.firstTs && (!latest || s.firstTs > latest)) latest = s.firstTs;
+    });
+    $("stat-sessions").textContent = String(list.length);
+    $("stat-views").textContent = views.toLocaleString("ko-KR");
+    $("stat-last").innerHTML = latest ? fmtDateHtml(latest) : "—";
+  }
+
+  function renderTabsCounts(payload) {
+    var all = sessionsOf(payload, "all");
+    var counts = { all: all.length, mh: 0, "917": 0, "0917": 0 };
+    all.forEach(function (s) { if (counts[s.ref] != null) counts[s.ref] += 1; });
+    document.querySelectorAll(".tab").forEach(function (btn) {
+      var ref = btn.getAttribute("data-ref");
+      var n = counts[ref] || 0;
+      var el = btn.querySelector(".tab-n");
+      if (el) el.textContent = n > 0 ? String(n) : "";
+      var active = ref === state.ref;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  function errorCopy(code) {
+    if (code === "unauthorized") return "관리자 비밀번호가 맞지 않아 기록을 열 수 없어요.";
+    if (code === "missing_pass") return "미니앱 백엔드에 관리자 비밀번호가 연결되어 있지 않아요. 피클에게 알려 주세요.";
+    if (code === "timeout" || code === "network") return "기록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.";
+    return "기록을 불러오지 못했어요. 잠시 후 새로고침해 주세요.";
+  }
+
+  function render() {
+    var payload = state.payload;
+    var sessionsEl = $("sessions");
+    var noticeEl = $("notice");
+
+    if (!payload) {
+      sessionsEl.innerHTML = "";
+      noticeEl.innerHTML = '<div class="notice"><p class="notice-text">기록을 불러오는 중…</p></div>';
+      return;
+    }
+
+    if (payload.ok === false) {
+      sessionsEl.innerHTML = "";
+      noticeEl.innerHTML = '<div class="notice">' +
+        '<p class="notice-title">잠깐 문제가 생겼어요</p>' +
+        '<p class="notice-text">' + esc(errorCopy(payload.error)) + '</p>' +
+        '<button class="retry" type="button" data-action="retry">다시 불러오기</button>' +
+        '</div>';
+      renderTabsCounts(payload);
+      return;
+    }
+
+    var allSessions = sessionsOf(payload, "all");
+    var list = sessionsOf(payload, state.ref);
+    renderTabsCounts(payload);
+    renderSummary(payload, state.ref);
+
+    if (!allSessions.length) {
+      sessionsEl.innerHTML = "";
+      noticeEl.innerHTML = '<div class="notice">' +
+        '<p class="notice-title">아직 새 기록이 없어요!</p>' +
+        '<p class="notice-text">지금부터 <b>?mh</b> · <b>?917</b> · <b>?0917</b>로 들어오면<br>여기에 몇 시 몇 분, 어떤 순서로 봤는지 자동으로 쌓여요 💗</p>' +
+        '</div>';
+      return;
+    }
+
+    if (!list.length) {
+      sessionsEl.innerHTML = "";
+      noticeEl.innerHTML = '<div class="notice"><p class="notice-text">이 링크로 들어온 기록은 아직 없어요.</p></div>';
+      return;
+    }
+
+    noticeEl.innerHTML = "";
+    sessionsEl.innerHTML = list.map(renderSession).join("");
+  }
+
+  /* ---------- 데이터 ---------- */
+  function applyPayload(payload) {
+    if (!payload || typeof payload !== "object") payload = { ok: false, error: "upstream" };
+    state.payload = payload;
+    render();
+  }
+
+  function setBusy(busy) {
+    state.loading = busy;
+    var btn = $("refresh");
+    btn.disabled = busy;
+    btn.classList.toggle("is-busy", busy);
+    btn.textContent = busy ? "불러오는 중" : "새로고침";
+  }
+
+  function fetchVisits() {
+    if (state.loading) return;
+    setBusy(true);
+    var url = "api/visits?t=" + Date.now();
+    fetch(url, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (data) { applyPayload(data); })
+      .catch(function () {
+        if (!state.payload || state.payload.ok === false) applyPayload({ ok: false, error: "network" });
+      })
+      .then(function () { setBusy(false); });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    $("refresh").addEventListener("click", fetchVisits);
+
+    $("tabs").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".tab") : null;
+      if (!btn) return;
+      var ref = btn.getAttribute("data-ref");
+      if (!ref || ref === state.ref) return;
+      state.ref = ref;
+      try { sessionStorage.setItem("glitter_vip_log_ref", ref); } catch (err) {}
+      render();
+    });
+
+    document.addEventListener("click", function (e) {
+      var retry = e.target.closest ? e.target.closest("[data-action='retry']") : null;
+      if (retry) fetchVisits();
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && state.payload) fetchVisits();
+    });
+  }
+
+  function init() {
+    try {
+      var saved = sessionStorage.getItem("glitter_vip_log_ref");
+      if (saved === "all" || saved === "mh" || saved === "917" || saved === "0917") state.ref = saved;
+    } catch (e) {}
+    bind();
+    if (window.initialData && typeof window.initialData === "object") {
+      applyPayload(window.initialData);
+    } else {
+      render();
+      fetch("api/load", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (data) { applyPayload(data); })
+        .catch(function () { applyPayload({ ok: false, error: "network" }); });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
