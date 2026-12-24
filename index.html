@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="Glitter">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@1,600;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;0,800;1,600;1,700&display=swap">
 <script>
 (function() {
   var qs = location.search || "";
@@ -5289,8 +5289,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   font-size: 9px;
 }
 .px-spark { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; }
-.px-puppy { display: inline-flex; width: 30px; height: 26px; flex: 0 0 auto; }
-.px-spark svg, .px-puppy svg { display: block; width: 100%; height: 100%; }
+.px-spark svg { display: block; width: 100%; height: 100%; }
 .hero-handle {
   margin: 3px 0 0;
   font-family: "DM Sans", Pretendard, sans-serif;
@@ -5586,6 +5585,284 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   color: var(--px-rose);
 }
 
+/* ------------------------------------------------------------
+   Glitter · v5.1 — 팝업·글꼴·버튼 마감 (2026-12-25)
+   아카이브 전환/계정 팝업 v5 규격 통일, 산세리프 통일,
+   「자세히 →」 각진 코너, 히어로·버튼 줄 가볍게 정리.
+   ------------------------------------------------------------ */
+/* 글꼴 — 세리프 잔여 0: 전역·주요 제목 모두 DM Sans 산세리프 스택 */
+html, body, button, input, select, textarea {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+.hero-code, .hero-handle, .hero-sub,
+.home-now-title, .home-now-badge, .home-now-period, .home-now-status,
+.vid-title, .vid-sub, .vid-date, .vid-meta, .vid-ch,
+.home-sec-title, .sec-title, .tab-btn, .pill-link, .home-now-more, .home-more-btn,
+.acc-sheet-head h3, .acc-close, .acc-tile-name, .acc-tile-id,
+.switch-name, .switch-sub, .switch-badge {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+/* 히어로 — 더 넉넉하고 가벼운 상단 여백 */
+.hero { padding: 20px 2px 0; }
+.hero-top { gap: 13px; }
+.hero-code { font-size: 9.5px; letter-spacing: 0.15em; }
+.hero-title { gap: 6px; }
+.hero-handle { margin-top: 4px; font-size: 11.5px; font-weight: 600; }
+.hero-sub { margin-top: 2px; font-size: 11.5px; color: #9A7C8A; }
+.hero-switch-caret {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-rose);
+  font-size: 8px;
+  line-height: 1;
+}
+.hero-divider { margin-top: 18px; }
+.hero-pills { gap: 6px; margin-top: 16px; }
+.hero-pills .pill-link {
+  min-height: 34px;
+  padding: 0 8px;
+  gap: 0;
+  border: 1px solid var(--px-line);
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #8A6C7A;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.hero-pills .pill-link.primary {
+  background: #FFF4F7;
+  border-color: var(--px-pink);
+  color: var(--px-rose);
+  font-weight: 700;
+}
+/* 무거운 ■ 네모 점 제거 */
+.pill-link .pill-dot { display: none; }
+
+/* 아카이브 전환 팝업 — v5 규격(1px #E8CBD4 · 3px 코너 · 2px 오프셋 그림자) */
+#switch-modal { align-items: flex-start; padding: 92px 14px 16px; }
+#switch-modal .sheet, #accounts-modal .sheet {
+  padding: 22px 18px 22px;
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow), 0 14px 34px rgba(59, 43, 51, 0.16);
+}
+.acc-sheet-head { margin-bottom: 14px; }
+.acc-sheet-head h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--px-ink); }
+.acc-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFF4F7;
+  color: var(--px-rose);
+  font-size: 17px;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.switch-list { gap: 10px; }
+.switch-item {
+  padding: 12px 13px;
+  gap: 12px;
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFF4F7;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.switch-item.current { border-color: var(--px-pink); background: #FFF4F7; }
+.switch-item.sky {
+  border-color: #C7E0FA;
+  background: #EFF7FF;
+  box-shadow: 2px 2px 0 #DCEAF9;
+  color: #1F2B37;
+}
+.switch-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+  overflow: hidden;
+}
+.switch-item.sky .switch-avatar { border-color: #C7E0FA; box-shadow: 2px 2px 0 #DCEAF9; }
+.switch-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.switch-name { font-size: 15px; font-weight: 800; }
+.switch-sub { font-size: 11.5px; color: var(--text-sub); }
+.switch-item.sky .switch-sub { color: #55708A; }
+.switch-badge { font-size: 11px; font-weight: 700; }
+
+/* 계정 팝업 — 히어로 버튼 줄(Twitter·YouTube·Spin·계정 +)을 덮는 높이에 띄운다 */
+#accounts-modal { align-items: flex-start; padding-top: 128px; }
+.acc-grid-3 { gap: 8px; }
+.acc-tile {
+  gap: 5px;
+  padding: 12px 4px 10px;
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFF4F7;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.acc-tile:hover { border-color: var(--px-pink); }
+.acc-tile:active { transform: scale(0.98); }
+.acc-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-rose);
+}
+.acc-ico svg { width: 17px; height: 17px; }
+.acc-tile-name { font-size: 12px; font-weight: 800; color: var(--px-ink); }
+.acc-tile-id { font-size: 9.5px; font-weight: 600; color: var(--text-sub); letter-spacing: -0.01em; white-space: nowrap; }
+.acc-tile-id.sub { color: var(--px-rose); }
+
+/* 「자세히 →」도 「예약 폼 ↗」와 같은 각진 3px 픽셀 코너로 통일 */
+.home-now-actions .pill-link, .home-now-more {
+  border-radius: 3px;
+  border: 1px solid var(--px-pink);
+  min-height: 40px;
+  padding: 0 16px;
+  font-weight: 800;
+}
+.home-now-more {
+  background: #FFFFFF;
+  color: var(--px-rose);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+
+/* ------------------------------------------------------------
+   Glitter · v5.1b — 남은 둥근 알약 버튼·토글을 각진 픽셀 코너로
+   (포토북 뷰어 · 사진 라이트박스 · 캘린더 · 관리자 바 등)
+   의도적 원형(아바타·점·슬라이더 노브)만 남긴다.
+   ------------------------------------------------------------ */
+/* 포토북 뷰어 상단 */
+.pb-viewer-top { padding: 10px 12px; border-bottom: 1px solid var(--px-line); }
+.pb-back-btn {
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFF4F7;
+  color: var(--px-ink);
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.pb-v-year { font-family: "DM Sans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--px-rose); }
+.pb-v-title { color: var(--px-ink); }
+.pb-mode-seg {
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFF4F7;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.pb-mode-seg button { border-radius: 2px; color: var(--text-sub); }
+.pb-mode-seg button[aria-pressed="true"] { background: var(--px-pink); color: var(--px-ink); }
+.pb-zoom-close { border-radius: 3px; }
+.pb-nav { border-radius: 3px; }
+/* 포토북 뷰어 하단 */
+.pb-bottom { border-top: 1px solid var(--px-line); background: #FFFFFF; }
+.pb-indicator { font-family: "DM Sans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--px-ink); }
+.pb-slider { background: #F7DCE5; accent-color: var(--px-pink); }
+.pb-slider::-webkit-slider-thumb { background: var(--px-pink); border: 3px solid #FFFFFF; box-shadow: 0 2px 8px rgba(217, 108, 144, 0.35); }
+.pb-slider::-moz-range-thumb { background: var(--px-pink); border: 3px solid #FFFFFF; }
+.pb-jump input {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFF4F7;
+  color: var(--px-ink);
+  font-family: "DM Sans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+.pb-jump input:focus { border-color: var(--px-pink); background: #FFFFFF; outline: none; }
+.pb-jump button {
+  border-radius: 3px;
+  border: 1px solid var(--px-pink);
+  background: var(--px-pink);
+  color: var(--px-ink);
+  font-weight: 800;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+/* 그 외 남은 알약 모양 버튼·토글 */
+.scroll-top-btn,
+.edit-toggle-btn, .prompt-link,
+.tw-viewer-close, .tw-viewer-nav, .twvid-play {
+  border-radius: 3px;
+}
+.scroll-top-btn { border: 1px solid var(--px-line); background: #FFFFFF; color: var(--px-rose); box-shadow: 2px 2px 0 var(--px-shadow); }
+.edit-toggle-btn, .prompt-link { border-color: var(--px-line); color: var(--text-sub); }
+.edit-toggle-btn.on { background: #FFF4F7; color: var(--px-rose); border-color: var(--px-pink); }
+.tl-search-clear { border-radius: 2px; border-color: var(--px-line); background: #FFF4F7; color: var(--text-sub); }
+.tl-cal-title { border-radius: 2px; }
+.tl-cal-title:hover, .tl-cal-title[aria-expanded="true"] { background: #FFF4F7; }
+.tl-day-copy-btn { border-radius: 2px; border-color: var(--px-line); background: #FFFFFF; color: var(--px-rose); }
+.tl-tweet-btns .tl-tweet-link, .tl-tweet-btns .comment-pill { border-radius: 2px; border-color: var(--px-pink); background: #FFF4F7; color: var(--px-rose); }
+.tw-viewer-src { border-radius: 2px; }
+.twvid-dur { border-radius: 2px; }
+.admin-bar-exit, .admin-bar-stats, .admin-bar-comments { border-radius: 2px; }
+.admin-cmts-pin, .admin-cmts-go, .admin-cmts-del { border-radius: 2px; }
+.admin-toast { border-radius: 3px; }
+/* 작은 태그·라벨도 각진 미세 코너로 */
+.home-now-status, .home-otd-badge, .goods-year, .cafe-poster-tag,
+.tl-day-tag, .twvid-dur, .tl-hot-rank, .admin-stats-gap-rank, .admin-cmts-badge {
+  border-radius: 2px;
+}
+/* 썸네일 프레임도 v5 코너로 */
+.home-now-thumb, .home-otd-thumb, .cafe-poster, .etc-shot, .tl-photo, .photo-frame, .tw-viewer-wrap img { border-radius: 3px; }
+
+/* ------------------------------------------------------------
+   Glitter · v5.1c — 트위터 영상 카드 메타 순서
+   상단: 태그(왼쪽) · 날짜(오른쪽) → 중간: 제목 → 맨 아래 액션 줄
+   [♡ 0] [💬] …… [트윗 ↗]  (margin-top:auto로 2열 카드 액션 줄 일직선)
+   ------------------------------------------------------------ */
+.twvid-grid, .tl-twvid-grid { align-items: stretch; }
+.twvid-body { flex: 1; padding: 10px 10px 10px; gap: 6px; }
+.twvid-meta { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 4px; row-gap: 0; }
+.twvid-meta .twvid-date { margin-left: auto; }
+.twvid-text { margin-top: 1px; font-size: 12.5px; font-weight: 600; color: var(--px-ink); }
+.twvid-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #F4E4EA;
+}
+.twvid-actions .twvid-meta-right { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.twvid-actions .twvid-link { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--px-rose); text-decoration: none; white-space: nowrap; }
+/* YouTube 영상 카드도 같은 메타 순서 (태그·날짜 → 제목 → 액션 줄) */
+.vid-card .vid-body { flex: 1; }
+.vid-body .vid-meta { flex-wrap: nowrap; }
+.vid-body .vid-meta .vid-date { margin-left: auto; }
+.vid-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #F4E4EA;
+}
+.vid-actions .twvid-meta-right { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.vid-actions .vid-ext { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--px-rose); white-space: nowrap; }
+.vid-actions .like-sm { min-height: 20px; padding: 1px 6px; font-size: 9.5px; }
+.vid-actions .like-sm .like-heart { font-size: 10px; }
+.vid-actions .comment-pill { min-height: 20px; padding: 1px 5px; font-size: 9.5px; }
+.vid-actions .comment-pill .comment-ico { font-size: 10px; }
+@media (max-width: 480px) {
+  .vid-actions { gap: 4px; }
+  .vid-actions .like-sm { min-height: 19px; padding: 1px 4px; gap: 2px; }
+  .vid-actions .like-sm .like-heart { font-size: 9px; }
+  .vid-actions .comment-pill { min-height: 19px; padding: 1px 4px; gap: 2px; }
+  .vid-actions .comment-pill .comment-ico { font-size: 9px; }
+}
+
 /* 다크 모드에서도 v5는 순백 × 베이비핑크 그대로 (시안 색 고정) */
 @media (prefers-color-scheme: dark) {
   .switch-item.sky {
@@ -5601,7 +5878,6 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   .hero-title { gap: 5px; }
   .hero-title .hero-switch-btn { font-size: 23px; }
   .px-spark { width: 14px; height: 14px; }
-  .px-puppy { width: 26px; height: 23px; }
   .hero-avatar { width: 40px; height: 40px; }
   .hero-pills .pill-link { padding: 0 4px; gap: 3px; font-size: 11px; }
 }
@@ -5616,7 +5892,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       </div>
       <div class="hero-info">
         <div class="hero-code">CRAVITY MINHEE · ARCHIVE</div>
-        <h1 class="hero-title"><span class="px-spark" aria-hidden="true"><svg viewBox="0 0 11 11" width="11" height="11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#F4A5BE" d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h5v1h-5zM6 5h5v1h-5zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#FFE4EC" d="M5 5h1v1h-1z"/></svg></span><button class="hero-switch-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal">Glitter <span class="hero-switch-caret" aria-hidden="true">▾</span></button><span class="px-puppy" aria-hidden="true"><svg viewBox="0 0 16 14" width="16" height="14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#D9B7C4" d="M3 1h4v1h-4zM9 1h4v1h-4zM2 2h1v1h-1zM7 2h2v1h-2zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM7 12h2v1h-2zM11 12h1v1h-1zM4 13h3v1h-3zM9 13h3v1h-3z"/><path fill="#FFFFFF" d="M3 2h4v1h-4zM9 2h4v1h-4zM3 3h10v1h-10zM2 4h12v1h-12zM2 5h12v1h-12zM2 6h3v1h-3zM6 6h4v1h-4zM11 6h3v1h-3zM2 7h12v1h-12zM2 8h1v1h-1zM4 8h3v1h-3zM9 8h3v1h-3zM13 8h1v1h-1zM3 9h10v1h-10zM4 10h8v1h-8zM5 11h6v1h-6zM5 12h2v1h-2zM9 12h2v1h-2z"/><path fill="#3B2B33" d="M5 6h1v1h-1zM10 6h1v1h-1zM7 8h2v1h-2z"/><path fill="#F9CEDC" d="M3 8h1v1h-1zM12 8h1v1h-1z"/></svg></span></h1>
+        <h1 class="hero-title"><span class="px-spark" aria-hidden="true"><svg viewBox="0 0 11 11" width="11" height="11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#F4A5BE" d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h5v1h-5zM6 5h5v1h-5zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#FFE4EC" d="M5 5h1v1h-1z"/></svg></span><button class="hero-switch-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal">Glitter <span class="hero-switch-caret" aria-hidden="true">▾</span></button></h1>
         <p class="hero-handle">@glittermh</p>
         <p class="hero-sub">4K Fancam &amp; Photo</p>
       </div>
@@ -8938,14 +9214,27 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const key = ytLikeKey(card);
     if (!key) return null;
     const meta = card.querySelector(".vid-meta");
-    if (!meta) return key;
-    let right = meta.querySelector(".twvid-meta-right");
+    const body = card.querySelector(".vid-body");
+    if (!meta || !body) return key;
+    // 같은 메타 순서: 상단(태그·날짜) → 중간(제목·부제) → 맨 아래 액션 줄([♡][💬] …… YouTube ↗)
+    let actions = body.querySelector(".vid-actions");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "vid-actions";
+      const dateEl = meta.querySelector(".vid-date");
+      if (dateEl && dateEl.parentElement !== meta) meta.appendChild(dateEl);
+      const ext = document.createElement("span");
+      ext.className = "vid-ext";
+      ext.setAttribute("aria-hidden", "true");
+      ext.textContent = "YouTube ↗";
+      actions.appendChild(ext);
+      body.appendChild(actions);
+    }
+    let right = actions.querySelector(".twvid-meta-right");
     if (!right) {
       right = document.createElement("span");
       right.className = "twvid-meta-right";
-      const dateEl = meta.querySelector(".vid-date");
-      if (dateEl) right.appendChild(dateEl);
-      meta.appendChild(right);
+      actions.insertBefore(right, actions.firstChild);
     }
     if (!right.querySelector(".like-pill")) {
       const newLike = document.createElement("button");
@@ -9325,8 +9614,9 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     const dateEl = document.createElement("span");
     dateEl.className = "twvid-date";
     dateEl.textContent = twCalKey(entry).slice(2);
-    metaL.appendChild(dateEl);
     meta.appendChild(metaL);
+    meta.appendChild(dateEl);
+    body.appendChild(meta);
     const lnk = document.createElement("a");
     lnk.className = "twvid-link";
     lnk.href = entry.u || ("https://x.com/glitterMH/status/" + entry.id);
@@ -9334,6 +9624,8 @@ const tabBtns = document.querySelectorAll(".tab-btn");
     lnk.rel = "noopener";
     lnk.setAttribute("aria-label", "원본 트윗 보기");
     lnk.textContent = "트윗 ↗";
+    const actions = document.createElement("div");
+    actions.className = "twvid-actions";
     const vidLikeKey = (opts && opts.withLike) ? twVidLikeKey(vid) : null;
     if (vidLikeKey) {
       const right = document.createElement("span");
@@ -9351,16 +9643,14 @@ const tabBtns = document.querySelectorAll(".tab-btn");
       commentBtn.addEventListener("click", e => { e.stopPropagation(); });
       right.appendChild(likeBtn);
       right.appendChild(commentBtn);
-      right.appendChild(lnk);
-      meta.appendChild(right);
-    } else {
-      meta.appendChild(lnk);
+      actions.appendChild(right);
     }
-    body.appendChild(meta);
+    actions.appendChild(lnk);
     const p = document.createElement("p");
     p.className = "twvid-text";
     p.appendChild(document.createTextNode(stripRedundantTagPrefix(entry.t || "", twvidGetCats(entry))));
     body.appendChild(p);
+    body.appendChild(actions);
     card.appendChild(body);
     attachAdminBar(card, entry, "video");
     return card;
