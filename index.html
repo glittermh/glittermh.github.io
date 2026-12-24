@@ -5210,23 +5210,419 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   .vid-meta .comment-pill { padding: 1px 3px; gap: 1px; }
   .vid-card .vid-date { letter-spacing: -0.03em; }
 }
+
+/* ============================================================
+   Glitter · v5 — Custom Baby-Pink Pixel Editorial (2026-12-25)
+   순백 위 베이비핑크 픽셀 포인트. 기존 토큰·ID·클래스·기능은 그대로 두고,
+   색 토큰과 표면(헤더·탭·카드·버튼)만 이 블록에서 덧칠한다.
+   ============================================================ */
+:root {
+  --bg: #FFFFFF;
+  --bg-elev: #FFFFFF;
+  --bg-soft: #FFF4F7;
+  --text: #3B2B33;
+  --text-sub: #7E616E;
+  --text-mute: #A98E9B;
+  --border: #E8CBD4;
+  --accent: #D96C90;
+  --accent-soft: #FFF4F7;
+  --accent-2: #F4A5BE;
+  --accent-2-soft: #FFF4F7;
+  --shadow: none;
+  --radius: 3px;
+  --px-pink: #F4A5BE;
+  --px-rose: #D96C90;
+  --px-line: #E8CBD4;
+  --px-shadow: #F7DCE5;
+  --px-ink: #3B2B33;
+}
+
+/* 헤더 — 뷰파인더 꺾쇠·둥근 카드 박스 없이 순백 위 워드마크 */
+.hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 14px 2px 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.hero::before, .hero::after { content: none; }
+.hero-top { display: flex; align-items: center; gap: 12px; }
+.hero-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+  background: #FFF4F7;
+}
+.hero-info { min-width: 0; flex: 1; }
+.hero-code {
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  color: var(--px-rose);
+  margin-bottom: 1px;
+}
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  line-height: 1;
+}
+.hero-title .hero-switch-btn {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: -0.03em;
+  color: var(--px-ink);
+  line-height: 1.05;
+}
+.hero-switch-caret {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+  font-size: 9px;
+}
+.px-spark { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; }
+.px-puppy { display: inline-flex; width: 30px; height: 26px; flex: 0 0 auto; }
+.px-spark svg, .px-puppy svg { display: block; width: 100%; height: 100%; }
+.hero-handle {
+  margin: 3px 0 0;
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--px-rose);
+}
+.hero-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-sub); }
+.hero-actions {
+  position: static;
+  top: auto;
+  right: auto;
+  margin-left: auto;
+  align-self: flex-start;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.hero-divider {
+  height: 1px;
+  margin-top: 14px;
+  background-image: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px);
+}
+
+/* 버튼·알약 — 얇은 픽셀 아웃라인 */
+.pill-link {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.hero-pills { gap: 6px; margin-top: 14px; }
+.hero-pills .pill-link { min-height: 36px; padding: 0 8px; gap: 4px; font-size: 12px; }
+.pill-link.primary { background: var(--px-pink); color: var(--px-ink); border-color: var(--px-pink); }
+.pill-dot { width: 5px; height: 5px; border-radius: 0; opacity: 1; }
+.pill-link.primary .pill-dot { background: var(--px-ink); }
+
+/* 탭바 — 가로 1줄 + 활성 탭 2px 계단식 베이비핑크 밑줄 */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin: 4px 0 18px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.tab-btn {
+  position: relative;
+  min-height: 40px;
+  padding: 0 2px 10px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tab-btn.active {
+  background: transparent;
+  color: var(--px-ink);
+  font-weight: 800;
+}
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 4px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(var(--px-pink), var(--px-pink)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--px-pink), var(--px-pink)) 4px 2px / 18px 2px no-repeat;
+}
+
+/* 카드 — 직각에 가까운 미세 픽셀 코너 + 1px 선 + 2px 솔리드 오프셋 그림자 */
+.card, .vid-card, .home-now, .home-visual-card, .home-gb-card, .home-otd-card,
+.goods-card, .cafe-card, .photo-card, .notice-card, .pb-card, .sgc-card,
+.tl-cal-card, .tl-day, .twvid-card {
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.pb-card:hover, .sgc-card:hover { box-shadow: 3px 3px 0 var(--px-shadow); }
+.home-now { background-color: #FFF4F7; background-image: none; }
+.home-gb-card, .home-otd-card { background-color: #FFF4F7; background-image: none; }
+.notice-card.highlight { background-color: #FFF4F7; background-image: none; }
+.home-visual-card::after {
+  background: linear-gradient(to top, rgba(59, 43, 51, 0.78) 0%, rgba(59, 43, 51, 0.16) 55%, rgba(59, 43, 51, 0.04) 100%);
+}
+.home-gb-go {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+}
+
+/* 입력·칩·정렬·페이징 */
+.tl-search {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFF4F7;
+}
+.tl-search:focus { border-color: var(--px-pink); background: #FFFFFF; }
+.chip {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--text-sub);
+}
+.chip.active {
+  background: var(--px-pink);
+  border-color: var(--px-pink);
+  color: var(--px-ink);
+}
+.tw-sort-btn {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--text-sub);
+}
+.tw-sort-btn.active {
+  background: var(--px-pink);
+  border-color: var(--px-pink);
+  color: var(--px-ink);
+}
+.pager-btn {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.pager-btn.active { background: var(--px-pink); border-color: var(--px-pink); color: var(--px-ink); }
+.home-more-btn {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.btn-add {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: var(--px-pink);
+  color: var(--px-ink);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.btn-ghost { border-radius: 2px; border-color: var(--px-pink); color: var(--px-rose); }
+.btn-solid {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: var(--px-pink);
+  color: var(--px-ink);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.btn-danger { border-radius: 2px; }
+.like-pill {
+  border-radius: 2px;
+  border-color: var(--px-line);
+  background: #FFFFFF;
+}
+.like-pill.is-liked {
+  background: var(--accent-soft);
+  border-color: var(--px-pink);
+  color: var(--px-rose);
+}
+.hero-actions .like-hero { border-color: var(--px-pink); background: #FFFFFF; color: var(--px-rose); }
+.hero-actions .like-hero.is-liked { background: var(--accent-soft); border-color: var(--px-pink); }
+.share-pill {
+  border-radius: 2px;
+  border-color: var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+}
+.comment-pill {
+  border-radius: 2px;
+  border-color: var(--px-line);
+  background: #FFFFFF;
+}
+.comment-pill.has-comments {
+  background: var(--accent-soft);
+  border-color: var(--px-pink);
+  color: var(--px-rose);
+}
+.vid-ch, .tl-post-tag, .cafe-tag { border-radius: 2px; }
+.tl-tweet-link { border-radius: 2px; border-color: var(--px-pink); }
+
+/* 달력 — 선택일·오늘·월 선택도 베이비핑크 픽셀 */
+.tl-cal-picker {
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  box-shadow: 2px 2px 0 var(--px-shadow), 0 12px 32px rgba(217, 108, 144, 0.14);
+}
+.tl-cal-pick-arrow { border-radius: 2px; border-color: var(--px-pink); background: #FFFFFF; color: var(--px-rose); }
+.tl-cal-nav {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: #FFFFFF;
+  color: var(--px-rose);
+}
+.tl-cal-day,
+.tl-cal-pick-mo { border-radius: 2px; }
+.tl-cal-day.today { box-shadow: inset 0 0 0 1.5px var(--px-pink); }
+.tl-cal-day.selected { background: var(--px-pink); color: var(--px-ink); }
+.tl-cal-day.selected .dot i { background: var(--px-ink); }
+.tl-cal-pick-mo.active {
+  background: var(--px-pink);
+  border-color: var(--px-pink);
+  color: var(--px-ink);
+}
+.tl-cal-pick-mo.active .mo-dot { background: var(--px-ink); }
+
+/* 밑줄 서브탭 */
+.photo-subtabs { border-bottom: 1px dashed var(--px-line); gap: 18px; padding: 0 2px; }
+.photo-subtab.active::after { border-radius: 0; height: 2px; background: var(--px-pink); }
+
+/* 섹션 제목 — 작은 픽셀 사각 포인트 */
+.home-sec-title::before, .sec-title::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  background: var(--px-pink);
+  box-shadow: 2px -2px 0 var(--px-shadow);
+  vertical-align: 1px;
+}
+
+/* 시트·모달 */
+.sheet {
+  border-radius: 4px;
+  border: 1px solid var(--px-line);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), 4px 4px 0 var(--px-shadow);
+}
+#switch-modal .sheet, #share-modal .sheet, #comment-modal .sheet { border-radius: 4px; }
+.field input, .field select, .field textarea {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFF4F7;
+}
+.acc-tile, .switch-item, .share-target-ico { border-radius: 3px; }
+.acc-row { border-radius: 3px; border-color: var(--px-line); background: #FFF4F7; }
+.acc-close { border-radius: 2px; border-color: var(--px-line); background: #FFF4F7; color: var(--px-rose); }
+.share-item {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.comment-nick, .comment-text, .comment-pin, .comment-del-pin {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFF4F7;
+}
+.comment-submit {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  background: var(--px-pink);
+  color: var(--px-ink);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.comment-del, .comment-more {
+  border-radius: 2px;
+  border-color: var(--px-pink);
+  background: #FFF4F7;
+  color: var(--px-rose);
+}
+.admin-stats-sheet {
+  border-radius: 4px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28), 4px 4px 0 var(--px-shadow);
+}
+.admin-cmts-chip, .admin-cmts-refresh { border-radius: 2px; }
+
+/* 푸터 — 헤더와 같은 픽셀 점선 */
+.site-footer { border-top: 0; padding-top: 0; }
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 16px;
+  background-image: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px);
+}
+.install-app-btn {
+  border-radius: 2px;
+  border: 1px solid var(--px-pink);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+  color: var(--px-rose);
+}
+
+/* 다크 모드에서도 v5는 순백 × 베이비핑크 그대로 (시안 색 고정) */
+@media (prefers-color-scheme: dark) {
+  .switch-item.sky {
+    border-color: #C7E0FA;
+    background: linear-gradient(135deg, #EFF7FF, #E6F2FF);
+    color: #1F2B37;
+  }
+  .switch-item.sky .switch-sub { color: #55708A; }
+}
+
+@media (max-width: 380px) {
+  .hero-top { gap: 10px; }
+  .hero-title { gap: 5px; }
+  .hero-title .hero-switch-btn { font-size: 23px; }
+  .px-spark { width: 14px; height: 14px; }
+  .px-puppy { width: 26px; height: 23px; }
+  .hero-avatar { width: 40px; height: 40px; }
+  .hero-pills .pill-link { padding: 0 4px; gap: 3px; font-size: 11px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="hero-actions">
-      <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="home" aria-label="홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
-      <button id="home-share-btn" class="share-pill" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="공유하기">공유</button>
-    </div>
     <div class="hero-top">
       <div class="hero-avatar">
         <img src="profile.jpg?v=yt" alt="Glitter 프로필">
       </div>
       <div class="hero-info">
         <div class="hero-code">CRAVITY MINHEE · ARCHIVE</div>
-        <h1 class="hero-title"><button class="hero-switch-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal">Glitter <span class="hero-switch-caret" aria-hidden="true">▾</span></button></h1>
+        <h1 class="hero-title"><span class="px-spark" aria-hidden="true"><svg viewBox="0 0 11 11" width="11" height="11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#F4A5BE" d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h5v1h-5zM6 5h5v1h-5zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#FFE4EC" d="M5 5h1v1h-1z"/></svg></span><button class="hero-switch-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal">Glitter <span class="hero-switch-caret" aria-hidden="true">▾</span></button><span class="px-puppy" aria-hidden="true"><svg viewBox="0 0 16 14" width="16" height="14" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#D9B7C4" d="M3 1h4v1h-4zM9 1h4v1h-4zM2 2h1v1h-1zM7 2h2v1h-2zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h1v1h-1zM7 12h2v1h-2zM11 12h1v1h-1zM4 13h3v1h-3zM9 13h3v1h-3z"/><path fill="#FFFFFF" d="M3 2h4v1h-4zM9 2h4v1h-4zM3 3h10v1h-10zM2 4h12v1h-12zM2 5h12v1h-12zM2 6h3v1h-3zM6 6h4v1h-4zM11 6h3v1h-3zM2 7h12v1h-12zM2 8h1v1h-1zM4 8h3v1h-3zM9 8h3v1h-3zM13 8h1v1h-1zM3 9h10v1h-10zM4 10h8v1h-8zM5 11h6v1h-6zM5 12h2v1h-2zM9 12h2v1h-2z"/><path fill="#3B2B33" d="M5 6h1v1h-1zM10 6h1v1h-1zM7 8h2v1h-2z"/><path fill="#F9CEDC" d="M3 8h1v1h-1zM12 8h1v1h-1z"/></svg></span></h1>
+        <p class="hero-handle">@glittermh</p>
         <p class="hero-sub">4K Fancam &amp; Photo</p>
+      </div>
+      <div class="hero-actions">
+        <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="home" aria-label="홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+        <button id="home-share-btn" class="share-pill" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="공유하기">공유</button>
       </div>
     </div>
     <div class="hero-pills">
@@ -5235,6 +5631,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       <a class="pill-link" href="https://spin-spin.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Spin</a>
       <button class="pill-link pill-account" id="btn-accounts-open" type="button" aria-haspopup="dialog" aria-controls="accounts-modal"><span class="pill-dot"></span>계정 +</button>
     </div>
+    <div class="hero-divider" aria-hidden="true"></div>
   </header>
 
   <nav class="tabs" aria-label="메뉴">
