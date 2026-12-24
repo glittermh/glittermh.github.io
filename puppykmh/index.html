@@ -2726,21 +2726,24 @@ html, body, button, input, select, textarea {
   letter-spacing: -0.03em;
   color: var(--px-ink);
   line-height: 1.05;
+  gap: 11px;
 }
 .px-spark { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; }
 .px-spark svg { display: block; width: 100%; height: 100%; }
 .hero-caret {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
   border-radius: 2px;
   border: 1px solid var(--px-line);
   background: #FFFFFF;
   color: var(--px-deep);
-  font-size: 8px;
-  line-height: 1;
-  display: inline-grid;
-  place-items: center;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+.hero-caret svg { display: block; width: 10px; height: 10px; }
 .hero-handle {
   margin: 4px 0 0;
   font-family: "DM Sans", Pretendard, sans-serif;
@@ -3200,7 +3203,7 @@ html, body, button, input, select, textarea {
 @media (max-width: 380px) {
   .hero-top { gap: 10px; }
   .hero-title { gap: 5px; }
-  .hero-title-btn { font-size: 23px; }
+  .hero-title-btn { font-size: 23px; gap: 10px; }
   .px-spark { width: 14px; height: 14px; }
   .hero-avatar { width: 40px; height: 40px; }
   .hero-pills .pill-link { padding: 0 4px; gap: 3px; font-size: 11px; }
@@ -3217,7 +3220,7 @@ html, body, button, input, select, textarea {
       </div>
       <div class="hero-info">
         <div class="hero-code">puppykmh · vlog &amp; daily</div>
-        <h1 class="hero-title"><span class="px-spark" aria-hidden="true"><svg viewBox="0 0 11 11" width="11" height="11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#8EC5EE" d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h5v1h-5zM6 5h5v1h-5zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#E6F3FD" d="M5 5h1v1h-1z"/></svg></span><button class="hero-title-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal" aria-label="강바 · glitter 전환">강바 <span class="hero-caret" aria-hidden="true">▾</span></button></h1>
+        <h1 class="hero-title"><span class="px-spark" aria-hidden="true"><svg viewBox="0 0 11 11" width="11" height="11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#8EC5EE" d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h5v1h-5zM6 5h5v1h-5zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#E6F3FD" d="M5 5h1v1h-1z"/></svg></span><button class="hero-title-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal" aria-label="강바 · glitter 전환">강바 <span class="hero-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/></svg></span></button></h1>
         <p class="hero-handle">@puppykmh</p>
         <p class="hero-sub">vlog &amp; daily archive</p>
       </div>
