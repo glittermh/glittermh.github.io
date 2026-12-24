@@ -18,13 +18,13 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/puppykmh/favicon-512.png?v=1">
 <link rel="apple-touch-icon" sizes="180x180" href="/puppykmh/apple-touch-icon.png?v=1">
 <link rel="manifest" href="/puppykmh/manifest.json">
-<meta name="theme-color" content="#93C9FA">
+<meta name="theme-color" content="#8EC5EE">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="강바">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@1,600;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;0,800;1,600;1,700&display=swap">
 <style>
 /* 강바 · @puppykmh — pastel baby sky-blue archive (same clean layout & type as Glitter) */
 :root {
@@ -2632,24 +2632,598 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
   .vid-meta .comment-pill { padding: 1px 3px; gap: 1px; }
   .vid-card .vid-date { letter-spacing: -0.03em; }
 }
+
+/* ============================================================
+   강바 · v5.1 — Pastel Sky Pixel Editorial (Glitter v5.1 twin, 2026-12-25)
+   순백 위 파스텔 하늘색 픽셀 포인트. 기존 토큰·ID·클래스·기능은 그대로 두고,
+   색 토큰과 표면(헤더·탭·카드·버튼·모달·액션 줄)만 이 블록에서 덧칠한다.
+   ============================================================ */
+:root {
+  --bg: #FFFFFF;
+  --bg-elev: #FFFFFF;
+  --bg-soft: #F2F8FF;
+  --text: #263442;
+  --text-sub: #5E7489;
+  --text-mute: #8FA4B8;
+  --border: #C8DFF2;
+  --accent: #8EC5EE;
+  --accent-strong: #4A89BD;
+  --accent-soft: #F2F8FF;
+  --accent-2: #B5D9F5;
+  --accent-2-soft: #F2F8FF;
+  --shadow: none;
+  --radius: 3px;
+  --tl-vid: #4A89BD;
+  --px-sky: #8EC5EE;
+  --px-deep: #4A89BD;
+  --px-line: #C8DFF2;
+  --px-shadow: #DFEEFA;
+  --px-ink: #263442;
+  --gl-pink: #F4A5BE;
+  --gl-pink-strong: #D96C90;
+  --gl-pink-soft: #FFF4F7;
+  --gl-pink-border: #E8CBD4;
+  --gl-shadow: #F7DCE5;
+}
+
+/* 글꼴 — Glitter v5.1과 동일한 DM Sans 산세리프 스택 (본문 로만, 워드마크·핸들만 이탤릭) */
+html, body, button, input, select, textarea {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+.hero-code, .hero-handle, .hero-sub,
+.home-sec-title, .home-otd-date, .home-visual-title, .home-visual-sub,
+.vid-title, .vid-sub, .vid-date, .vid-ch,
+.tab-btn, .pill-link, .home-more-btn, .chip, .pager-btn,
+.tw-text, .tw-date, .tw-hot-stat, .tw-src, .tw-cat-badge,
+.tl-day-date, .tl-day-dow, .tl-day-meta, .tl-tweet-text, .tl-vids-label,
+.tl-cal-title, .tl-cal-pick-year, .tl-cal-day, .tl-cal-week,
+.switch-head h3, .acc-close, .switch-name, .switch-sub, .switch-now, .switch-go,
+.share-target-name, .share-item-name, .share-item-sub, .share-item-hint,
+.install-app-btn, .footer-gl-link, .sec-note,
+.admin-modal-title, .admin-bar-label, .admin-toast {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+/* 히어로 — 뷰파인더 꺾쇠·둥근 카드 박스 없이 순백 위 워드마크 */
+.hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 2px 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.hero::before, .hero::after { content: none; }
+.hero-top { display: flex; align-items: center; gap: 13px; }
+.hero-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+  background: #F2F8FF;
+}
+.hero-info { min-width: 0; flex: 1; }
+.hero-code {
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  color: var(--px-deep);
+  margin-bottom: 1px;
+}
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 27px;
+  line-height: 1;
+}
+.hero-title-btn {
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: -0.03em;
+  color: var(--px-ink);
+  line-height: 1.05;
+}
+.px-spark { display: inline-flex; width: 16px; height: 16px; flex: 0 0 auto; }
+.px-spark svg { display: block; width: 100%; height: 100%; }
+.hero-caret {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  font-size: 8px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+}
+.hero-handle {
+  margin: 4px 0 0;
+  font-family: "DM Sans", Pretendard, sans-serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  color: var(--px-deep);
+}
+.hero-sub { margin: 2px 0 0; font-size: 11.5px; color: #7A93AA; }
+.hero-actions {
+  position: static;
+  top: auto;
+  right: auto;
+  margin-left: auto;
+  align-self: flex-start;
+  flex-shrink: 0;
+  gap: 4px;
+}
+.hero-divider {
+  height: 1px;
+  margin-top: 18px;
+  background-image: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px);
+}
+
+/* 버튼·알약 — 얇은 픽셀 아웃라인 */
+.pill-link {
+  border-radius: 2px;
+  border: 1px solid var(--px-sky);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.hero-pills { gap: 6px; margin-top: 16px; }
+.hero-pills .pill-link {
+  min-height: 34px;
+  padding: 0 8px;
+  gap: 0;
+  border: 1px solid var(--px-line);
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #5F7A92;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.hero-pills .pill-link.primary {
+  background: #F2F8FF;
+  border-color: var(--px-sky);
+  color: var(--px-deep);
+  font-weight: 700;
+}
+.hero-pills .pill-link.glitter {
+  background: #FFF4F7;
+  border-color: var(--gl-pink-border);
+  color: var(--gl-pink-strong);
+  box-shadow: 2px 2px 0 var(--gl-shadow);
+}
+/* 무거운 ■ 네모 점 제거 */
+.pill-dot { display: none; }
+
+/* 히어로 우상단 좋아요·공유 */
+.hero-actions .like-hero,
+.share-pill {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 7px;
+  gap: 3px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.hero-actions .like-hero .like-heart { font-size: 11px; }
+.hero-actions .like-hero.is-liked {
+  background: #F2F8FF;
+  border-color: var(--px-sky);
+  color: var(--px-deep);
+}
+
+/* 탭바 — 가로 1줄 + 활성 탭 2px 계단식 하늘색 밑줄 */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 4px 0 18px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.tab-btn {
+  position: relative;
+  min-height: 40px;
+  padding: 0 2px 10px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tab-btn.active {
+  background: transparent;
+  color: var(--px-ink);
+  font-weight: 800;
+}
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 4px;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(var(--px-sky), var(--px-sky)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--px-sky), var(--px-sky)) 4px 2px / 18px 2px no-repeat;
+}
+
+/* 카드 — 직각에 가까운 미세 픽셀 코너 + 1px 선 + 2px 솔리드 오프셋 그림자 */
+.vid-card, .tw-card, .home-otd-card, .home-visual-card,
+.tl-cal-card, .tl-day {
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.vid-card, .tw-card { background: #FFFFFF; }
+.home-otd-card { background-color: #F2F8FF; background-image: none; }
+.home-visual-card::after {
+  background: linear-gradient(to top, rgba(38, 52, 66, 0.78) 0%, rgba(38, 52, 66, 0.16) 55%, rgba(38, 52, 66, 0.04) 100%);
+}
+.home-otd-thumb { border-radius: 3px; border-color: var(--px-line); background: #F2F8FF; }
+.home-otd-badge { border-radius: 2px; background: var(--px-sky); color: var(--px-ink); }
+.home-otd-arrow { color: var(--px-deep); }
+.home-visual-card img { background: #F2F8FF; }
+
+/* 섹션 제목 — 작은 픽셀 사각 포인트 */
+.home-sec-title::before, .sec-title::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  background: var(--px-sky);
+  box-shadow: 2px -2px 0 var(--px-shadow);
+  vertical-align: 1px;
+}
+.home-more-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 2px;
+  border: 1px solid var(--px-sky);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+
+/* 입력·칩·정렬·페이징 */
+.chip {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--text-sub);
+}
+.chip.active {
+  background: var(--px-sky);
+  border-color: var(--px-sky);
+  color: var(--px-ink);
+}
+.chip.gl-chip {
+  border-color: var(--gl-pink-border);
+  background: #FFFFFF;
+  color: var(--gl-pink-strong);
+}
+.chip.gl-chip.active {
+  background: var(--gl-pink);
+  color: var(--px-ink);
+  border-color: var(--gl-pink);
+}
+.photo-subtabs { border-bottom: 1px dashed var(--px-line); gap: 18px; padding: 0 2px; }
+.photo-subtab.active::after { border-radius: 0; height: 2px; background: var(--px-sky); }
+.pager-btn {
+  border-radius: 2px;
+  border: 1px solid var(--px-sky);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.empty-box {
+  border-radius: 3px;
+  border: 1px dashed var(--px-line);
+  background: #FFFFFF;
+}
+
+/* 영상 카드 — 상단(태그·날짜) → 제목·부제 → 맨 아래 액션 줄 */
+.vid-thumb { background: #F2F8FF; }
+.vid-body { flex: 1; }
+.vid-meta { flex-wrap: nowrap; align-items: center; gap: 4px; }
+.vid-meta .vid-date { margin-left: auto; }
+.vid-ch {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  font-size: 10px;
+  font-weight: 700;
+}
+.vid-card[data-cat="브이로그"] .vid-ch,
+.vid-card[data-cat="직캠"] .vid-ch { background: #F2F8FF; color: var(--px-deep); border-color: transparent; }
+.vid-date { color: var(--text-mute); }
+.vid-sub { margin-top: 0; }
+.vid-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #E1EEFA;
+}
+.vid-actions .twvid-meta-right { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.vid-actions .vid-ext { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--px-deep); white-space: nowrap; }
+.vid-actions .like-sm { min-height: 20px; padding: 1px 6px; font-size: 9.5px; }
+.vid-actions .like-sm .like-heart { font-size: 10px; }
+
+/* 달력 — 선택일·오늘·월 선택도 파스텔 하늘색 픽셀 */
+.tl-cal-card { background: #FFFFFF; padding: 14px 14px 12px; }
+.tl-cal-title { border-radius: 2px; color: var(--px-ink); font-weight: 700; }
+.tl-cal-title:hover, .tl-cal-title[aria-expanded="true"] { background: #F2F8FF; }
+.tl-cal-nav { border-radius: 2px; border: 1px solid var(--px-sky); background: #FFFFFF; color: var(--px-deep); }
+.tl-cal-picker {
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow), 0 12px 32px rgba(74, 137, 189, 0.14);
+}
+.tl-cal-pick-arrow { border-radius: 2px; border-color: var(--px-sky); background: #FFFFFF; color: var(--px-deep); }
+.tl-cal-pick-year { color: var(--px-ink); }
+.tl-cal-pick-mo { border-radius: 2px; border-color: var(--px-line); background: #F2F8FF; color: var(--text-mute); }
+.tl-cal-pick-mo.active { background: var(--px-sky); border-color: var(--px-sky); color: var(--px-ink); }
+.tl-cal-pick-mo.active .mo-dot { background: var(--px-ink); }
+.tl-cal-day { border-radius: 2px; color: var(--text-mute); }
+.tl-cal-day.has-any { background: #F2F8FF; color: var(--px-ink); }
+.tl-cal-day.today { box-shadow: inset 0 0 0 1.5px var(--px-sky); }
+.tl-cal-day .dot i.t { background: var(--px-sky); }
+.tl-cal-day .dot i.v { background: var(--px-deep); }
+.tl-cal-day .dot i.g { background: var(--gl-pink); }
+.tl-cal-day.selected { background: var(--px-sky); color: var(--px-ink); }
+.tl-cal-day.selected .dot i,
+.tl-cal-day.selected .dot i.t,
+.tl-cal-day.selected .dot i.v,
+.tl-cal-day.selected .dot i.g { background: var(--px-ink); }
+.tl-cal-week span:first-child { color: var(--px-deep); }
+
+/* 날짜별 기록 */
+.tl-day { background: #FFFFFF; }
+.tl-day-date { color: var(--px-ink); }
+.tl-tweet-text { color: var(--px-ink); }
+.tl-tweet-link {
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-deep);
+}
+.tl-photo { border-radius: 3px; background: #F2F8FF; }
+.tl-vids-label { color: var(--px-deep); }
+.tl-tweet-vids .tw-vmedia { border-radius: 3px; }
+
+/* Glitter 접기 블록 — 핑크 포인트는 Glitter v5.1과 같은 값으로 */
+.gl-day { border: 1px solid var(--gl-pink-border); border-radius: 3px; box-shadow: 2px 2px 0 var(--gl-shadow); }
+.gl-day-body { background: #FFF9FB; }
+.gl-day .tl-tweet-link { background: #FFFFFF; border-color: var(--gl-pink-border); color: var(--gl-pink-strong); }
+
+/* 트위터 카드 — 상단(태그·날짜) → 본문 → 맨 아래 액션 줄 [♡ 0] …… [트윗 ↗] */
+.twgrid { align-items: stretch; }
+.tw-body { flex: 1; }
+.tw-media { background: #F2F8FF; }
+.tw-pcount, .twvid-dur { border-radius: 2px; font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+.twvid-play { border-radius: 3px; }
+.tw-meta { flex-wrap: nowrap; align-items: center; gap: 4px; row-gap: 0; }
+.tw-meta .tw-date { margin-left: auto; font-size: 10.5px; }
+.tw-cat-badge { border-radius: 2px; background: #F2F8FF; }
+.tw-hot-stat { color: var(--px-deep); }
+.tw-text { color: var(--px-ink); }
+.tw-src { font-size: 10.5px; font-weight: 700; color: var(--px-deep); }
+.tw-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #E1EEFA;
+}
+.tw-actions .twvid-meta-right { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+.tw-actions .tw-src { margin-left: auto; }
+.tw-actions .like-sm { min-height: 20px; padding: 1px 6px; font-size: 9.5px; }
+.tw-actions .like-sm .like-heart { font-size: 10px; }
+
+/* 좋아요 — 보내기 전엔 순백 아웃라인, 누르면 Glitter 핑크 포인트 */
+.like-pill {
+  border-radius: 2px;
+  border-color: var(--px-line);
+  background: #FFFFFF;
+}
+.like-pill.is-liked {
+  background: var(--gl-pink-soft);
+  border-color: var(--gl-pink-border);
+  color: var(--gl-pink-strong);
+}
+
+/* 사진 확대 보기 */
+.tw-viewer-close, .tw-viewer-nav { border-radius: 3px; }
+.tw-viewer-src { border-radius: 2px; }
+.tw-viewer-wrap img { border-radius: 3px; }
+
+/* 시트·모달 — 아카이브 전환/공유 팝업 v5.1 규격 */
+#switch-modal, #share-modal { align-items: flex-start; padding: 92px 14px 16px; }
+#switch-modal .sheet, #share-modal .sheet {
+  padding: 22px 18px 22px;
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow), 0 14px 34px rgba(38, 52, 66, 0.16);
+}
+.switch-head { margin-bottom: 14px; }
+.switch-head h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; color: var(--px-ink); }
+.acc-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #F2F8FF;
+  color: var(--px-deep);
+  font-size: 17px;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.switch-item {
+  padding: 12px 13px;
+  gap: 12px;
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #F2F8FF;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+  color: var(--px-ink);
+  margin-bottom: 10px;
+}
+.switch-item.current { border-color: var(--px-sky); background: #F2F8FF; }
+.switch-item.glitter {
+  border-color: var(--gl-pink-border);
+  background: #FFF4F7;
+  box-shadow: 2px 2px 0 var(--gl-shadow);
+  color: #3B2B33;
+}
+.switch-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.switch-item.glitter .switch-ico { border-color: var(--gl-pink-border); box-shadow: 2px 2px 0 var(--gl-shadow); }
+.switch-name { font-size: 15px; font-weight: 800; }
+.switch-sub { font-size: 11.5px; color: var(--text-sub); }
+.switch-item.glitter .switch-sub { color: #7E616E; }
+.switch-now { color: var(--px-deep); }
+.switch-go { color: var(--gl-pink-strong); }
+
+/* 공유 팝업 */
+.share-target { border-bottom: 1px solid var(--px-line); }
+.share-target-ico { border-radius: 3px; border-color: var(--px-line); }
+.share-target-url { font-family: "DM Sans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: var(--text-sub); }
+.share-item {
+  border-radius: 2px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.share-item.copied { border-color: var(--px-sky); background: var(--accent-soft); }
+.share-item-ico { border-radius: 2px; border: 1px solid var(--px-line); background: #FFFFFF; color: var(--px-deep); }
+.share-item-hint { color: var(--px-deep); }
+
+/* 푸터 — 헤더와 같은 픽셀 점선 */
+.site-footer { border-top: 0; padding-top: 0; }
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 16px;
+  background-image: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px);
+}
+.install-app-btn {
+  border-radius: 2px;
+  border: 1px solid var(--px-sky);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.footer-gl-link {
+  border-radius: 2px;
+  border: 1px solid var(--gl-pink-border);
+  background: #FFF4F7;
+  color: var(--gl-pink-strong);
+  box-shadow: 2px 2px 0 var(--gl-shadow);
+}
+
+/* 맨 위로 ↑ */
+.scroll-top-btn {
+  border-radius: 3px;
+  border: 1px solid var(--px-line);
+  background: #FFFFFF;
+  color: var(--px-deep);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 관리자 모드 (?admin=1) */
+.admin-modal {
+  border: 1px solid var(--px-line);
+  border-radius: 3px;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--px-shadow), 0 14px 34px rgba(38, 52, 66, 0.16);
+}
+.admin-pass-input { border: 1px solid var(--px-line); border-radius: 2px; background: #F2F8FF; }
+.admin-pass-input:focus { border-color: var(--px-sky); background: #FFFFFF; }
+.admin-pass-submit {
+  border: 1px solid var(--px-sky);
+  border-radius: 2px;
+  background: var(--px-sky);
+  color: var(--px-ink);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.admin-bar { background: #F2F8FF; border-top: 1px solid var(--px-line); }
+.admin-bar-label { color: var(--px-deep); }
+.admin-bar-exit { border-radius: 2px; border: 1px solid var(--px-line); background: #FFFFFF; color: var(--px-ink); }
+.tw-admin-cat, .tw-admin-del, .tw-admin-date { border-radius: 2px; border-color: var(--px-line); background: #FFFFFF; }
+.tw-admin-cat.active { border-color: var(--px-sky); background: var(--px-sky); box-shadow: none; color: var(--px-ink); }
+.tw-admin-del.delete { color: var(--gl-pink-strong); border-color: var(--gl-pink-border); background: var(--gl-pink-soft); }
+.tw-admin-del.restore { color: var(--px-deep); border-color: var(--px-sky); background: var(--accent-soft); }
+.tw-cal-pill { border-radius: 2px; }
+.admin-toast { border-radius: 3px; }
+
+@media (max-width: 380px) {
+  .hero-top { gap: 10px; }
+  .hero-title { gap: 5px; }
+  .hero-title-btn { font-size: 23px; }
+  .px-spark { width: 14px; height: 14px; }
+  .hero-avatar { width: 40px; height: 40px; }
+  .hero-pills .pill-link { padding: 0 4px; gap: 3px; font-size: 11px; }
+}
 </style>
 </head>
 
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="hero-actions">
-      <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="pk:home" aria-label="강바 홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
-      <button id="home-share-btn" class="share-pill" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="공유하기">공유</button>
-    </div>
     <div class="hero-top">
       <div class="hero-avatar">
         <img src="profile.jpg?v=1" alt="강바 프로필">
       </div>
       <div class="hero-info">
         <div class="hero-code">puppykmh · vlog &amp; daily</div>
-        <h1 class="hero-title"><button class="hero-title-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal" aria-label="강바 · glitter 전환">강바 <span class="hero-caret" aria-hidden="true">▾</span></button></h1>
-        <p class="hero-sub">@puppykmh · vlog &amp; daily archive</p>
+        <h1 class="hero-title"><span class="px-spark" aria-hidden="true"><svg viewBox="0 0 11 11" width="11" height="11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#8EC5EE" d="M5 0h1v1h-1zM5 1h1v1h-1zM4 2h3v1h-3zM4 3h3v1h-3zM2 4h7v1h-7zM0 5h5v1h-5zM6 5h5v1h-5zM2 6h7v1h-7zM4 7h3v1h-3zM4 8h3v1h-3zM5 9h1v1h-1zM5 10h1v1h-1z"/><path fill="#E6F3FD" d="M5 5h1v1h-1z"/></svg></span><button class="hero-title-btn" id="btn-switch-open" type="button" aria-haspopup="dialog" aria-controls="switch-modal" aria-label="강바 · glitter 전환">강바 <span class="hero-caret" aria-hidden="true">▾</span></button></h1>
+        <p class="hero-handle">@puppykmh</p>
+        <p class="hero-sub">vlog &amp; daily archive</p>
+      </div>
+      <div class="hero-actions">
+        <button id="home-like-btn" class="like-pill like-hero" type="button" data-like-key="pk:home" aria-label="강바 홈에 하트 보내기"><span class="like-heart" aria-hidden="true">🤍</span><span class="like-count">0</span></button>
+        <button id="home-share-btn" class="share-pill" type="button" aria-haspopup="dialog" aria-controls="share-modal" aria-label="공유하기">공유</button>
       </div>
     </div>
     <div class="hero-pills">
@@ -2658,6 +3232,7 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
       <a class="pill-link" href="https://www.instagram.com/puppykmh" target="_blank" rel="noopener"><span class="pill-dot"></span>Instagram</a>
       <a class="pill-link glitter" href="/"><span class="pill-dot"></span>glitter ↗</a>
     </div>
+    <div class="hero-divider" aria-hidden="true"></div>
   </header>
 
   <nav class="tabs" aria-label="메뉴">
@@ -3705,16 +4280,32 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     const key = likeYtKey(card);
     if (!key) return null;
     const meta = card.querySelector(".vid-meta");
-    if (!meta) return key;
-    if (!meta.querySelector(".like-pill")) {
-      const right = document.createElement("span");
-      right.className = "twvid-meta-right";
-      right.appendChild(likeMakePill(key, "유튜브 영상에 하트 보내기"));
-      const dateEl = meta.querySelector(".vid-date");
-      if (dateEl) right.appendChild(dateEl);
-      meta.appendChild(right);
+    const body = card.querySelector(".vid-body");
+    if (!meta || !body) return key;
+    // 같은 메타 순서: 상단(태그·날짜) → 중간(제목·부제) → 맨 아래 액션 줄([♡ 0] …… YouTube ↗)
+    const dateEl = meta.querySelector(".vid-date");
+    if (dateEl && dateEl.parentElement !== meta) meta.appendChild(dateEl);
+    let actions = body.querySelector(".vid-actions");
+    if (!actions) {
+      actions = document.createElement("div");
+      actions.className = "vid-actions";
+      const ext = document.createElement("span");
+      ext.className = "vid-ext";
+      ext.setAttribute("aria-hidden", "true");
+      ext.textContent = "YouTube ↗";
+      actions.appendChild(ext);
+      body.appendChild(actions);
     }
-    const btn = meta.querySelector(".like-pill");
+    let left = actions.querySelector(".twvid-meta-right");
+    if (!left) {
+      left = document.createElement("span");
+      left.className = "twvid-meta-right";
+      actions.insertBefore(left, actions.firstChild);
+    }
+    if (!left.querySelector(".like-pill")) {
+      left.appendChild(likeMakePill(key, "유튜브 영상에 하트 보내기"));
+    }
+    const btn = left.querySelector(".like-pill");
     if (btn) likeRender(btn);
     likeQueueKey(key);
     return key;
@@ -3778,22 +4369,33 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     catBadge.textContent = cat || "·";
     if (CAT_NAMES[cat]) catBadge.setAttribute("title", CAT_NAMES[cat]);
     metaL.appendChild(catBadge);
-    const dateEl = document.createElement("span");
-    dateEl.className = "tw-date";
-    dateEl.textContent = shortDate(tw.d);
-    metaL.appendChild(dateEl);
     if (opts && typeof opts.hotFav === "number") {
       const hotStat = document.createElement("span");
       hotStat.className = "tw-hot-stat";
       hotStat.textContent = "♥ " + fmtHotFav(opts.hotFav);
       metaL.appendChild(hotStat);
     }
+    const dateEl = document.createElement("span");
+    dateEl.className = "tw-date";
+    dateEl.textContent = shortDate(tw.d);
     meta.appendChild(metaL);
-    const metaR = document.createElement("span");
-    metaR.className = "tw-meta-r";
+    meta.appendChild(dateEl);
+    body.appendChild(meta);
+    if (tw.t) {
+      const p = document.createElement("p");
+      p.className = "tw-text";
+      p.textContent = tw.t;
+      body.appendChild(p);
+    }
+    const actions = document.createElement("div");
+    actions.className = "tw-actions";
     const twLikeKey = likeTwKey(tw);
     if (twLikeKey) {
-      metaR.appendChild(likeMakePill(twLikeKey, "트윗에 하트 보내기"));
+      const right = document.createElement("span");
+      right.className = "twvid-meta-right";
+      right.appendChild(likeMakePill(twLikeKey, "트윗에 하트 보내기"));
+      actions.appendChild(right);
+      likeQueueKey(twLikeKey);
     }
     const lnk = document.createElement("a");
     lnk.className = "tw-src";
@@ -3802,16 +4404,8 @@ body.admin-on .wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom));
     lnk.rel = "noopener";
     lnk.setAttribute("aria-label", "원본 트윗 보기");
     lnk.textContent = "트윗 ↗";
-    metaR.appendChild(lnk);
-    meta.appendChild(metaR);
-    body.appendChild(meta);
-    if (twLikeKey) likeQueueKey(twLikeKey);
-    if (tw.t) {
-      const p = document.createElement("p");
-      p.className = "tw-text";
-      p.textContent = tw.t;
-      body.appendChild(p);
-    }
+    actions.appendChild(lnk);
+    body.appendChild(actions);
     card.appendChild(body);
     return card;
   }
