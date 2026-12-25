@@ -3103,12 +3103,35 @@ html, body, button, input, select, textarea {
   color: var(--px-ink);
   margin-bottom: 10px;
 }
-.switch-item.current { border-color: var(--px-sky); background: #FFF4F7; }
+.switch-item.current {
+  border: 1.5px solid #E04F7D;
+  background: #FDE5EC;
+  box-shadow: 2px 2px 0 #F3B0C5;
+  color: #3B2A32;
+}
+.switch-item.current .switch-name { color: #3B2A32; }
+.switch-item.current .switch-sub { color: #A62C55; }
+.switch-item.current .switch-now {
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: #E04F7D;
+  color: #FFFFFF;
+}
+/* Glitter 카드 — 딸기우유 베이비핑크(연하고 부드럽게) */
 .switch-item.glitter {
-  border-color: var(--gl-pink-border);
-  background: #FFF4F7;
-  box-shadow: 2px 2px 0 var(--gl-shadow);
+  border: 1.5px solid #F3C9D8;
+  background: #FFF7FA;
+  box-shadow: 2px 2px 0 #FFE7EF;
   color: #3B2B33;
+}
+.switch-item.glitter .switch-name { color: #3B2B33; }
+.switch-item.glitter .switch-sub { color: #765B67; }
+.switch-item.glitter .switch-go {
+  padding: 4px 8px;
+  border: 1px solid #F3C9D8;
+  border-radius: 3px;
+  background: #FFEFF4;
+  color: #D96C90;
 }
 .switch-ico {
   width: 44px;
@@ -3118,10 +3141,10 @@ html, body, button, input, select, textarea {
   background: #FFFFFF;
   box-shadow: 2px 2px 0 var(--px-shadow);
 }
-.switch-item.glitter .switch-ico { border-color: var(--gl-pink-border); box-shadow: 2px 2px 0 var(--gl-shadow); }
+.switch-item.current .switch-ico { border-color: #E04F7D; box-shadow: 2px 2px 0 #F3B0C5; }
+.switch-item.glitter .switch-ico { border-color: #F3C9D8; box-shadow: 2px 2px 0 #FFE7EF; }
 .switch-name { font-size: 15px; font-weight: 800; }
 .switch-sub { font-size: 11.5px; color: var(--text-sub); }
-.switch-item.glitter .switch-sub { color: #7E616E; }
 .switch-now { color: var(--px-deep); }
 .switch-go { color: var(--gl-pink-strong); }
 

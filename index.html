@@ -5679,12 +5679,36 @@ html, body, button, input, select, textarea {
   background: #FFF4F7;
   box-shadow: 2px 2px 0 var(--px-shadow);
 }
-.switch-item.current { border-color: var(--px-pink); background: #FFF4F7; }
+/* Glitter 카드 — 딸기우유 베이비핑크(연하고 부드럽게) */
+.switch-item.current {
+  border: 1.5px solid #F3C9D8;
+  background: #FFF7FA;
+  box-shadow: 2px 2px 0 #FFE7EF;
+  color: #3B2B33;
+}
+.switch-item.current .switch-name { color: #3B2B33; }
+.switch-item.current .switch-sub { color: #765B67; }
+.switch-item.current .switch-badge {
+  padding: 4px 8px;
+  border: 1px solid #F3C9D8;
+  border-radius: 3px;
+  background: #FFEFF4;
+  color: #D96C90;
+}
+/* 강바 카드 — 체리베리 핑크(진하고 선명하게 대비) */
 .switch-item.cherry {
-  border-color: #F3C2D1;
-  background: #FFF4F7;
-  box-shadow: 2px 2px 0 #FDE5EC;
+  border: 1.5px solid #E04F7D;
+  background: #FDE5EC;
+  box-shadow: 2px 2px 0 #F3B0C5;
   color: #3B2A32;
+}
+.switch-item.cherry .switch-name { color: #3B2A32; }
+.switch-item.cherry .switch-sub { color: #A62C55; }
+.switch-item.cherry .switch-badge {
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: #E04F7D;
+  color: #FFFFFF;
 }
 .switch-avatar {
   width: 44px;
@@ -5695,10 +5719,21 @@ html, body, button, input, select, textarea {
   box-shadow: 2px 2px 0 var(--px-shadow);
   overflow: hidden;
 }
-.switch-item.cherry .switch-avatar { border-color: #F3C2D1; box-shadow: 2px 2px 0 #FDE5EC; }
+.switch-item.current .switch-avatar { border-color: #F3C9D8; box-shadow: 2px 2px 0 #FFE7EF; }
+.switch-item.cherry .switch-avatar { border-color: #E04F7D; box-shadow: 2px 2px 0 #F3B0C5; }
 .switch-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.switch-name { font-size: 15px; font-weight: 800; }
-.switch-sub { font-size: 11.5px; color: var(--text-sub); }
+/* 카드 텍스트는 이름/설명 깔끔한 2줄(세로 flex) — 한 줄 낑김 방지 */
+.switch-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.switch-name { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; }
+.switch-sub { display: block; margin-top: 0; font-size: 11.5px; color: var(--text-sub); }
 .switch-item.cherry .switch-sub { color: #A62C55; }
 .switch-badge { font-size: 11px; font-weight: 700; }
 
@@ -5868,16 +5903,28 @@ html, body, button, input, select, textarea {
   .vid-actions .comment-pill .comment-ico { font-size: 9px; }
 }
 
-/* 다크 모드에서도 v5는 순백 × 베이비핑크 그대로 (시안 색 고정) */
+/* 다크 모드에서도 두 카드는 딸기우유 × 체리베리 대비 그대로 (시안 색 고정) */
 @media (prefers-color-scheme: dark) {
+  .switch-item.current {
+    border-color: #F3C9D8;
+    background: #FFF7FA;
+    box-shadow: 2px 2px 0 #FFE7EF;
+    color: #3B2B33;
+  }
+  .switch-item.current .switch-name { color: #3B2B33; }
+  .switch-item.current .switch-sub { color: #765B67; }
+  .switch-item.current .switch-avatar { border-color: #F3C9D8; box-shadow: 2px 2px 0 #FFE7EF; }
+  .switch-item.current .switch-badge { border-color: #F3C9D8; background: #FFEFF4; color: #D96C90; }
   .switch-item.cherry {
-    border-color: #F3C2D1;
-    background: #FFF4F7;
-    box-shadow: 2px 2px 0 #FDE5EC;
+    border-color: #E04F7D;
+    background: #FDE5EC;
+    box-shadow: 2px 2px 0 #F3B0C5;
     color: #3B2A32;
   }
+  .switch-item.cherry .switch-name { color: #3B2A32; }
   .switch-item.cherry .switch-sub { color: #A62C55; }
-  .switch-item.cherry .switch-badge { color: #E04F7D; }
+  .switch-item.cherry .switch-avatar { border-color: #E04F7D; box-shadow: 2px 2px 0 #F3B0C5; }
+  .switch-item.cherry .switch-badge { background: #E04F7D; color: #FFFFFF; }
 }
 
 @media (max-width: 380px) {
