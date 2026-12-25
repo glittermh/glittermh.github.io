@@ -4251,16 +4251,16 @@ body:not(.edit-mode) .edit-only {
   border-color: var(--accent);
   background: linear-gradient(135deg, var(--accent-soft), var(--accent-2-soft));
 }
-.switch-item.sky {
-  border-color: #C7E0FA;
-  background: linear-gradient(135deg, #EFF7FF, #E6F2FF);
-  color: #1F2B37;
+.switch-item.cherry {
+  border-color: #F3C2D1;
+  background: #FFF4F7;
+  color: #3B2A32;
 }
 @media (prefers-color-scheme: dark) {
-  .switch-item.sky {
-    border-color: #2B4562;
-    background: linear-gradient(135deg, #162435, #1B2D42);
-    color: #EEF6FF;
+  .switch-item.cherry {
+    border-color: #F3C2D1;
+    background: #FFF4F7;
+    color: #3B2A32;
   }
 }
 .switch-avatar {
@@ -4294,12 +4294,12 @@ body:not(.edit-mode) .edit-only {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.switch-item.sky .switch-sub {
-  color: #55708A;
+.switch-item.cherry .switch-sub {
+  color: #A62C55;
 }
 @media (prefers-color-scheme: dark) {
-  .switch-item.sky .switch-sub {
-    color: #9BB8D4;
+  .switch-item.cherry .switch-sub {
+    color: #A62C55;
   }
 }
 .switch-badge {
@@ -4309,8 +4309,8 @@ body:not(.edit-mode) .edit-only {
   white-space: nowrap;
   flex-shrink: 0;
 }
-.switch-item.sky .switch-badge {
-  color: #4D98E4;
+.switch-item.cherry .switch-badge {
+  color: #E04F7D;
 }
 
 /* ===== Share (hero "공유") ===== */
@@ -5680,11 +5680,11 @@ html, body, button, input, select, textarea {
   box-shadow: 2px 2px 0 var(--px-shadow);
 }
 .switch-item.current { border-color: var(--px-pink); background: #FFF4F7; }
-.switch-item.sky {
-  border-color: #C7E0FA;
-  background: #EFF7FF;
-  box-shadow: 2px 2px 0 #DCEAF9;
-  color: #1F2B37;
+.switch-item.cherry {
+  border-color: #F3C2D1;
+  background: #FFF4F7;
+  box-shadow: 2px 2px 0 #FDE5EC;
+  color: #3B2A32;
 }
 .switch-avatar {
   width: 44px;
@@ -5695,11 +5695,11 @@ html, body, button, input, select, textarea {
   box-shadow: 2px 2px 0 var(--px-shadow);
   overflow: hidden;
 }
-.switch-item.sky .switch-avatar { border-color: #C7E0FA; box-shadow: 2px 2px 0 #DCEAF9; }
+.switch-item.cherry .switch-avatar { border-color: #F3C2D1; box-shadow: 2px 2px 0 #FDE5EC; }
 .switch-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .switch-name { font-size: 15px; font-weight: 800; }
 .switch-sub { font-size: 11.5px; color: var(--text-sub); }
-.switch-item.sky .switch-sub { color: #55708A; }
+.switch-item.cherry .switch-sub { color: #A62C55; }
 .switch-badge { font-size: 11px; font-weight: 700; }
 
 /* 계정 팝업 — 히어로 버튼 줄(Twitter·YouTube·Spin·계정 +)을 덮는 높이에 띄운다 */
@@ -5870,12 +5870,14 @@ html, body, button, input, select, textarea {
 
 /* 다크 모드에서도 v5는 순백 × 베이비핑크 그대로 (시안 색 고정) */
 @media (prefers-color-scheme: dark) {
-  .switch-item.sky {
-    border-color: #C7E0FA;
-    background: linear-gradient(135deg, #EFF7FF, #E6F2FF);
-    color: #1F2B37;
+  .switch-item.cherry {
+    border-color: #F3C2D1;
+    background: #FFF4F7;
+    box-shadow: 2px 2px 0 #FDE5EC;
+    color: #3B2A32;
   }
-  .switch-item.sky .switch-sub { color: #55708A; }
+  .switch-item.cherry .switch-sub { color: #A62C55; }
+  .switch-item.cherry .switch-badge { color: #E04F7D; }
 }
 
 @media (max-width: 380px) {
@@ -8030,7 +8032,7 @@ html, body, button, input, select, textarea {
         </span>
         <span class="switch-badge">현재 페이지</span>
       </div>
-      <a class="switch-item sky" href="/puppykmh/">
+      <a class="switch-item cherry" href="/puppykmh/">
         <span class="switch-avatar"><img src="/puppykmh/profile.jpg" alt="강바"></span>
         <span class="switch-meta">
           <span class="switch-name">강바</span>
