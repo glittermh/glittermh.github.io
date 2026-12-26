@@ -442,7 +442,7 @@ GRID_RE = re.compile(
 # Add an id here right after a new upload when its event is known; otherwise
 # the card is rendered with the 딱지 hidden and no .vid-sub line.
 KNOWN_META: dict[str, dict] = {
-    "JivUSFAsI_M": {"cat": "행사", "sub": "Wish Upon A Star"},
+    "JivUSFAsI_M": {"cat": "콘서트", "sub": "Wish Upon A Star"},
 }
 NEW_ATTR_RE = re.compile(r'\s+data-new="\d+"')
 
