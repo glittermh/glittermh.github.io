@@ -445,6 +445,7 @@ GRID_RE = re.compile(
 # the card is rendered with the 딱지 hidden and no .vid-sub line.
 KNOWN_META: dict[str, dict] = {
     "JivUSFAsI_M": {"cat": "콘서트", "sub": "Wish Upon A Star", "title": "Christmastide"},
+    "G1aSB2BJ4XA": {"cat": "콘서트", "title": "What is Love? (TWICE)"},
 }
 NEW_ATTR_RE = re.compile(r'\s+data-new="\d+"')
 
