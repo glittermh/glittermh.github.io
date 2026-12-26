@@ -365,9 +365,10 @@ def find_existing_ids(index_html: str) -> set[str]:
 
 
 def render_card(vid: str, raw_title: str, code: str, year: str, views: int | None = None,
-                cat: str | None = None, sub: str | None = None) -> str:
+                cat: str | None = None, sub: str | None = None,
+                display_title: str | None = None) -> str:
     esc_title = html.escape(raw_title, quote=True)
-    esc_clean = html.escape(clean_title(raw_title), quote=True)
+    esc_clean = html.escape(display_title if display_title else clean_title(raw_title), quote=True)
     views_attr = f' data-views="{int(views)}"' if views is not None else ""
     cat_attr = f' data-cat="{html.escape(cat, quote=True)}"' if cat else ""
     if cat:
@@ -438,11 +439,12 @@ GRID_RE = re.compile(
 )
 
 # Optional per-video card metadata the channel page cannot tell us:
-#   cat = 딱지 (콘서트 · 행사 · 팬싸), sub = .vid-sub 행사·콘서트명.
+#   cat = 딱지 (콘서트 · 행사 · 팬싸), sub = .vid-sub 행사·콘서트명,
+#   title = .vid-title 수동 지정 (생략하면 clean_title(원본 제목)).
 # Add an id here right after a new upload when its event is known; otherwise
 # the card is rendered with the 딱지 hidden and no .vid-sub line.
 KNOWN_META: dict[str, dict] = {
-    "JivUSFAsI_M": {"cat": "콘서트", "sub": "Wish Upon A Star"},
+    "JivUSFAsI_M": {"cat": "콘서트", "sub": "Wish Upon A Star", "title": "Christmastide"},
 }
 NEW_ATTR_RE = re.compile(r'\s+data-new="\d+"')
 
@@ -561,6 +563,7 @@ def plan_new_videos(tab: list[dict] | None, feed: list[dict] | None, existing: s
             "views": tab_ids[vid].get("views") if vid in tab_ids else None,
             "cat": meta.get("cat"),
             "sub": meta.get("sub"),
+            "display_title": meta.get("title"),
         })
     return items
 
@@ -596,10 +599,11 @@ def main(argv=None) -> int:
     log(f"new regular videos: {len(items)}")
     cards = []
     for it in reversed(items):  # newest upload first (gets data-new="1")
-        log(f"  + {it['id']} | {it['code']} (from {it['code_source']}) | {it['title']} -> {clean_title(it['title'])}")
+        log(f"  + {it['id']} | {it['code']} (from {it['code_source']}) | {it['title']} -> {it.get('display_title') or clean_title(it['title'])}")
     for it in reversed(items):  # newest upload first -> data-new="1"
         cards.append(render_card(it["id"], it["title"], it["code"], it["year"], it.get("views"),
-                                 cat=it.get("cat"), sub=it.get("sub")))
+                                 cat=it.get("cat"), sub=it.get("sub"),
+                                 display_title=it.get("display_title")))
 
     new_html = apply_cards(index_html, cards)
     if args.dry_run:
