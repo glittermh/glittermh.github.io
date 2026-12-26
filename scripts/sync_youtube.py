@@ -364,18 +364,25 @@ def find_existing_ids(index_html: str) -> set[str]:
     return set(re.findall(r'href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', index_html))
 
 
-def render_card(vid: str, raw_title: str, code: str, year: str, views: int | None = None) -> str:
+def render_card(vid: str, raw_title: str, code: str, year: str, views: int | None = None,
+                cat: str | None = None, sub: str | None = None) -> str:
     esc_title = html.escape(raw_title, quote=True)
     esc_clean = html.escape(clean_title(raw_title), quote=True)
     views_attr = f' data-views="{int(views)}"' if views is not None else ""
-    return f'''      <a class="vid-card" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-year="{year}"{views_attr}>
+    cat_attr = f' data-cat="{html.escape(cat, quote=True)}"' if cat else ""
+    if cat:
+        ch_line = f'<span class="vid-ch">{html.escape(cat)}</span>'
+    else:
+        ch_line = '<span class="vid-ch" style="display:none"></span>'
+    sub_line = f'\n          <p class="vid-sub">{html.escape(sub)}</p>' if sub else ""
+    return f'''      <a class="vid-card" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-year="{year}"{views_attr}{cat_attr}>
         <div class="vid-thumb"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" loading="lazy" alt="{esc_title}"></div>
         <div class="vid-body">
           <div class="vid-meta">
-            <span class="vid-ch">Glitter</span>
+            {ch_line}
             <span class="vid-date">{html.escape(code)}</span>
           </div>
-          <p class="vid-title">{esc_clean}</p>
+          <p class="vid-title">{esc_clean}</p>{sub_line}
         </div>
       </a>'''
 
@@ -424,10 +431,19 @@ CHIP_RE = re.compile(
     r'(<button class="chip[^"]*" data-vfilter="all" type="button">전체 \()\d+(\)</button>)'
 )
 CARD_RE = re.compile(r'<a class="vid-card".*?</a>', re.S)
+# The grid is followed by `#vid-empty` (since 2026-12-20) and then `#vid-pager`.
 GRID_RE = re.compile(
-    r'(<div id="vid-grid" class="vid-grid">\n)(.*?)(\n    </div>\n    <div id="vid-pager")',
+    r'(<div id="vid-grid" class="vid-grid">\n)(.*?)(\n    </div>\n    <div id="vid-(?:empty|pager)")',
     re.S,
 )
+
+# Optional per-video card metadata the channel page cannot tell us:
+#   cat = 딱지 (콘서트 · 행사 · 팬싸), sub = .vid-sub 행사·콘서트명.
+# Add an id here right after a new upload when its event is known; otherwise
+# the card is rendered with the 딱지 hidden and no .vid-sub line.
+KNOWN_META: dict[str, dict] = {
+    "JivUSFAsI_M": {"cat": "행사", "sub": "Wish Upon A Star"},
+}
 NEW_ATTR_RE = re.compile(r'\s+data-new="\d+"')
 
 
@@ -463,7 +479,7 @@ def apply_cards(index_html: str, cards: list[str]) -> str:
     # Stable sort: event date (END day for ranges) descending; ties keep list order.
     merged = [c for _, c in sorted(enumerate(merged), key=lambda t: (-card_date_key(t[1]), t[0]))]
 
-    new_grid = m.group(1) + "\n".join("      " + c for c in merged) + m.group(3)
+    new_grid = m.group(1) + "\n".join("      " + c.strip() for c in merged) + m.group(3)
     index_html = index_html[: m.start()] + new_grid + index_html[m.end():]
 
     total = len(re.findall(r'<a class="vid-card"', index_html))
@@ -535,6 +551,7 @@ def plan_new_videos(tab: list[dict] | None, feed: list[dict] | None, existing: s
                     source = "watch page upload date"
                 code = yymmdd(d)
         year = "20" + code[:2]
+        meta = KNOWN_META.get(vid, {})
         items.append({
             "id": vid,
             "title": title,
@@ -542,6 +559,8 @@ def plan_new_videos(tab: list[dict] | None, feed: list[dict] | None, existing: s
             "year": year,
             "code_source": source,
             "views": tab_ids[vid].get("views") if vid in tab_ids else None,
+            "cat": meta.get("cat"),
+            "sub": meta.get("sub"),
         })
     return items
 
@@ -579,7 +598,8 @@ def main(argv=None) -> int:
     for it in reversed(items):  # newest upload first (gets data-new="1")
         log(f"  + {it['id']} | {it['code']} (from {it['code_source']}) | {it['title']} -> {clean_title(it['title'])}")
     for it in reversed(items):  # newest upload first -> data-new="1"
-        cards.append(render_card(it["id"], it["title"], it["code"], it["year"], it.get("views")))
+        cards.append(render_card(it["id"], it["title"], it["code"], it["year"], it.get("views"),
+                                 cat=it.get("cat"), sub=it.get("sub")))
 
     new_html = apply_cards(index_html, cards)
     if args.dry_run:
