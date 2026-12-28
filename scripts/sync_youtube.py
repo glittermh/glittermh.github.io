@@ -446,6 +446,7 @@ GRID_RE = re.compile(
 KNOWN_META: dict[str, dict] = {
     "JivUSFAsI_M": {"cat": "콘서트", "sub": "Wish Upon A Star", "title": "Christmastide"},
     "G1aSB2BJ4XA": {"cat": "콘서트", "title": "What is Love? (TWICE)"},
+    "qCjlnoAMCAw": {"cat": "콘서트", "title": "화이트(White)"},
 }
 NEW_ATTR_RE = re.compile(r'\s+data-new="\d+"')
 
